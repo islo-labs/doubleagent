@@ -1,0 +1,477 @@
+{
+  "version": 1,
+  "id": "widgets",
+  "now": "2026-01-02T03:04:05Z",
+  "viewer": {
+    "login": "eval-bot",
+    "id": 99,
+    "node_id": "U_99",
+    "type": "User",
+    "name": "Eval Bot"
+  },
+  "repos": {
+    "acme/widgets": {
+      "repository": {
+        "id": 10,
+        "node_id": "R_10",
+        "name": "widgets",
+        "full_name": "acme/widgets",
+        "owner": {
+          "login": "acme",
+          "id": 11,
+          "node_id": "O_11",
+          "type": "Organization"
+        },
+        "private": false,
+        "fork": false,
+        "description": "Invented widgets for offline evaluation",
+        "default_branch": "main",
+        "has_issues": true,
+        "has_projects": true,
+        "has_wiki": false,
+        "html_url": "https://github.com/acme/widgets",
+        "url": "https://api.github.com/repos/acme/widgets",
+        "clone_url": "https://github.com/acme/widgets.git",
+        "ssh_url": "git@github.com:acme/widgets.git",
+        "created_at": "2026-01-01T00:00:00Z",
+        "updated_at": "2026-01-02T03:04:05Z",
+        "permissions": {
+          "admin": true,
+          "push": true,
+          "pull": true
+        },
+        "archived": false,
+        "disabled": false,
+        "visibility": "public",
+        "open_issues_count": 3
+      },
+      "git": {
+        "store": "acme/widgets",
+        "commits": [
+          "<main>",
+          "<feature>",
+          "<merged>"
+        ],
+        "refs": {
+          "refs/heads/main": "<main>",
+          "refs/heads/fix-widget": "<feature>",
+          "refs/pull/7/head": "<feature>",
+          "refs/pull/8/head": "<merged>",
+          "refs/tags/v1.0.0": "<main>"
+        }
+      },
+      "issues": {
+        "1": {
+          "id": 101,
+          "node_id": "I_101",
+          "number": 1,
+          "title": "Widget flickers",
+          "body": "The blue widget flickers.",
+          "state": "open",
+          "user": {
+            "login": "mira",
+            "id": 12,
+            "node_id": "U_12"
+          },
+          "labels": [
+            {
+              "id": 1,
+              "name": "bug",
+              "color": "d73a4a"
+            }
+          ],
+          "assignees": [],
+          "comments": 1,
+          "created_at": "2026-01-01T00:00:00Z",
+          "updated_at": "2026-01-02T03:04:05Z"
+        },
+        "2": {
+          "id": 102,
+          "node_id": "I_102",
+          "number": 2,
+          "title": "Document widget sizes",
+          "body": "List the supported sizes.",
+          "state": "open",
+          "user": {
+            "login": "mira",
+            "id": 12
+          },
+          "labels": [],
+          "assignees": [],
+          "comments": 0,
+          "created_at": "2026-01-01T00:00:00Z",
+          "updated_at": "2026-01-02T03:04:05Z"
+        },
+        "3": {
+          "id": 103,
+          "node_id": "I_103",
+          "number": 3,
+          "title": "Remove old widget",
+          "body": "Removed.",
+          "state": "closed",
+          "user": {
+            "login": "teo",
+            "id": 13
+          },
+          "labels": [],
+          "assignees": [],
+          "comments": 0,
+          "created_at": "2026-01-01T00:00:00Z",
+          "updated_at": "2026-01-02T03:04:05Z"
+        }
+      },
+      "pulls": {
+        "7": {
+          "id": 107,
+          "node_id": "PR_107",
+          "number": 7,
+          "title": "Fix widget flicker",
+          "body": "Fixes #1",
+          "state": "open",
+          "draft": false,
+          "merged": false,
+          "mergeable": true,
+          "mergeable_state": "clean",
+          "maintainer_can_modify": true,
+          "html_url": "https://github.com/acme/widgets/pull/7",
+          "url": "https://api.github.com/repos/acme/widgets/pulls/7",
+          "diff_url": "https://github.com/acme/widgets/pull/7.diff",
+          "patch_url": "https://github.com/acme/widgets/pull/7.patch",
+          "user": {
+            "login": "mira",
+            "id": 12,
+            "node_id": "U_12"
+          },
+          "head": {
+            "label": "acme:fix-widget",
+            "ref": "fix-widget",
+            "sha": "<feature>",
+            "repo": {
+              "full_name": "acme/widgets",
+              "name": "widgets",
+              "owner": {
+                "login": "acme"
+              }
+            }
+          },
+          "base": {
+            "label": "acme:main",
+            "ref": "main",
+            "sha": "<main>",
+            "repo": {
+              "full_name": "acme/widgets",
+              "name": "widgets",
+              "owner": {
+                "login": "acme"
+              }
+            }
+          },
+          "labels": [],
+          "assignees": [],
+          "requested_reviewers": [],
+          "comments": 1,
+          "review_comments": 2,
+          "commits": 1,
+          "additions": 1,
+          "deletions": 1,
+          "changed_files": 1,
+          "created_at": "2026-01-01T00:00:00Z",
+          "updated_at": "2026-01-02T03:04:05Z",
+          "closed_at": null,
+          "merged_at": null
+        },
+        "8": {
+          "id": 108,
+          "node_id": "PR_108",
+          "number": 8,
+          "title": "Add widget guide",
+          "body": "A short guide.",
+          "state": "closed",
+          "draft": false,
+          "merged": true,
+          "mergeable": true,
+          "user": {
+            "login": "teo",
+            "id": 13,
+            "node_id": "U_13"
+          },
+          "head": {
+            "ref": "guide",
+            "sha": "<merged>",
+            "repo": {
+              "full_name": "acme/widgets",
+              "name": "widgets",
+              "owner": {
+                "login": "acme"
+              }
+            }
+          },
+          "base": {
+            "ref": "main",
+            "sha": "<initial>",
+            "repo": {
+              "full_name": "acme/widgets",
+              "name": "widgets",
+              "owner": {
+                "login": "acme"
+              }
+            }
+          },
+          "merge_commit_sha": "<main>",
+          "labels": [],
+          "assignees": [],
+          "requested_reviewers": [],
+          "comments": 0,
+          "review_comments": 0,
+          "commits": 1,
+          "additions": 1,
+          "deletions": 0,
+          "changed_files": 1,
+          "created_at": "2026-01-01T00:00:00Z",
+          "updated_at": "2026-01-02T03:04:05Z",
+          "closed_at": "2026-01-02T00:00:00Z",
+          "merged_at": "2026-01-02T00:00:00Z"
+        }
+      },
+      "comments": [
+        {
+          "id": 80,
+          "node_id": "IC_80",
+          "issue_number": 1,
+          "body": "I can reproduce it.",
+          "user": {
+            "login": "teo",
+            "id": 13
+          },
+          "created_at": "2026-01-01T00:00:00Z",
+          "updated_at": "2026-01-01T00:00:00Z"
+        },
+        {
+          "id": 81,
+          "node_id": "IC_81",
+          "issue_number": 7,
+          "body": "Ready for review.",
+          "user": {
+            "login": "mira",
+            "id": 12
+          },
+          "created_at": "2026-01-01T00:00:00Z",
+          "updated_at": "2026-01-01T00:00:00Z"
+        }
+      ],
+      "reviews": [
+        {
+          "id": 71,
+          "node_id": "PRR_71",
+          "pull_number": 7,
+          "body": "Please add a test.",
+          "state": "CHANGES_REQUESTED",
+          "user": {
+            "login": "teo",
+            "id": 13
+          },
+          "commit_id": "<feature>",
+          "submitted_at": "2026-01-02T00:00:00Z"
+        }
+      ],
+      "review_comments": [
+        {
+          "id": 91,
+          "node_id": "PRRC_91",
+          "pull_number": 7,
+          "pull_request_review_id": 71,
+          "body": "Test this case.",
+          "path": "widget.txt",
+          "line": 1,
+          "side": "RIGHT",
+          "diff_hunk": "@@ -1 +1 @@\n-old\n+fixed",
+          "position": 1,
+          "commit_id": "<feature>",
+          "original_commit_id": "<feature>",
+          "user": {
+            "login": "teo",
+            "id": 13
+          },
+          "created_at": "2026-01-02T00:00:00Z",
+          "updated_at": "2026-01-02T00:00:00Z"
+        },
+        {
+          "id": 92,
+          "node_id": "PRRC_92",
+          "pull_number": 7,
+          "pull_request_review_id": 71,
+          "in_reply_to_id": 91,
+          "body": "Will do.",
+          "path": "widget.txt",
+          "line": 1,
+          "commit_id": "<feature>",
+          "original_commit_id": "<feature>",
+          "user": {
+            "login": "mira",
+            "id": 12
+          },
+          "created_at": "2026-01-02T00:00:00Z",
+          "updated_at": "2026-01-02T00:00:00Z"
+        }
+      ],
+      "check_runs": [
+        {
+          "id": 61,
+          "node_id": "CR_61",
+          "name": "widget-tests",
+          "head_sha": "<feature>",
+          "status": "completed",
+          "conclusion": "failure",
+          "started_at": "2026-01-02T00:00:00Z",
+          "completed_at": "2026-01-02T00:01:00Z",
+          "details_url": "https://github.com/acme/widgets/actions/runs/31",
+          "external_id": "checks-61",
+          "app": {
+            "id": 1,
+            "name": "Widgets CI",
+            "slug": "widgets-ci"
+          },
+          "output": {
+            "title": "Widget test failed",
+            "summary": "Expected blue.",
+            "text": "AssertionError"
+          }
+        }
+      ],
+      "workflow_runs": [
+        {
+          "id": 31,
+          "node_id": "WR_31",
+          "name": "Widget CI",
+          "display_title": "Fix widget flicker",
+          "workflow_id": 21,
+          "run_number": 4,
+          "run_attempt": 1,
+          "event": "pull_request",
+          "status": "completed",
+          "conclusion": "failure",
+          "head_branch": "fix-widget",
+          "head_sha": "<feature>",
+          "path": ".github/workflows/test.yml",
+          "created_at": "2026-01-02T00:00:00Z",
+          "updated_at": "2026-01-02T00:01:00Z",
+          "run_started_at": "2026-01-02T00:00:00Z",
+          "actor": {
+            "login": "mira",
+            "id": 12
+          },
+          "head_commit": {
+            "id": "<feature>",
+            "message": "Fix flicker",
+            "timestamp": "2026-01-01T00:01:00Z",
+            "author": {
+              "name": "Mira",
+              "email": "mira@example.invalid"
+            }
+          },
+          "log": {
+            "$fixture_blob": "runlog"
+          },
+          "url": "https://api.github.com/repos/acme/widgets/actions/runs/31",
+          "html_url": "https://github.com/acme/widgets/actions/runs/31",
+          "jobs_url": "https://api.github.com/repos/acme/widgets/actions/runs/31/jobs",
+          "logs_url": "https://api.github.com/repos/acme/widgets/actions/runs/31/logs",
+          "artifacts_url": "https://api.github.com/repos/acme/widgets/actions/runs/31/artifacts",
+          "workflow_url": "https://api.github.com/repos/acme/widgets/actions/workflows/21",
+          "check_suite_id": 201,
+          "check_suite_node_id": "CS_201"
+        }
+      ],
+      "jobs": [
+        {
+          "id": 41,
+          "node_id": "J_41",
+          "run_id": 31,
+          "run_attempt": 1,
+          "name": "test",
+          "status": "completed",
+          "conclusion": "failure",
+          "started_at": "2026-01-02T00:00:00Z",
+          "completed_at": "2026-01-02T00:01:00Z",
+          "head_sha": "<feature>",
+          "steps": [
+            {
+              "name": "Check widgets",
+              "number": 1,
+              "status": "completed",
+              "conclusion": "failure",
+              "started_at": "2026-01-02T00:00:00Z",
+              "completed_at": "2026-01-02T00:01:00Z"
+            }
+          ],
+          "log": {
+            "$fixture_blob": "log"
+          },
+          "url": "https://api.github.com/repos/acme/widgets/actions/jobs/41",
+          "html_url": "https://github.com/acme/widgets/actions/runs/31/job/41",
+          "check_run_url": "https://api.github.com/repos/acme/widgets/check-runs/61"
+        }
+      ],
+      "artifacts": [
+        {
+          "id": 51,
+          "node_id": "A_51",
+          "run_id": 31,
+          "name": "widget-report",
+          "size_in_bytes": 10,
+          "expired": false,
+          "created_at": "2026-01-02T00:00:00Z",
+          "updated_at": "2026-01-02T00:01:00Z",
+          "expires_at": "2027-01-02T00:00:00Z",
+          "archive": {
+            "$fixture_blob": "artifact"
+          }
+        }
+      ],
+      "releases": [
+        {
+          "id": 111,
+          "node_id": "RE_111",
+          "tag_name": "v1.0.0",
+          "target_commitish": "main",
+          "name": "Widget One",
+          "body": "First widgets.",
+          "draft": false,
+          "prerelease": false,
+          "created_at": "2026-01-01T00:00:00Z",
+          "published_at": "2026-01-02T00:00:00Z",
+          "author": {
+            "login": "mira",
+            "id": 12
+          },
+          "assets": []
+        }
+      ],
+      "contents": {},
+      "files": {
+        "7": [
+          {
+            "sha": "<widget_blob>",
+            "filename": "widget.txt",
+            "status": "modified",
+            "additions": 1,
+            "deletions": 1,
+            "changes": 2,
+            "patch": "@@ -1 +1 @@\n-old\n+fixed"
+          }
+        ],
+        "8": [
+          {
+            "sha": "<guide_blob>",
+            "filename": "guide.txt",
+            "status": "added",
+            "additions": 1,
+            "deletions": 0,
+            "changes": 1,
+            "patch": "@@ -0,0 +1 @@\n+Widget guide"
+          }
+        ]
+      }
+    }
+  }
+}

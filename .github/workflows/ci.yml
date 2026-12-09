@@ -26,6 +26,17 @@ jobs:
       - run: python -m pip install ./sdk/python
       - run: python -m unittest discover -s sdk/python/tests -v
 
+  github:
+    name: GitHub service
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f services/github/Dockerfile --target tests -t doubleagent-github-tests .
+      - run: docker run --rm doubleagent-github-tests
+      - run: docker run --rm --entrypoint ruff doubleagent-github-tests check doubleagent scripts tests server contracts
+      - run: docker run --rm --entrypoint ruff doubleagent-github-tests format --check doubleagent scripts tests server contracts
+      - run: docker run --rm --entrypoint python doubleagent-github-tests -m scripts.list_routes --check
+
   linear:
     name: Linear service
     runs-on: ubuntu-latest
@@ -137,11 +148,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: jdx/mise-action@v2
       - uses: actions/setup-python@v5
-        if: matrix.service == 'linear' || matrix.service == 'islo'
+        if: matrix.service == 'linear' || matrix.service == 'islo' || matrix.service == 'github'
         with:
           python-version: "3.12"
       - uses: astral-sh/setup-uv@v6
-        if: matrix.service == 'linear' || matrix.service == 'islo'
+        if: matrix.service == 'linear' || matrix.service == 'islo' || matrix.service == 'github'
       - name: Download CLI binary
         uses: actions/download-artifact@v4
         with:
