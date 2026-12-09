@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "doubleagent-github"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["doubleagent-sdk", "graphql-core==3.2.6"]
+
+[dependency-groups]
+dev = ["pytest==8.4.2", "ruff==0.12.12"]
+
+[tool.uv.sources]
+doubleagent-sdk = { path = "../../sdk/python" }
+
+[tool.hatch.build.targets.wheel]
+packages = ["doubleagent", "scripts"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["tests", "."]
+
+[tool.ruff]
+line-length = 200
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "W"]
+ignore = ["E731"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E501"]
+"scripts/*" = ["E501"]

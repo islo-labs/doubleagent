@@ -1,0 +1,375 @@
+{
+  "source": "GitHub REST API, GET only",
+  "repository": "cli/cli",
+  "recorded_at": "2026-11-22T18:06:37.241774+00:00",
+  "contracts": [
+    {
+      "name": "repository",
+      "remote": "repos/cli/cli",
+      "local": "",
+      "select": "",
+      "fields": [
+        "id",
+        "node_id",
+        "name",
+        "full_name",
+        "private",
+        "default_branch",
+        "owner.login"
+      ],
+      "skeleton": {
+        "id": "integer",
+        "node_id": "string",
+        "name": "string",
+        "full_name": "string",
+        "private": "boolean",
+        "default_branch": "string",
+        "owner.login": "string"
+      }
+    },
+    {
+      "name": "issue",
+      "remote": "repos/cli/cli/issues/15127",
+      "local": "/issues/1",
+      "select": "",
+      "fields": [
+        "id",
+        "node_id",
+        "number",
+        "title",
+        "body",
+        "state",
+        "user.login",
+        "created_at",
+        "updated_at"
+      ],
+      "skeleton": {
+        "id": "integer",
+        "node_id": "string",
+        "number": "integer",
+        "title": "string",
+        "body": "string",
+        "state": "string",
+        "user.login": "string",
+        "created_at": "string",
+        "updated_at": "string"
+      }
+    },
+    {
+      "name": "pull",
+      "remote": "repos/cli/cli/pulls/15127",
+      "local": "/pulls/7",
+      "select": "",
+      "fields": [
+        "id",
+        "node_id",
+        "number",
+        "title",
+        "state",
+        "head.sha",
+        "head.ref",
+        "base.sha",
+        "base.ref",
+        "merged"
+      ],
+      "skeleton": {
+        "id": "integer",
+        "node_id": "string",
+        "number": "integer",
+        "title": "string",
+        "state": "string",
+        "head.sha": "string",
+        "head.ref": "string",
+        "base.sha": "string",
+        "base.ref": "string",
+        "merged": "boolean"
+      }
+    },
+    {
+      "name": "issue_comments",
+      "remote": "repos/cli/cli/issues/15127/comments",
+      "local": "/issues/7/comments",
+      "select": "[]",
+      "fields": [
+        "id",
+        "node_id",
+        "body",
+        "user.login",
+        "created_at",
+        "updated_at"
+      ],
+      "skeleton": {
+        "id": "integer",
+        "node_id": "string",
+        "body": "string",
+        "user.login": "string",
+        "created_at": "string",
+        "updated_at": "string"
+      }
+    },
+    {
+      "name": "review_comments",
+      "remote": "repos/cli/cli/pulls/15127/comments",
+      "local": "/pulls/7/comments",
+      "select": "[]",
+      "fields": [
+        "id",
+        "node_id",
+        "body",
+        "path",
+        "commit_id",
+        "original_commit_id",
+        "user.login"
+      ],
+      "skeleton": {
+        "id": "integer",
+        "node_id": "string",
+        "body": "string",
+        "path": "string",
+        "commit_id": "string",
+        "original_commit_id": "string",
+        "user.login": "string"
+      }
+    },
+    {
+      "name": "reviews",
+      "remote": "repos/cli/cli/pulls/15127/reviews",
+      "local": "/pulls/7/reviews",
+      "select": "[]",
+      "fields": [
+        "id",
+        "node_id",
+        "body",
+        "state",
+        "commit_id",
+        "user.login"
+      ],
+      "skeleton": {
+        "id": "integer",
+        "node_id": "string",
+        "body": "string",
+        "state": "string",
+        "commit_id": "string",
+        "user.login": "string"
+      }
+    },
+    {
+      "name": "pull_files",
+      "remote": "repos/cli/cli/pulls/15127/files",
+      "local": "/pulls/7/files",
+      "select": "[]",
+      "fields": [
+        "sha",
+        "filename",
+        "status",
+        "additions",
+        "deletions",
+        "changes"
+      ],
+      "skeleton": {
+        "sha": "string",
+        "filename": "string",
+        "status": "string",
+        "additions": "integer",
+        "deletions": "integer",
+        "changes": "integer"
+      }
+    },
+    {
+      "name": "workflow_runs",
+      "remote": "repos/cli/cli/actions/runs?head_sha=de06af2c2ea536d5722fda35dc2001565f9b9f64&per_page=1",
+      "local": "/actions/runs",
+      "select": "workflow_runs.[]",
+      "fields": [
+        "id",
+        "name",
+        "head_sha",
+        "status",
+        "conclusion"
+      ],
+      "skeleton": {
+        "id": "integer",
+        "name": "string",
+        "head_sha": "string",
+        "status": "string",
+        "conclusion": "string"
+      }
+    },
+    {
+      "name": "jobs",
+      "remote": "repos/cli/cli/actions/runs/45050991745/jobs",
+      "local": "/actions/runs/31/jobs",
+      "select": "jobs.[]",
+      "fields": [
+        "id",
+        "name",
+        "status",
+        "conclusion",
+        "steps"
+      ],
+      "skeleton": {
+        "id": "integer",
+        "name": "string",
+        "status": "string",
+        "conclusion": "string",
+        "steps": "array"
+      }
+    },
+    {
+      "name": "artifacts",
+      "remote": "repos/cli/cli/actions/artifacts?per_page=1",
+      "local": "/actions/runs/31/artifacts",
+      "select": "artifacts.[]",
+      "fields": [
+        "id",
+        "name",
+        "size_in_bytes",
+        "expired"
+      ],
+      "skeleton": {
+        "id": "integer",
+        "name": "string",
+        "size_in_bytes": "integer",
+        "expired": "boolean"
+      }
+    },
+    {
+      "name": "contents",
+      "remote": "repos/cli/cli/contents/README.md",
+      "local": "/contents/README.md",
+      "select": "",
+      "fields": [
+        "name",
+        "path",
+        "sha",
+        "size",
+        "type",
+        "encoding",
+        "content"
+      ],
+      "skeleton": {
+        "name": "string",
+        "path": "string",
+        "sha": "string",
+        "size": "integer",
+        "type": "string",
+        "encoding": "string",
+        "content": "string"
+      }
+    },
+    {
+      "name": "tree",
+      "remote": "repos/cli/cli/git/trees/b651c448115044fba4839dda5219925e193d66ae",
+      "local": "/git/trees/{head}",
+      "select": "tree.[]",
+      "fields": [
+        "path",
+        "mode",
+        "type",
+        "sha"
+      ],
+      "skeleton": {
+        "path": "string",
+        "mode": "string",
+        "type": "string",
+        "sha": "string"
+      }
+    },
+    {
+      "name": "commit",
+      "remote": "repos/cli/cli/commits/b651c448115044fba4839dda5219925e193d66ae",
+      "local": "/commits/{head}",
+      "select": "",
+      "fields": [
+        "sha",
+        "node_id",
+        "commit.message",
+        "commit.tree.sha",
+        "commit.author.name",
+        "parents"
+      ],
+      "skeleton": {
+        "sha": "string",
+        "node_id": "string",
+        "commit.message": "string",
+        "commit.tree.sha": "string",
+        "commit.author.name": "string",
+        "parents": "array"
+      }
+    },
+    {
+      "name": "compare",
+      "remote": "repos/cli/cli/compare/de06af2c2ea536d5722fda35dc2001565f9b9f64...b651c448115044fba4839dda5219925e193d66ae",
+      "local": "/compare/{base}...{head}",
+      "select": "",
+      "fields": [
+        "status",
+        "ahead_by",
+        "behind_by",
+        "total_commits",
+        "commits",
+        "files",
+        "base_commit.sha",
+        "merge_base_commit.sha"
+      ],
+      "skeleton": {
+        "status": "string",
+        "ahead_by": "integer",
+        "behind_by": "integer",
+        "total_commits": "integer",
+        "commits": "array",
+        "files": "array",
+        "base_commit.sha": "string",
+        "merge_base_commit.sha": "string"
+      }
+    },
+    {
+      "name": "readme",
+      "remote": "repos/cli/cli/readme",
+      "local": "/readme",
+      "select": "",
+      "fields": [
+        "name",
+        "path",
+        "sha",
+        "size",
+        "type",
+        "encoding",
+        "content"
+      ],
+      "skeleton": {
+        "name": "string",
+        "path": "string",
+        "sha": "string",
+        "size": "integer",
+        "type": "string",
+        "encoding": "string",
+        "content": "string"
+      }
+    },
+    {
+      "name": "releases",
+      "remote": "repos/cli/cli/releases?per_page=1",
+      "local": "/releases",
+      "select": "[]",
+      "fields": [
+        "id",
+        "node_id",
+        "tag_name",
+        "name",
+        "body",
+        "draft",
+        "prerelease"
+      ],
+      "skeleton": {
+        "id": "integer",
+        "node_id": "string",
+        "tag_name": "string",
+        "name": "string",
+        "body": "string",
+        "draft": "boolean",
+        "prerelease": "boolean"
+      }
+    }
+  ]
+}
