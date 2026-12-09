@@ -1,11 +1,20 @@
+use super::StatusArgs;
 use colored::Colorize;
-use doubleagent_core::{Config, ProcessManager};
+use doubleagent_core::{Config, ProcessManager, ServiceDefinition};
+use serde_json::json;
+use std::fs;
+use std::path::Path;
 
-pub async fn run() -> anyhow::Result<()> {
+pub async fn run(args: StatusArgs) -> anyhow::Result<()> {
     let config = Config::load()?;
     let manager = ProcessManager::load(&config.state_file)?;
 
-    let services = manager.running_services();
+    let mut services = manager.running_services();
+    services.sort();
+
+    if args.json {
+        return print_json(&manager, &services).await;
+    }
 
     if services.is_empty() {
         println!("No services running");
@@ -27,7 +36,7 @@ pub async fn run() -> anyhow::Result<()> {
                 "unhealthy".red()
             };
 
-            let url = format!("http://localhost:{}", info.port);
+            let url = info.url();
             let status = format!("[{}]", health);
             println!(
                 "  {} {} {} {}",
@@ -41,4 +50,34 @@ pub async fn run() -> anyhow::Result<()> {
     }
 
     Ok(())
+}
+
+/// One JSON object for a runner to record: the CLI version and what each service is. No token and no token path.
+async fn print_json(manager: &ProcessManager, services: &[String]) -> anyhow::Result<()> {
+    let mut rows = Vec::new();
+    for name in services {
+        let Some(info) = manager.get_info(name) else {
+            continue;
+        };
+        rows.push(json!({
+            "name": name,
+            "version": service_version(&info.service_path),
+            "url": info.url(),
+            "port": info.port,
+            "pid": info.pid,
+            "started_at": info.started_at,
+            "healthy": manager.check_health(name).await,
+        }));
+    }
+    let out = json!({"cli_version": env!("CARGO_PKG_VERSION"), "services": rows});
+    println!("{}", serde_json::to_string_pretty(&out)?);
+    Ok(())
+}
+
+/// The `version` in the running service's own `service.yaml`.
+fn service_version(service_path: &str) -> Option<String> {
+    let text = fs::read_to_string(Path::new(service_path).join("service.yaml")).ok()?;
+    serde_yaml::from_str::<ServiceDefinition>(&text)
+        .ok()?
+        .version
 }

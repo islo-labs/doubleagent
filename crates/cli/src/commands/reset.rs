@@ -1,6 +1,6 @@
 use super::ResetArgs;
 use colored::Colorize;
-use doubleagent_core::{Config, ProcessManager};
+use doubleagent_core::{Config, ProcessManager, CONTROL_HEADER};
 
 pub async fn run(args: ResetArgs) -> anyhow::Result<()> {
     let config = Config::load()?;
@@ -21,10 +21,14 @@ pub async fn run(args: ResetArgs) -> anyhow::Result<()> {
         if let Some(info) = manager.get_info(service_name) {
             print!("{} Resetting {}...", "↻".blue(), service_name);
 
-            let url = format!("http://localhost:{}/_doubleagent/reset", info.port);
+            let url = format!("{}/_doubleagent/reset", info.url());
             let client = reqwest::Client::new();
+            let mut request = client.post(&url);
+            if let Some(token) = info.control_token()? {
+                request = request.header(CONTROL_HEADER, token);
+            }
 
-            match client.post(&url).send().await {
+            match request.send().await {
                 Ok(resp) if resp.status().is_success() => {
                     println!(" {}", "✓".green());
                 }

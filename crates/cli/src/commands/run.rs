@@ -30,7 +30,7 @@ pub async fn run(args: RunArgs) -> anyhow::Result<()> {
             if let Some(info) = manager.get_info(service_name) {
                 started_services.push(StartedService {
                     name: service_name.clone(),
-                    url: format!("http://localhost:{}", info.port),
+                    url: info.url(),
                 });
                 println!(
                     "  {} {} already running on port {}",

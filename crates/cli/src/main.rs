@@ -36,7 +36,7 @@ async fn run() -> anyhow::Result<()> {
         commands::Commands::Add(args) => run_command!("add", commands::add::run(args)),
         commands::Commands::Start(args) => run_command!("start", commands::start::run(args)),
         commands::Commands::Stop(args) => run_command!("stop", commands::stop::run(args)),
-        commands::Commands::Status => run_command!("status", commands::status::run()),
+        commands::Commands::Status(args) => run_command!("status", commands::status::run(args)),
         commands::Commands::Reset(args) => run_command!("reset", commands::reset::run(args)),
         commands::Commands::Seed(args) => run_command!("seed", commands::seed::run(args)),
         commands::Commands::List(args) => run_command!("list", commands::list::run(args)),
