@@ -1,0 +1,1388 @@
+[
+ {
+  "name": "A/issues/after-cursor-outside-filter",
+  "query": "query($f:IssueFilter!,$a:String){ issues(filter:$f,first:1,after:$a){ nodes{id} pageInfo{hasNextPage endCursor} } }",
+  "vars": {
+   "f": {
+    "team": {
+     "id": {
+      "eq": "$team_id"
+     }
+    },
+    "number": {
+     "eq": "$number_plus_1"
+    }
+   },
+   "a": "$issue_id"
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "A/issues/filter-id-eq-identifier",
+  "query": "query($f:IssueFilter!){ issues(filter:$f,first:5){ nodes{id} } }",
+  "vars": {
+   "f": {
+    "id": {
+     "eq": "$ident"
+    }
+   }
+  },
+  "count": true,
+  "auth": true
+ },
+ {
+  "name": "A/issues/filter-title-eq-null",
+  "query": "query($f:IssueFilter!){ issues(filter:$f,first:5){ nodes{id} } }",
+  "vars": {
+   "f": {
+    "title": {
+     "eq": null
+    },
+    "team": {
+     "id": {
+      "eq": "$team_id"
+     }
+    }
+   }
+  },
+  "count": true,
+  "auth": true
+ },
+ {
+  "name": "A/issues/filter-number-eq-null",
+  "query": "query($f:IssueFilter!){ issues(filter:$f,first:5){ nodes{id} } }",
+  "vars": {
+   "f": {
+    "number": {
+     "eq": null
+    },
+    "team": {
+     "id": {
+      "eq": "$team_id"
+     }
+    }
+   }
+  },
+  "count": true,
+  "auth": true
+ },
+ {
+  "name": "A/issues/filter-state-id-eq-null",
+  "query": "query($f:IssueFilter!){ issues(filter:$f,first:5){ nodes{id} } }",
+  "vars": {
+   "f": {
+    "state": {
+     "id": {
+      "eq": null
+     }
+    },
+    "team": {
+     "id": {
+      "eq": "$team_id"
+     }
+    }
+   }
+  },
+  "count": true,
+  "auth": true
+ },
+ {
+  "name": "A/issues/filter-team-null",
+  "query": "query($f:IssueFilter!){ issues(filter:$f,first:1){ nodes{id} } }",
+  "vars": {
+   "f": {
+    "team": null
+   }
+  },
+  "count": true,
+  "auth": true
+ },
+ {
+  "name": "A/issues/filter-team-id-eq-null",
+  "query": "query($f:IssueFilter!){ issues(filter:$f,first:5){ nodes{id} } }",
+  "vars": {
+   "f": {
+    "team": {
+     "id": {
+      "eq": null
+     }
+    }
+   }
+  },
+  "count": true,
+  "auth": true
+ },
+ {
+  "name": "A/issues/filter-team-id-garbage",
+  "query": "query($f:IssueFilter!){ issues(filter:$f,first:5){ nodes{id} } }",
+  "vars": {
+   "f": {
+    "team": {
+     "id": {
+      "eq": "not-a-uuid"
+     }
+    }
+   }
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "A/issues/filter-team-id-is-key",
+  "query": "query($f:IssueFilter!){ issues(filter:$f,first:5){ nodes{id} } }",
+  "vars": {
+   "f": {
+    "team": {
+     "id": {
+      "eq": "$team_key"
+     }
+    }
+   }
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "A/issues/filter-id-garbage",
+  "query": "query($f:IssueFilter!){ issues(filter:$f,first:5){ nodes{id} } }",
+  "vars": {
+   "f": {
+    "id": {
+     "eq": "nope"
+    }
+   }
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "A/issues/filter-number-fractional",
+  "query": "query($f:IssueFilter!){ issues(filter:$f,first:5){ nodes{id} } }",
+  "vars": {
+   "f": {
+    "number": {
+     "eq": 1.5
+    }
+   }
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "A/issues/filter-number-zero",
+  "query": "query($f:IssueFilter!){ issues(filter:$f,first:5){ nodes{id} } }",
+  "vars": {
+   "f": {
+    "number": {
+     "eq": 0
+    }
+   }
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "A/issues/filter-number-negative",
+  "query": "query($f:IssueFilter!){ issues(filter:$f,first:5){ nodes{id} } }",
+  "vars": {
+   "f": {
+    "number": {
+     "eq": -1
+    }
+   }
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "A/issues/filter-team-key-eq-lowercase-ident-prefix",
+  "query": "query($f:IssueFilter!){ issues(filter:$f,first:1){ nodes{id} } }",
+  "vars": {
+   "f": {
+    "team": {
+     "key": {
+      "eq": "$ident_lower"
+     }
+    }
+   }
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "A/issues/filter-state-team",
+  "query": "query($f:IssueFilter!){ issues(filter:$f,first:1){ nodes{id} } }",
+  "vars": {
+   "f": {
+    "state": {
+     "team": {
+      "id": {
+       "eq": "$team_id"
+      }
+     }
+    }
+   }
+  },
+  "count": true,
+  "auth": true
+ },
+ {
+  "name": "A/issue/comments-first-zero",
+  "query": "query($id:String!){ issue(id:$id){ comments(first:0){ nodes{id} } } }",
+  "vars": {
+   "id": "$issue_id"
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "A/issue/comments-after-garbage",
+  "query": "query($id:String!){ issue(id:$id){ comments(first:1,after:\"garbage\"){ nodes{id} } } }",
+  "vars": {
+   "id": "$issue_id"
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "A/issue/readback-selection",
+  "query": "query($id:String!){ issue(id:$id){ id identifier number url createdAt updatedAt title description state{id name type} team{id key} } }",
+  "vars": {
+   "id": "$ident"
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "A/issues/after-empty-string",
+  "query": "query($f:IssueFilter!){ issues(filter:$f,first:1,after:\"\"){ nodes{id} } }",
+  "vars": {
+   "f": {
+    "team": {
+     "id": {
+      "eq": "$team_id"
+     }
+    }
+   }
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "err/missing-team-key",
+  "query": "{ team(id: \"ZZZZZZ\") { id } }",
+  "vars": {},
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "err/missing-issue-bad-ident",
+  "query": "{ issue(id: \"ZZZZZZ-999999\") { id } }",
+  "vars": {},
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "err/after-empty",
+  "query": "query($f:IssueFilter!){ issues(filter:$f,first:1,after:\"\"){ nodes{id} } }",
+  "vars": {
+   "f": {
+    "team": {
+     "id": {
+      "eq": "$team_id"
+     }
+    }
+   }
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "err/after-null",
+  "query": "query($f:IssueFilter!){ issues(filter:$f,first:1,after:null){ nodes{id} } }",
+  "vars": {
+   "f": {
+    "team": {
+     "id": {
+      "eq": "$team_id"
+     }
+    }
+   }
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "err/first-null",
+  "query": "query($f:IssueFilter!){ issues(filter:$f,first:null){ nodes{id} } }",
+  "vars": {
+   "f": {
+    "team": {
+     "id": {
+      "eq": "$team_id"
+     }
+    }
+   }
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "err/comments-first-zero",
+  "query": "query($id:String!){ issue(id:$id){ comments(first:0){ nodes{id} } } }",
+  "vars": {
+   "id": "$issue_id"
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "err/teams-first-251",
+  "query": "{ teams(first:251){ nodes{id} } }",
+  "vars": {},
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "err/filter-null",
+  "query": "{ issues(filter:null,first:1){ nodes{id} } }",
+  "vars": {},
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "err/filter-field-null",
+  "query": "{ issues(filter:{title:null},first:1){ nodes{id} } }",
+  "vars": {},
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "err/filter-eq-null",
+  "query": "{ issues(filter:{title:{eq:null}},first:1){ nodes{id} } }",
+  "vars": {},
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "err/query-empty",
+  "query": "",
+  "vars": {},
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "err/query-whitespace",
+  "query": "   ",
+  "vars": {},
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "err/comment-only",
+  "query": "# just a comment",
+  "vars": {},
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "err/unknown-arg-typo",
+  "query": "{ issues(first:1, bogusArg:1){ nodes{id} } }",
+  "vars": {},
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "err/scalar-subselection",
+  "query": "{ viewer { id { x } } }",
+  "vars": {},
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "err/unused-variable",
+  "query": "query($unused:String){ viewer { id } }",
+  "vars": {},
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "err/undefined-variable",
+  "query": "{ issue(id:$nope){ id } }",
+  "vars": {},
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "err/variable-type-mismatch",
+  "query": "query($id:Int!){ issue(id:$id){ id } }",
+  "vars": {
+   "id": 1
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "err/unknown-fragment",
+  "query": "{ viewer { ...NoSuchFrag } }",
+  "vars": {},
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "err/fragment-only",
+  "query": "fragment F on User { id }",
+  "vars": {},
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "err/duplicate-operation-name",
+  "query": "query A { viewer { id } } query A { viewer { id } }",
+  "vars": {},
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "err/anonymous-and-named-op",
+  "query": "{ viewer { id } } query A { viewer { id } }",
+  "vars": {},
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "err/multiple-validation-errors",
+  "query": "{ bogusA bogusB }",
+  "vars": {},
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "err/subscription-invalid-field",
+  "query": "subscription { viewer { id } }",
+  "vars": {},
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "err/multi-op-no-name",
+  "query": "query A { viewer { id } } query B { teams(first:1){ nodes{id} } }",
+  "vars": {},
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "err/var-null-for-nonnull",
+  "query": "query($id:String!){ issue(id:$id){ id } }",
+  "vars": {
+   "id": null
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "err/var-int-for-string",
+  "query": "query($id:String!){ issue(id:$id){ id } }",
+  "vars": {
+   "id": 123
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "err/var-float-for-int",
+  "query": "query($f:Int){ issues(first:$f){ nodes{id} } }",
+  "vars": {
+   "f": 1.5
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "err/var-string-for-int",
+  "query": "query($f:Int){ issues(first:$f){ nodes{id} } }",
+  "vars": {
+   "f": "1"
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "err/var-null-in-nonnull-list",
+  "query": "query($f:IssueFilter!){ issues(filter:$f,first:1){ nodes{id} } }",
+  "vars": {
+   "f": {
+    "and": [
+     null
+    ]
+   }
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "err/var-bad-string-comparator",
+  "query": "query($f:IssueFilter!){ issues(filter:$f,first:1){ nodes{id} } }",
+  "vars": {
+   "f": {
+    "title": {
+     "bogusComp": "x"
+    }
+   }
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "ok/var-extra-unused",
+  "query": "query($id:String!){ issue(id:$id){ id } }",
+  "vars": {
+   "id": "$issue_id",
+   "extraUnused": 1
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "partial/ok-plus-missing-nonnull",
+  "query": "{ viewer { id } issue(id:\"00000000-0000-4000-8000-000000000000\"){ id } }",
+  "vars": {},
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "partial/two-missing-roots",
+  "query": "{ a: issue(id:\"00000000-0000-4000-8000-000000000000\"){ id } b: team(id:\"00000000-0000-4000-8000-000000000000\"){ id } }",
+  "vars": {},
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "partial/nested-bad-comments",
+  "query": "query($id:String!){ issue(id:$id){ id comments(first:0){ nodes{id} } } }",
+  "vars": {
+   "id": "$issue_id"
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "partial/nested-in-issues",
+  "query": "{ issues(first:1){ nodes{ id comments(first:0){ nodes{id} } } } }",
+  "vars": {},
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "partial/nullable-comment-issue",
+  "query": "query($id:String!){ issue(id:$id){ id comments(first:1){ nodes{ id issue{ id comments(first:0){ nodes{id} } } } } } }",
+  "vars": {
+   "id": "$issue_id"
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "intro/typename-root",
+  "query": "{ __typename }",
+  "vars": {},
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "intro/schema-roots",
+  "query": "{ __schema { queryType { name } mutationType { name } subscriptionType { name } } }",
+  "vars": {},
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "intro/type-issue",
+  "query": "{ __type(name: \"Issue\") { name kind } }",
+  "vars": {},
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "intro/type-missing",
+  "query": "{ __type(name: \"DoesNotExist\") { name kind } }",
+  "vars": {},
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "C/C2/nest/issues-after-v1-uuid",
+  "query": "{ issues(first:1, after:\"6ba7b810-9dad-11d1-80b4-00c04fd430c8\"){ nodes{id} } }",
+  "vars": {},
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "C/C2/nest/issues-after-v5-uuid",
+  "query": "{ issues(first:1, after:\"886313e1-3b8a-5372-9b90-0c9aee199e5d\"){ nodes{id} } }",
+  "vars": {},
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "C/C2/multi/missing-issue-plus-paging",
+  "query": "{ issue(id:\"00000000-0000-4000-8000-000000000000\"){id} issues(first:0){nodes{id}} }",
+  "vars": {},
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "C/C2/var/filter-id-eq-bool",
+  "query": "query($f:IssueFilter){ issues(filter:$f, first:1){ nodes{id} } }",
+  "vars": {
+   "f": {
+    "id": {
+     "eq": true
+    }
+   }
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "C/C2/var/filter-as-string",
+  "query": "query($f:IssueFilter){ issues(filter:$f, first:1){ nodes{id} } }",
+  "vars": {
+   "f": "{\"team\": {\"id\": {\"eq\": \"$team_id\"}}}"
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "C/C2/var/filter-list-for-object",
+  "query": "query($f:IssueFilter){ issues(filter:$f, first:1){ nodes{id} } }",
+  "vars": {
+   "f": [
+    {
+     "team": {
+      "id": {
+       "eq": "$team_id"
+      }
+     }
+    }
+   ]
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "C/C2/var/and-list-var-null-item",
+  "query": "query($a:[IssueFilter!]){ issues(filter:{and:$a}, first:5){ nodes{id} } }",
+  "vars": {
+   "a": [
+    null
+   ]
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "C/C2/var/nested-object-for-string",
+  "query": "query($id:String!){ issue(id:$id){ id } }",
+  "vars": {
+   "id": {
+    "x": 1
+   }
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "C/C2/var/list-for-string",
+  "query": "query($id:String!){ issue(id:$id){ id } }",
+  "vars": {
+   "id": [
+    "$issue_id"
+   ]
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "C/C2/mixgap/real-field-plus-typo",
+  "query": "query($id:String!){ issue(id:$id){ priority bogusField123 } }",
+  "vars": {
+   "id": "$issue_id"
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "C/C2/mixgap/orderBy-bad-enum",
+  "query": "{ issues(first:1, orderBy: bogusEnum){ nodes{id} } }",
+  "vars": {},
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "C/C2/mixgap/fragment-on-live-type",
+  "query": "query($id:String!){ issue(id:$id){ id ... on Cycle { id } } }",
+  "vars": {
+   "id": "$issue_id"
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "C/C2/mixgap/filter-real-plus-bogus",
+  "query": "query($f:IssueFilter){ issues(filter:$f, first:1){ nodes{id} } }",
+  "vars": {
+   "f": {
+    "priority": {
+     "eq": 1
+    },
+    "bogusField123": {
+     "eq": 1
+    }
+   }
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "C/C2/mixgap/unused-live-type-var",
+  "query": "query($o:PaginationOrderBy){ viewer{ id } }",
+  "vars": {},
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "C/C2/multi2/missing-team-plus-teams-paging",
+  "query": "{ team(id:\"00000000-0000-4000-8000-000000000000\"){id} teams(first:0){nodes{id}} }",
+  "vars": {},
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "C/C2/multi2/missing-issue-plus-filter-error",
+  "query": "{ issue(id:\"00000000-0000-4000-8000-000000000000\"){id} issues(filter:{number:{eq:0}}, first:1){nodes{id}} }",
+  "vars": {},
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "C/C2/multi2/missing-issue-plus-cursor-not-found",
+  "query": "{ issue(id:\"00000000-0000-4000-8000-000000000000\"){id} issues(first:1, after:\"00000000-0000-4000-8000-000000000000\"){nodes{id}} }",
+  "vars": {},
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "C/C2/var3/first-var-null-after-issue",
+  "query": "query($n:Int,$a:String){ issues(first:$n, after:$a){ nodes{id} pageInfo{hasNextPage} } }",
+  "vars": {
+   "n": null,
+   "a": "$issue_id"
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "C/C2/var3/comments-first-null-after-comment",
+  "query": "query($id:String!){ issue(id:$id){ comments(first:null, after:$id){ nodes{id} } } }",
+  "vars": {
+   "id": "$issue_id"
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "C/C2/var3/first-null-after-zero",
+  "query": "query { issues(first:null, after:\"00000000-0000-4000-8000-000000000000\"){ nodes{id} } }",
+  "vars": {},
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "C/C2/var2/first-null-after-issue",
+  "query": "query($a:String){ issues(first:null, after:$a){ nodes{id} } }",
+  "vars": {
+   "a": "$issue_id"
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "D/paging/after-uuid-v5",
+  "query": "query { issues(first:1, after:\"a0000000-0000-5000-8000-000000000001\"){ nodes{id} } }",
+  "vars": {},
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "D/paging/after-uuid-v1",
+  "query": "query { issues(first:1, after:\"a0000000-0000-1000-8000-000000000001\"){ nodes{id} } }",
+  "vars": {},
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "D/paging/teams-after-uuid-v5",
+  "query": "query { teams(first:1, after:\"a0000000-0000-5000-8000-000000000001\"){ nodes{id} } }",
+  "vars": {},
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "D/paging/team-states-after-uuid-v5",
+  "query": "query($id:String!){ team(id:$id){ states(first:1, after:\"a0000000-0000-5000-8000-000000000001\"){ nodes{id} } } }",
+  "vars": {
+   "id": "$team_id"
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "D/paging/comments-after-uuid-v5",
+  "query": "query($id:String!){ issue(id:$id){ comments(first:1, after:\"a0000000-0000-5000-8000-000000000001\"){ nodes{id} } } }",
+  "vars": {
+   "id": "$issue_id"
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "D/paging/labels-after-uuid-v5",
+  "query": "query($id:String!){ issue(id:$id){ labels(first:1, after:\"a0000000-0000-5000-8000-000000000001\"){ nodes{id} } } }",
+  "vars": {
+   "id": "$issue_id"
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "D/paging/first-null-after-valid",
+  "query": "query($a:String){ issues(first:null, after:$a){ nodes{id} pageInfo{hasNextPage hasPreviousPage startCursor endCursor} } }",
+  "vars": {
+   "a": "$issue_id"
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "D/paging/first-var-null-after-valid",
+  "query": "query($f:Int,$a:String){ issues(first:$f, after:$a){ nodes{id} pageInfo{hasNextPage hasPreviousPage} } }",
+  "vars": {
+   "f": null,
+   "a": "$issue_id"
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "D/paging/teams-first-null-after-valid",
+  "query": "query($a:String){ teams(first:null, after:$a){ nodes{id} } }",
+  "vars": {
+   "a": "$team_id"
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "D/paging/team-states-first-null-after-valid",
+  "query": "query($id:String!,$a:String){ team(id:$id){ states(first:null, after:$a){ nodes{id} } } }",
+  "vars": {
+   "id": "$team_id",
+   "a": "$state_id"
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "D/filter/or-nonmatch-and-empty-obj",
+  "query": "query($f:IssueFilter!){ issues(filter:$f, first:5){ nodes{id} } }",
+  "vars": {
+   "f": {
+    "team": {
+     "id": {
+      "eq": "$team_id"
+     }
+    },
+    "or": [
+     {
+      "number": {
+       "eq": 99999999
+      }
+     },
+     {}
+    ]
+   }
+  },
+  "count": true,
+  "auth": true
+ },
+ {
+  "name": "D/filter/or-nonmatch-and-empty-or",
+  "query": "query($f:IssueFilter!){ issues(filter:$f, first:5){ nodes{id} } }",
+  "vars": {
+   "f": {
+    "team": {
+     "id": {
+      "eq": "$team_id"
+     }
+    },
+    "or": [
+     {
+      "number": {
+       "eq": 99999999
+      }
+     },
+     {
+      "or": []
+     }
+    ]
+   }
+  },
+  "count": true,
+  "auth": true
+ },
+ {
+  "name": "D/filter/or-nonmatch-and-empty-and",
+  "query": "query($f:IssueFilter!){ issues(filter:$f, first:5){ nodes{id} } }",
+  "vars": {
+   "f": {
+    "team": {
+     "id": {
+      "eq": "$team_id"
+     }
+    },
+    "or": [
+     {
+      "number": {
+       "eq": 99999999
+      }
+     },
+     {
+      "and": []
+     }
+    ]
+   }
+  },
+  "count": true,
+  "auth": true
+ },
+ {
+  "name": "D/filter/or-nonmatch-and-null-title",
+  "query": "query($f:IssueFilter!){ issues(filter:$f, first:5){ nodes{id} } }",
+  "vars": {
+   "f": {
+    "team": {
+     "id": {
+      "eq": "$team_id"
+     }
+    },
+    "or": [
+     {
+      "number": {
+       "eq": 99999999
+      }
+     },
+     {
+      "title": null
+     }
+    ]
+   }
+  },
+  "count": true,
+  "auth": true
+ },
+ {
+  "name": "D/filter/or-nonmatch-and-null-team",
+  "query": "query($f:IssueFilter!){ issues(filter:$f, first:5){ nodes{id} } }",
+  "vars": {
+   "f": {
+    "team": {
+     "id": {
+      "eq": "$team_id"
+     }
+    },
+    "or": [
+     {
+      "number": {
+       "eq": 99999999
+      }
+     },
+     {
+      "team": null
+     }
+    ]
+   }
+  },
+  "count": true,
+  "auth": true
+ },
+ {
+  "name": "D/filter/or-nonmatch-and-null-id",
+  "query": "query($f:IssueFilter!){ issues(filter:$f, first:5){ nodes{id} } }",
+  "vars": {
+   "f": {
+    "team": {
+     "id": {
+      "eq": "$team_id"
+     }
+    },
+    "or": [
+     {
+      "number": {
+       "eq": 99999999
+      }
+     },
+     {
+      "id": null
+     }
+    ]
+   }
+  },
+  "count": true,
+  "auth": true
+ },
+ {
+  "name": "D/filter/or-nonmatch-and-null-number",
+  "query": "query($f:IssueFilter!){ issues(filter:$f, first:5){ nodes{id} } }",
+  "vars": {
+   "f": {
+    "team": {
+     "id": {
+      "eq": "$team_id"
+     }
+    },
+    "or": [
+     {
+      "number": {
+       "eq": 99999999
+      }
+     },
+     {
+      "number": null
+     }
+    ]
+   }
+  },
+  "count": true,
+  "auth": true
+ },
+ {
+  "name": "D/filter/or-empty-obj-and-single-match",
+  "query": "query($f:IssueFilter!){ issues(filter:$f, first:5){ nodes{id} } }",
+  "vars": {
+   "f": {
+    "team": {
+     "id": {
+      "eq": "$team_id"
+     }
+    },
+    "or": [
+     {},
+     {
+      "number": {
+       "eq": "$number"
+      }
+     }
+    ]
+   }
+  },
+  "count": true,
+  "auth": true
+ },
+ {
+  "name": "D/filter/team-or-nonmatch-and-empty-obj",
+  "query": "query($f:IssueFilter!){ issues(filter:$f, first:5){ nodes{id} } }",
+  "vars": {
+   "f": {
+    "team": {
+     "or": [
+      {
+       "key": {
+        "eq": "ZZZZNOPE"
+       }
+      },
+      {}
+     ]
+    }
+   }
+  },
+  "count": true,
+  "auth": true
+ },
+ {
+  "name": "D/filter/state-or-nonmatch-and-empty-obj",
+  "query": "query($f:IssueFilter!){ issues(filter:$f, first:5){ nodes{id} } }",
+  "vars": {
+   "f": {
+    "team": {
+     "id": {
+      "eq": "$team_id"
+     }
+    },
+    "state": {
+     "or": [
+      {
+       "type": {
+        "eq": "bogus"
+       }
+      },
+      {}
+     ]
+    }
+   }
+  },
+  "count": true,
+  "auth": true
+ },
+ {
+  "name": "G/nullable-err+missing-root",
+  "query": "query($issue_id:String!){ a:issue(id:$issue_id){ id comments(first:1){ nodes{ id issue { comments(first:0){ nodes{ id } } } } } } b:issue(id:\"00000000-0000-4000-8000-000000000000\"){ id } }",
+  "vars": {
+   "issue_id": "$issue_id"
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "G/missing-root+nullable-err",
+  "query": "query($issue_id:String!){ b:issue(id:\"00000000-0000-4000-8000-000000000000\"){ id } a:issue(id:$issue_id){ id comments(first:1){ nodes{ id issue { comments(first:0){ nodes{ id } } } } } } }",
+  "vars": {
+   "issue_id": "$issue_id"
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "H/E/two-absorbed",
+  "query": "query($id: String!) { a: issue(id: $id) { id comments(first: 1) { nodes { id issue { comments(first: 0) { nodes { id } } } } } } b: issue(id: $id) { id comments(first: 1) { nodes { id issue { comments(first: 0) { nodes { id } } } } } } }",
+  "vars": {
+   "id": "$issue_id"
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "H/E/absorbed+issues-first0",
+  "query": "query($id: String!) { a: issue(id: $id) { id comments(first: 1) { nodes { id issue { comments(first: 0) { nodes { id } } } } } } b: issues(first: 0) { nodes { id } } }",
+  "vars": {
+   "id": "$issue_id"
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "H/E/issues-first0+absorbed",
+  "query": "query($id: String!) { b: issues(first: 0) { nodes { id } } a: issue(id: $id) { id comments(first: 1) { nodes { id issue { comments(first: 0) { nodes { id } } } } } } }",
+  "vars": {
+   "id": "$issue_id"
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "H/E/absorbed+team-missing",
+  "query": "query($id: String!) { a: issue(id: $id) { id comments(first: 1) { nodes { id issue { comments(first: 0) { nodes { id } } } } } } b: team(id: \"ZZZQ\") { id } }",
+  "vars": {
+   "id": "$issue_id"
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "H/E/absorbed+viewer+issue-missing",
+  "query": "query($id: String!) { a: issue(id: $id) { id comments(first: 1) { nodes { id issue { comments(first: 0) { nodes { id } } } } } } v: viewer { id } c: issue(id: \"00000000-0000-0000-0000-000000000000\") { id } }",
+  "vars": {
+   "id": "$issue_id"
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "H/E/missing-team+missing-issue+absorbed",
+  "query": "query($id: String!) { c: issue(id: \"00000000-0000-0000-0000-000000000000\") { id } t: team(id: \"ZZZQ\") { id } a: issue(id: $id) { id comments(first: 1) { nodes { id issue { comments(first: 0) { nodes { id } } } } } } }",
+  "vars": {
+   "id": "$issue_id"
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "H/E/absorbed-cursor+viewer",
+  "query": "query($id: String!) { a: issue(id: $id) { id comments(first: 1) { nodes { id issue { comments(first: 1, after: \"6f1c0f9e-2b7a-4c1e-9d3a-8e5b7c2a1f40\") { nodes { id } } } } } } v: viewer { id } }",
+  "vars": {
+   "id": "$issue_id"
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "H/E/absorbed-cursor+teams-bad-after",
+  "query": "query($id: String!) { a: issue(id: $id) { id comments(first: 1) { nodes { id issue { comments(first: 1, after: \"6f1c0f9e-2b7a-4c1e-9d3a-8e5b7c2a1f40\") { nodes { id } } } } } } t: teams(first: 1, after: \"garbage\") { nodes { id } } }",
+  "vars": {
+   "id": "$issue_id"
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "H/E/absorbed+absorbed-cursor",
+  "query": "query($id: String!) { a: issue(id: $id) { id comments(first: 1) { nodes { id issue { comments(first: 0) { nodes { id } } } } } } b: issue(id: $id) { id comments(first: 1) { nodes { id issue { comments(first: 1, after: \"6f1c0f9e-2b7a-4c1e-9d3a-8e5b7c2a1f40\") { nodes { id } } } } } } }",
+  "vars": {
+   "id": "$issue_id"
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "H/E/fragment-merged-absorbed+missing",
+  "query": "query($id: String!) { a: issue(id: $id) { ...F } a: issue(id: $id) { id } z: issue(id: \"00000000-0000-0000-0000-000000000000\") { id } } fragment F on Issue { id comments(first: 1) { nodes { id issue { comments(first: 0) { nodes { id } } } } } }",
+  "vars": {
+   "id": "$issue_id"
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "H/E/absorbed+teams-first0-nested-states",
+  "query": "query($id: String!) { a: issue(id: $id) { id comments(first: 1) { nodes { id issue { comments(first: 0) { nodes { id } } } } } } t: teams(first: 1) { nodes { states(first: 0) { nodes { id } } } } }",
+  "vars": {
+   "id": "$issue_id"
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "H/F/num-var-string",
+  "query": "query($n: Float) { issues(filter: {number: {eq: $n}}) { nodes { id } } }",
+  "vars": {
+   "n": "5"
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "H/F/num-var-bool",
+  "query": "query($n: Float) { issues(filter: {number: {eq: $n}}) { nodes { id } } }",
+  "vars": {
+   "n": true
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "H/F/filter-var-num-string",
+  "query": "query($f: IssueFilter) { issues(filter: $f) { nodes { id } } }",
+  "vars": {
+   "f": {
+    "number": {
+     "eq": "1"
+    }
+   }
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "H/F/filter-var-title-int",
+  "query": "query($f: IssueFilter) { issues(filter: $f) { nodes { id } } }",
+  "vars": {
+   "f": {
+    "title": {
+     "eq": 1
+    }
+   }
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "H/F/first-var-float",
+  "query": "query($n: Int) { issues(first: $n) { nodes { id } } }",
+  "vars": {
+   "n": 1.5
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "H/F/first-var-string",
+  "query": "query($n: Int) { issues(first: $n) { nodes { id } } }",
+  "vars": {
+   "n": "10"
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "H/F/first-var-huge",
+  "query": "query($n: Int) { issues(first: $n) { nodes { id } } }",
+  "vars": {
+   "n": 2147483648
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "H/F/team-id-int-inline",
+  "query": "{ team(id: 123) { id } }",
+  "vars": {},
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "H/F/issue-id-var-int",
+  "query": "query($id: String!) { issue(id: $id) { id } }",
+  "vars": {
+   "id": 5
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "H/F/issue-id-var-list",
+  "query": "query($id: String!) { issue(id: $id) { id } }",
+  "vars": {
+   "id": [
+    "ZZZQ-1"
+   ]
+  },
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "H/F/team-id-lead-space",
+  "query": "{ team(id: \" 00000000-0000-0000-0000-000000000000\") { id } }",
+  "vars": {},
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "H/F/team-key-trail-space",
+  "query": "{ team(id: \"ZZZQ \") { id } }",
+  "vars": {},
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "H/F/issues-id-eq-upper-zero",
+  "query": "{ issues(filter: {id: {eq: \"00000000-0000-0000-0000-000000000000\"}}) { nodes { id } } }",
+  "vars": {},
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "H/F/issues-id-eq-space",
+  "query": "{ issues(filter: {id: {eq: \" 00000000-0000-0000-0000-000000000000\"}}) { nodes { id } } }",
+  "vars": {},
+  "count": false,
+  "auth": true
+ },
+ {
+  "name": "H/F/teams-filter-id-int",
+  "query": "{ issues(filter: {team: {id: {eq: 5}}}) { nodes { id } } }",
+  "vars": {},
+  "count": false,
+  "auth": true
+ }
+]

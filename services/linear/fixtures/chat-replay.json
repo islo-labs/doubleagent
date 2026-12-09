@@ -1,0 +1,164 @@
+{
+  "source": {
+    "repository": "islo-labs/islo-evals",
+    "commit": "3fd881f50cefa621c5fd5baa5da7e4720a23ef96",
+    "item": "01-review-in-chat",
+    "method": "chat_eval.linear_world.replay with synthetic builder Records; client replay, no model inference"
+  },
+  "base_url": "https://linear.example.test",
+  "world": {
+    "comments": [
+      {
+        "body": "Pre-cutoff investigation",
+        "createdAt": "2026-11-01T00:00:00Z",
+        "id": "2b746c4e-e5c8-53ea-b873-d38acd7f92e0",
+        "issueId": "9cc0af23-73df-52c4-81b4-798231003da7",
+        "parentId": null,
+        "updatedAt": "2026-11-01T00:00:00Z",
+        "userId": "fc40eaa0-e3b5-58a6-b7fe-809b1d79d8ab"
+      }
+    ],
+    "id": "chat-linear",
+    "issues": [
+      {
+        "assigneeId": null,
+        "createdAt": "2026-11-01T00:00:00Z",
+        "creatorId": "fc40eaa0-e3b5-58a6-b7fe-809b1d79d8ab",
+        "description": "Pre-cutoff context",
+        "id": "9cc0af23-73df-52c4-81b4-798231003da7",
+        "labelIds": [
+          "57dfa128-b895-58f0-85f8-6721f8c3a23c"
+        ],
+        "number": 1,
+        "parentId": null,
+        "projectId": "9fdbb943-9d04-5c78-860f-303b731b19bb",
+        "stateId": "1528747f-a77e-53bf-8714-79833fb204a8",
+        "teamId": "83014282-1f24-587e-bf03-7cd17dc57084",
+        "title": "Investigate widgets",
+        "updatedAt": "2026-11-01T00:00:00Z"
+      }
+    ],
+    "labels": [
+      {
+        "id": "57dfa128-b895-58f0-85f8-6721f8c3a23c",
+        "name": "Bug"
+      }
+    ],
+    "now": "2026-11-02T00:00:00Z",
+    "projects": [
+      {
+        "id": "9fdbb943-9d04-5c78-860f-303b731b19bb",
+        "name": "Widgets launch"
+      }
+    ],
+    "states": [
+      {
+        "id": "1528747f-a77e-53bf-8714-79833fb204a8",
+        "name": "Todo",
+        "teamId": "83014282-1f24-587e-bf03-7cd17dc57084",
+        "type": "unstarted"
+      },
+      {
+        "id": "8ee3b2dd-91c9-5505-a14f-69209bc416fa",
+        "name": "Done",
+        "teamId": "83014282-1f24-587e-bf03-7cd17dc57084",
+        "type": "completed"
+      }
+    ],
+    "teams": [
+      {
+        "defaultStateId": "1528747f-a77e-53bf-8714-79833fb204a8",
+        "id": "83014282-1f24-587e-bf03-7cd17dc57084",
+        "key": "ACME",
+        "name": "Widgets"
+      }
+    ],
+    "users": [
+      {
+        "id": "fc40eaa0-e3b5-58a6-b7fe-809b1d79d8ab",
+        "name": "Alice"
+      }
+    ],
+    "viewerId": "fc40eaa0-e3b5-58a6-b7fe-809b1d79d8ab"
+  },
+  "calls": [
+    {
+      "request": {
+        "body": {
+          "query": "query($id:String!){ issue(id:$id){ title state { id } project { id name } } }",
+          "variables": {
+            "id": "ACME-1"
+          }
+        },
+        "method": "POST",
+        "path": "/graphql",
+        "query": {}
+      },
+      "status": 200,
+      "response": {
+        "data": {
+          "issue": {
+            "title": "Investigate widgets",
+            "state": {
+              "id": "1528747f-a77e-53bf-8714-79833fb204a8"
+            },
+            "project": {
+              "id": "9fdbb943-9d04-5c78-860f-303b731b19bb",
+              "name": "Widgets launch"
+            }
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "query": "mutation($id:String!,$state:String!){issueUpdate(id:$id,input:{stateId:$state}){success}}",
+          "variables": {
+            "id": "9cc0af23-73df-52c4-81b4-798231003da7",
+            "state": "8ee3b2dd-91c9-5505-a14f-69209bc416fa"
+          }
+        },
+        "method": "POST",
+        "path": "/graphql",
+        "query": {}
+      },
+      "status": 200,
+      "response": {
+        "data": {
+          "issueUpdate": {
+            "success": true
+          }
+        }
+      }
+    },
+    {
+      "request": {
+        "body": {
+          "query": "query($id:String!){ issue(id:$id){ title state { id } project { id name } } }",
+          "variables": {
+            "id": "ACME-1"
+          }
+        },
+        "method": "POST",
+        "path": "/graphql",
+        "query": {}
+      },
+      "status": 200,
+      "response": {
+        "data": {
+          "issue": {
+            "title": "Investigate widgets",
+            "state": {
+              "id": "8ee3b2dd-91c9-5505-a14f-69209bc416fa"
+            },
+            "project": {
+              "id": "9fdbb943-9d04-5c78-860f-303b731b19bb",
+              "name": "Widgets launch"
+            }
+          }
+        }
+      }
+    }
+  ]
+}
