@@ -132,6 +132,7 @@ def running_server(store, cert=None, key=None):
     server.RequestHandlerClass = GatewayHandler
     if cert:
         context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+        context.minimum_version = ssl.TLSVersion.TLSv1_2
         context.load_cert_chain(cert, key)
         server.socket = context.wrap_socket(server.socket, server_side=True)
         server.base_url = f"https://localhost:{server.server_port}"
@@ -175,6 +176,7 @@ def gateway(backend, cert, key, *, port=18440, run_header="X-Doubleagent-Run-Tok
 
     server = ThreadingHTTPServer(("127.0.0.1", port), Forward)
     context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+    context.minimum_version = ssl.TLSVersion.TLSv1_2
     context.load_cert_chain(cert, key)
     server.socket = context.wrap_socket(server.socket, server_side=True)
     thread = Thread(target=lambda: server.serve_forever(poll_interval=0.01), daemon=True)

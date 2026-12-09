@@ -33,10 +33,10 @@ def validation(message: str) -> dict:
 
 def _rewrite(value, base: str):
     if isinstance(value, str):
-        if value.startswith("https://api.github.com"):
-            return base + "/api/v3" + value[len("https://api.github.com") :]
-        if value.startswith("https://github.com"):
-            return base + value[len("https://github.com") :]
+        origin = re.match(r"\Ahttps://(api\.github\.com|github\.com)(?=[/?#]|\Z)", value)
+        if origin:
+            prefix = "/api/v3" if origin[1] == "api.github.com" else ""
+            return base + prefix + value[origin.end() :]
         if value.startswith("git@github.com:"):
             return base + "/" + value[len("git@github.com:") :]
         if value.startswith("https://raw.githubusercontent.com/"):
