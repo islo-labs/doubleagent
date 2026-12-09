@@ -1,0 +1,16 @@
+import os
+import unittest
+
+from doubleagent_sdk.testing import Client, ProtocolContract
+
+
+class TestProtocol(ProtocolContract, unittest.TestCase):
+    client = Client(
+        os.environ["DOUBLEAGENT_{{ENV_NAME}}_URL"],
+        control_token=os.environ.get("DA_CONTROL_TOKEN"),
+        run_token_header=os.environ.get("DA_RUN_TOKEN_HEADER", "X-Doubleagent-Run-Token"),
+    )
+    fixture = {"items": {"example": "before"}}
+    read_path = write_path = "/items/example"
+    write_body = {"value": "after"}
+    rejected_body = {"value": ""}

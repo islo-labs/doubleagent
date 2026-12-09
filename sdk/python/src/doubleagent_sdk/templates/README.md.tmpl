@@ -1,0 +1,30 @@
+# {{NAME}}
+
+This example uses the installed `doubleagent-sdk` package. Activate the Python
+environment containing the SDK before running the CLI (it invokes `python3`).
+
+```bash
+doubleagent start --local .
+```
+
+Seed a run with `POST /_doubleagent/seed` and the JSON in `fixtures/example.json`.
+Read `GET /items/example` or write `PUT /items/example` with `{"value":"after"}`.
+Send the seed response's `run_token` in `X-Doubleagent-Run-Token` on API requests.
+Reset with `POST /_doubleagent/reset` and `{"run_id":"<seed response run_id>"}`.
+
+From a project with this fake under `services/{{NAME}}/`, run the local protocol
+checks with `doubleagent contract {{NAME}}`. They launch and stop the fake.
+For an already-running server:
+
+```bash
+DOUBLEAGENT_{{ENV_NAME}}_URL=http://localhost:8080 python3 -m unittest discover -s contracts -v
+```
+
+For hosted use, run `python3 server/main.py --hosted --base-url https://fake.example.test`
+with a nonempty `DA_CONTROL_TOKEN` in the environment. Control calls, including
+health, must send it in `X-Doubleagent-Control-Token`. The current Rust CLI's
+health probe is unauthenticated, so use `start --local` for private local use;
+launch hosted services directly or through a deployment that authenticates health.
+
+Add vendor behavior and official-client contract tests for the API you fake.
+This example tests SDK protocol behavior only; it claims no vendor fidelity.

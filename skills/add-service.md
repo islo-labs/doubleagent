@@ -1,5 +1,9 @@
 # Add a New Service to DoubleAgent
 
+For an isolated Python service, start with the [SDK author guide](../docs/python-sdk.md)
+and its packaged template instead of implementing run/control plumbing yourself.
+The research and vendor-client contract steps below still apply.
+
 You are tasked with adding a new fake service to DoubleAgent. Follow these steps:
 
 ## Context
