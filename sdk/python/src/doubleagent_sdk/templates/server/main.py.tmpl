@@ -1,0 +1,39 @@
+"""A minimal fake. All mutable data belongs to run.world."""
+
+from doubleagent_sdk import BadRequest, Gap, Reply, Service, serve
+
+
+class Items(Service):
+    def validate(self, world):
+        if not isinstance(world.get("items"), dict):
+            raise BadRequest("fixture needs an items object")
+        if any(not isinstance(value, str) or not value for value in world["items"].values()):
+            raise BadRequest("item values must be nonempty strings")
+
+
+service = Items()
+route = service.route
+
+
+@route("GET", "/items/{key}")
+def read(run, request, params):
+    key = params["key"]
+    if key not in run.world["items"]:
+        raise Gap("item is not in this world")
+    return Reply(data={"key": key, "value": run.world["items"][key],
+                       "url": f"{run.base_url}/items/{key}"})
+
+
+@route("PUT", "/items/{key}")
+def write(run, request, params):
+    value = request.json().get("value")
+    # Mutate before validating to demonstrate the core's transaction rollback.
+    # Ordinary handlers should validate first when possible.
+    run.world["items"][params["key"]] = value
+    if not isinstance(value, str) or not value:
+        raise BadRequest("value must be a nonempty string")
+    return read(run, request, params)
+
+
+if __name__ == "__main__":
+    serve(service)

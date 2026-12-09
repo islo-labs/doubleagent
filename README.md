@@ -4,6 +4,9 @@
 
 # doubleagent
 
+Writing your own Python fake? The [service SDK guide](docs/python-sdk.md) covers
+the installable package, isolated runs, a working template and protocol tests.
+
 **Test against real APIs without the real APIs.**
 
 High-fidelity fakes of third-party services for AI agent development. Run dozens of agents in parallel, iterate fast, and never worry about rate limits, state cleanup, or API costs.

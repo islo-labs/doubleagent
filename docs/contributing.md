@@ -24,6 +24,10 @@ When you run `doubleagent start` or `doubleagent contract`, the CLI will automat
 
 ## Adding a New Service
 
+For Python services with per-run isolation, use the [SDK and working scaffold](python-sdk.md).
+It supplies control endpoints, authentication and rollback; the global examples
+below remain available for simpler services.
+
 Read the [service protocol](service-protocol.md) for required endpoints, optional
 run isolation, control authentication and advertised URLs. The examples below
 show a simple local service with global state; hosted services also require

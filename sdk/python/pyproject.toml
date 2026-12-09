@@ -1,0 +1,14 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "doubleagent-sdk"
+version = "0.1.0"
+description = "Isolated Python fake services for the DoubleAgent service protocol"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/doubleagent_sdk"]

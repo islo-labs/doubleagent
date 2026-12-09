@@ -1,0 +1,9 @@
+name: {{NAME}}
+version: "1.0"
+description: A toy item API built on the Python service SDK
+runs: true
+run_token_header: X-Doubleagent-Run-Token
+server:
+  command: ["python3", "main.py"]
+contracts:
+  command: ["python3", "-m", "unittest", "discover", "-s", ".", "-v"]
