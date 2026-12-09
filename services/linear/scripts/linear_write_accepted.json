@@ -1,0 +1,14 @@
+{
+ "classes": {
+  "GAP": "a real Linear field, argument or type the fake does not serve; it answers 404 unsupported instead of inventing a value"
+ },
+ "patterns": {
+  "VALUE": {
+   "*.createdAt": "live timestamps advance while the fake clock is frozen",
+   "*.updatedAt": "live timestamps advance while the fake clock is frozen"
+  }
+ },
+ "cases": {
+  "create/description-rich-long": "live canonicalizes markdown descriptions; the fake preserves trimmed input"
+ }
+}

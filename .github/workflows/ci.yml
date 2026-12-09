@@ -26,6 +26,24 @@ jobs:
       - run: python -m pip install ./sdk/python
       - run: python -m unittest discover -s sdk/python/tests -v
 
+  linear:
+    name: Linear service
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v6
+      - run: uv run --frozen pytest -q
+        working-directory: services/linear
+      - run: uv run --frozen python -m scripts.linear_write_diff --compare scripts/linear_write_fixture.json
+        working-directory: services/linear
+      - run: uv run --frozen ruff check linear scripts tests server
+        working-directory: services/linear
+      - run: uv run --frozen ruff format --check linear scripts tests server
+        working-directory: services/linear
+
   fmt:
     name: Format
     runs-on: ubuntu-latest
@@ -102,6 +120,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: jdx/mise-action@v2
+      - uses: actions/setup-python@v5
+        if: matrix.service == 'linear'
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v6
+        if: matrix.service == 'linear'
       - name: Download CLI binary
         uses: actions/download-artifact@v4
         with:

@@ -1,0 +1,184 @@
+# Observed subset of Linear schema introspected read-only on 2026-11-29.
+# Unsupported fields/arguments are deliberately absent. See docs/linear.md.
+
+type Comment {
+  id: ID!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  body: String!
+  issue: Issue
+  issueId: String
+  parent: Comment
+  parentId: String
+  user: User
+  url: String!
+}
+
+type CommentConnection {
+  nodes: [Comment!]!
+  pageInfo: PageInfo!
+}
+
+input CommentCreateInput {
+  body: String
+  issueId: String
+  parentId: String
+}
+
+type CommentPayload {
+  comment: Comment!
+  lastSyncId: Float!
+  success: Boolean!
+}
+
+scalar DateTime
+
+input IDComparator {
+  eq: ID
+}
+
+type Issue {
+  id: ID!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+  number: Float!
+  title: String!
+  team: Team!
+  project: Project
+  creator: User
+  assignee: User
+  state: WorkflowState!
+  identifier: String!
+  url: String!
+  parent: Issue
+  comments(after: String, first: Int): CommentConnection!
+  labels(after: String, first: Int): IssueLabelConnection!
+  description: String
+}
+
+type IssueConnection {
+  nodes: [Issue!]!
+  pageInfo: PageInfo!
+}
+
+input IssueCreateInput {
+  title: String
+  description: String
+  parentId: String
+  teamId: String!
+  stateId: String
+}
+
+input IssueFilter {
+  id: IssueIDComparator
+  number: NumberComparator
+  title: StringComparator
+  team: TeamFilter
+  state: WorkflowStateFilter
+  and: [IssueFilter!]
+  or: [IssueFilter!]
+}
+
+input IssueIDComparator {
+  eq: ID
+}
+
+type IssueLabel {
+  id: ID!
+  name: String!
+}
+
+type IssueLabelConnection {
+  nodes: [IssueLabel!]!
+  pageInfo: PageInfo!
+}
+
+type IssuePayload {
+  issue: Issue
+  lastSyncId: Float!
+  success: Boolean!
+}
+
+input IssueUpdateInput {
+  stateId: String
+}
+
+type Mutation {
+  commentCreate(input: CommentCreateInput!): CommentPayload!
+  issueCreate(input: IssueCreateInput!): IssuePayload!
+  issueUpdate(input: IssueUpdateInput!, id: String!): IssuePayload!
+}
+
+input NumberComparator {
+  eq: Float
+}
+
+type PageInfo {
+  hasPreviousPage: Boolean!
+  hasNextPage: Boolean!
+  startCursor: String
+  endCursor: String
+}
+
+type Project {
+  id: ID!
+  name: String!
+}
+
+type Query {
+  issues(filter: IssueFilter, after: String, first: Int): IssueConnection!
+  issue(id: String!): Issue!
+  teams(after: String, first: Int): TeamConnection!
+  team(id: String!): Team!
+  viewer: User!
+}
+
+input StringComparator {
+  eq: String
+  contains: String
+}
+
+type Team {
+  id: ID!
+  name: String!
+  key: String!
+  states(after: String, first: Int): WorkflowStateConnection!
+}
+
+type TeamConnection {
+  nodes: [Team!]!
+  pageInfo: PageInfo!
+}
+
+input TeamFilter {
+  id: IDComparator
+  name: StringComparator
+  key: StringComparator
+  and: [TeamFilter!]
+  or: [TeamFilter!]
+}
+
+type User {
+  id: ID!
+  name: String!
+}
+
+type WorkflowState {
+  id: ID!
+  name: String!
+  type: String!
+}
+
+type WorkflowStateConnection {
+  nodes: [WorkflowState!]!
+  pageInfo: PageInfo!
+}
+
+input WorkflowStateFilter {
+  id: IDComparator
+  name: StringComparator
+  type: StringComparator
+  team: TeamFilter
+  and: [WorkflowStateFilter!]
+  or: [WorkflowStateFilter!]
+}

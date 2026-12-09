@@ -1,0 +1,4250 @@
+{
+ "meta": {
+  "default_state": "defaultIssueState",
+  "requests": 237,
+  "created": 59,
+  "deleted": 59,
+  "remaining": 0
+ },
+ "cases": [
+  {
+   "name": "create/basic",
+   "digest": "d293b3c875b7",
+   "steps": [
+    {
+     "http": 200,
+     "data": {
+      "issueCreate": {
+       "issue": {
+        "createdAt": "$issue1_u",
+        "creator": {
+         "id": "$viewer_id"
+        },
+        "description": "plain description",
+        "id": "$issue1",
+        "identifier": "$issue1_ident",
+        "number": "$issue1_n",
+        "parent": "null",
+        "state": {
+         "id": "$state_default",
+         "type": "backlog"
+        },
+        "team": {
+         "id": "$team_id"
+        },
+        "title": "PROBE-$run basic",
+        "updatedAt": "$issue1_u",
+        "url": "url:probe-$run-basic"
+       },
+       "lastSyncId": "int",
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "issue": {
+       "createdAt": "$issue1_u",
+       "creator": {
+        "id": "$viewer_id"
+       },
+       "description": "plain description",
+       "id": "$issue1",
+       "identifier": "$issue1_ident",
+       "number": "$issue1_n",
+       "parent": "null",
+       "state": {
+        "id": "$state_default",
+        "type": "backlog"
+       },
+       "team": {
+        "id": "$team_id"
+       },
+       "title": "PROBE-$run basic",
+       "updatedAt": "$issue1_u",
+       "url": "url:probe-$run-basic"
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "issues": {
+       "nodes": [
+        {
+         "id": "$issue1",
+         "number": "$issue1_n",
+         "title": "PROBE-$run basic"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "issues": {
+       "nodes": [
+        {
+         "id": "$issue1",
+         "number": "$issue1_n",
+         "title": "PROBE-$run basic"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "issues": {
+       "nodes": [
+        {
+         "id": "$issue1",
+         "number": "$issue1_n",
+         "title": "PROBE-$run basic"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "create/payload-typename",
+   "digest": "5c0b9f921c1b",
+   "steps": [
+    {
+     "http": 200,
+     "data": {
+      "issueCreate": {
+       "__typename": "IssuePayload",
+       "issue": {
+        "__typename": "Issue",
+        "id": "uuid"
+       },
+       "lastSyncId": "int",
+       "success": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "create/trim",
+   "digest": "690275a77aba",
+   "steps": [
+    {
+     "http": 200,
+     "data": {
+      "issueCreate": {
+       "issue": {
+        "createdAt": "$issue1_u",
+        "creator": {
+         "id": "$viewer_id"
+        },
+        "description": "padded description",
+        "id": "$issue1",
+        "identifier": "$issue1_ident",
+        "number": "$issue1_n",
+        "parent": "null",
+        "state": {
+         "id": "$state_default",
+         "type": "backlog"
+        },
+        "team": {
+         "id": "$team_id"
+        },
+        "title": "PROBE-$run trimmed title",
+        "updatedAt": "$issue1_u",
+        "url": "url:probe-$run-trimmed-title"
+       },
+       "lastSyncId": "int",
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "issue": {
+       "createdAt": "$issue1_u",
+       "creator": {
+        "id": "$viewer_id"
+       },
+       "description": "padded description",
+       "id": "$issue1",
+       "identifier": "$issue1_ident",
+       "number": "$issue1_n",
+       "parent": "null",
+       "state": {
+        "id": "$state_default",
+        "type": "backlog"
+       },
+       "team": {
+        "id": "$team_id"
+       },
+       "title": "PROBE-$run trimmed title",
+       "updatedAt": "$issue1_u",
+       "url": "url:probe-$run-trimmed-title"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "create/empty-description",
+   "digest": "0994e2c65503",
+   "steps": [
+    {
+     "http": 200,
+     "data": {
+      "issueCreate": {
+       "issue": {
+        "createdAt": "$issue1_u",
+        "creator": {
+         "id": "$viewer_id"
+        },
+        "description": "null",
+        "id": "$issue1",
+        "identifier": "$issue1_ident",
+        "number": "$issue1_n",
+        "parent": "null",
+        "state": {
+         "id": "$state_default",
+         "type": "backlog"
+        },
+        "team": {
+         "id": "$team_id"
+        },
+        "title": "PROBE-$run empty description",
+        "updatedAt": "$issue1_u",
+        "url": "url:probe-$run-empty-description"
+       },
+       "lastSyncId": "int",
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "issue": {
+       "createdAt": "$issue1_u",
+       "creator": {
+        "id": "$viewer_id"
+       },
+       "description": "null",
+       "id": "$issue1",
+       "identifier": "$issue1_ident",
+       "number": "$issue1_n",
+       "parent": "null",
+       "state": {
+        "id": "$state_default",
+        "type": "backlog"
+       },
+       "team": {
+        "id": "$team_id"
+       },
+       "title": "PROBE-$run empty description",
+       "updatedAt": "$issue1_u",
+       "url": "url:probe-$run-empty-description"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "create/whitespace-description",
+   "digest": "3593773a04ce",
+   "steps": [
+    {
+     "http": 200,
+     "data": {
+      "issueCreate": {
+       "issue": {
+        "createdAt": "$issue1_u",
+        "creator": {
+         "id": "$viewer_id"
+        },
+        "description": "",
+        "id": "$issue1",
+        "identifier": "$issue1_ident",
+        "number": "$issue1_n",
+        "parent": "null",
+        "state": {
+         "id": "$state_default",
+         "type": "backlog"
+        },
+        "team": {
+         "id": "$team_id"
+        },
+        "title": "PROBE-$run whitespace description",
+        "updatedAt": "$issue1_u",
+        "url": "url:probe-$run-whitespace-description"
+       },
+       "lastSyncId": "int",
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "issue": {
+       "createdAt": "$issue1_u",
+       "creator": {
+        "id": "$viewer_id"
+       },
+       "description": "",
+       "id": "$issue1",
+       "identifier": "$issue1_ident",
+       "number": "$issue1_n",
+       "parent": "null",
+       "state": {
+        "id": "$state_default",
+        "type": "backlog"
+       },
+       "team": {
+        "id": "$team_id"
+       },
+       "title": "PROBE-$run whitespace description",
+       "updatedAt": "$issue1_u",
+       "url": "url:probe-$run-whitespace-description"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "create/no-description",
+   "digest": "c89402f3053f",
+   "steps": [
+    {
+     "http": 200,
+     "data": {
+      "issueCreate": {
+       "issue": {
+        "createdAt": "$issue1_u",
+        "creator": {
+         "id": "$viewer_id"
+        },
+        "description": "null",
+        "id": "$issue1",
+        "identifier": "$issue1_ident",
+        "number": "$issue1_n",
+        "parent": "null",
+        "state": {
+         "id": "$state_default",
+         "type": "backlog"
+        },
+        "team": {
+         "id": "$team_id"
+        },
+        "title": "PROBE-$run no description",
+        "updatedAt": "$issue1_u",
+        "url": "url:probe-$run-no-description"
+       },
+       "lastSyncId": "int",
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "issue": {
+       "createdAt": "$issue1_u",
+       "creator": {
+        "id": "$viewer_id"
+       },
+       "description": "null",
+       "id": "$issue1",
+       "identifier": "$issue1_ident",
+       "number": "$issue1_n",
+       "parent": "null",
+       "state": {
+        "id": "$state_default",
+        "type": "backlog"
+       },
+       "team": {
+        "id": "$team_id"
+       },
+       "title": "PROBE-$run no description",
+       "updatedAt": "$issue1_u",
+       "url": "url:probe-$run-no-description"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "create/sequence",
+   "digest": "141aecd05823",
+   "steps": [
+    {
+     "http": 200,
+     "data": {
+      "issueCreate": {
+       "issue": {
+        "createdAt": "$issue1_u",
+        "creator": {
+         "id": "$viewer_id"
+        },
+        "description": "null",
+        "id": "$issue1",
+        "identifier": "$issue1_ident",
+        "number": "$issue1_n",
+        "parent": "null",
+        "state": {
+         "id": "$state_default",
+         "type": "backlog"
+        },
+        "team": {
+         "id": "$team_id"
+        },
+        "title": "PROBE-$run first in a row",
+        "updatedAt": "$issue1_u",
+        "url": "url:probe-$run-first-in-a-row"
+       },
+       "lastSyncId": "int",
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "issueCreate": {
+       "issue": {
+        "createdAt": "$issue2_u",
+        "creator": {
+         "id": "$viewer_id"
+        },
+        "description": "null",
+        "id": "$issue2",
+        "identifier": "$issue2_ident",
+        "number": "$issue1_n_next",
+        "parent": "null",
+        "state": {
+         "id": "$state_default",
+         "type": "backlog"
+        },
+        "team": {
+         "id": "$team_id"
+        },
+        "title": "PROBE-$run second in a row",
+        "updatedAt": "$issue2_u",
+        "url": "url:probe-$run-second-in-a-row"
+       },
+       "lastSyncId": "int",
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "issue": {
+       "createdAt": "$issue2_u",
+       "creator": {
+        "id": "$viewer_id"
+       },
+       "description": "null",
+       "id": "$issue2",
+       "identifier": "$issue2_ident",
+       "number": "$issue1_n_next",
+       "parent": "null",
+       "state": {
+        "id": "$state_default",
+        "type": "backlog"
+       },
+       "team": {
+        "id": "$team_id"
+       },
+       "title": "PROBE-$run second in a row",
+       "updatedAt": "$issue2_u",
+       "url": "url:probe-$run-second-in-a-row"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "create/stateId-started",
+   "digest": "1e2de4bcd84a",
+   "steps": [
+    {
+     "http": 200,
+     "data": {
+      "issueCreate": {
+       "issue": {
+        "createdAt": "$issue1_u",
+        "creator": {
+         "id": "$viewer_id"
+        },
+        "description": "null",
+        "id": "$issue1",
+        "identifier": "$issue1_ident",
+        "number": "$issue1_n",
+        "parent": "null",
+        "state": {
+         "id": "$state_started",
+         "type": "started"
+        },
+        "team": {
+         "id": "$team_id"
+        },
+        "title": "PROBE-$run with state",
+        "updatedAt": "$issue1_u",
+        "url": "url:probe-$run-with-state"
+       },
+       "lastSyncId": "int",
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "issue": {
+       "createdAt": "$issue1_u",
+       "creator": {
+        "id": "$viewer_id"
+       },
+       "description": "null",
+       "id": "$issue1",
+       "identifier": "$issue1_ident",
+       "number": "$issue1_n",
+       "parent": "null",
+       "state": {
+        "id": "$state_started",
+        "type": "started"
+       },
+       "team": {
+        "id": "$team_id"
+       },
+       "title": "PROBE-$run with state",
+       "updatedAt": "$issue1_u",
+       "url": "url:probe-$run-with-state"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "create/stateId-completed",
+   "digest": "e7d54315495f",
+   "steps": [
+    {
+     "http": 200,
+     "data": {
+      "issueCreate": {
+       "issue": {
+        "createdAt": "$issue1_u",
+        "creator": {
+         "id": "$viewer_id"
+        },
+        "description": "null",
+        "id": "$issue1",
+        "identifier": "$issue1_ident",
+        "number": "$issue1_n",
+        "parent": "null",
+        "state": {
+         "id": "$state_completed",
+         "type": "completed"
+        },
+        "team": {
+         "id": "$team_id"
+        },
+        "title": "PROBE-$run created done",
+        "updatedAt": "$issue1_u",
+        "url": "url:probe-$run-created-done"
+       },
+       "lastSyncId": "int",
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "issue": {
+       "canceledAt": "null",
+       "completedAt": "datetime",
+       "startedAt": "null"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "create/parent-uuid",
+   "digest": "ecb36136907f",
+   "steps": [
+    {
+     "http": 200,
+     "data": {
+      "issueCreate": {
+       "issue": {
+        "id": "$parent",
+        "identifier": "$parent_ident",
+        "number": "int",
+        "updatedAt": "$parent_u"
+       },
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "issueCreate": {
+       "issue": {
+        "createdAt": "$issue1_u",
+        "creator": {
+         "id": "$viewer_id"
+        },
+        "description": "null",
+        "id": "$issue1",
+        "identifier": "$issue1_ident",
+        "number": "$issue1_n",
+        "parent": {
+         "id": "$parent"
+        },
+        "state": {
+         "id": "$state_default",
+         "type": "backlog"
+        },
+        "team": {
+         "id": "$team_id"
+        },
+        "title": "PROBE-$run child by uuid",
+        "updatedAt": "$issue1_u",
+        "url": "url:probe-$run-child-by-uuid"
+       },
+       "lastSyncId": "int",
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "issue": {
+       "createdAt": "$issue1_u",
+       "creator": {
+        "id": "$viewer_id"
+       },
+       "description": "null",
+       "id": "$issue1",
+       "identifier": "$issue1_ident",
+       "number": "$issue1_n",
+       "parent": {
+        "id": "$parent"
+       },
+       "state": {
+        "id": "$state_default",
+        "type": "backlog"
+       },
+       "team": {
+        "id": "$team_id"
+       },
+       "title": "PROBE-$run child by uuid",
+       "updatedAt": "$issue1_u",
+       "url": "url:probe-$run-child-by-uuid"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "create/parent-identifier",
+   "digest": "695ff7664e2c",
+   "steps": [
+    {
+     "http": 200,
+     "data": {
+      "issueCreate": {
+       "issue": {
+        "id": "$parent",
+        "identifier": "$parent_ident",
+        "number": "int",
+        "updatedAt": "$parent_u"
+       },
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "issueCreate": {
+       "issue": {
+        "createdAt": "$issue1_u",
+        "creator": {
+         "id": "$viewer_id"
+        },
+        "description": "null",
+        "id": "$issue1",
+        "identifier": "$issue1_ident",
+        "number": "$issue1_n",
+        "parent": {
+         "id": "$parent"
+        },
+        "state": {
+         "id": "$state_default",
+         "type": "backlog"
+        },
+        "team": {
+         "id": "$team_id"
+        },
+        "title": "PROBE-$run child by identifier",
+        "updatedAt": "$issue1_u",
+        "url": "url:probe-$run-child-by-identifier"
+       },
+       "lastSyncId": "int",
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "issue": {
+       "createdAt": "$issue1_u",
+       "creator": {
+        "id": "$viewer_id"
+       },
+       "description": "null",
+       "id": "$issue1",
+       "identifier": "$issue1_ident",
+       "number": "$issue1_n",
+       "parent": {
+        "id": "$parent"
+       },
+       "state": {
+        "id": "$state_default",
+        "type": "backlog"
+       },
+       "team": {
+        "id": "$team_id"
+       },
+       "title": "PROBE-$run child by identifier",
+       "updatedAt": "$issue1_u",
+       "url": "url:probe-$run-child-by-identifier"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "create/accent",
+   "digest": "240af6b49c20",
+   "steps": [
+    {
+     "http": 200,
+     "data": {
+      "issueCreate": {
+       "issue": {
+        "createdAt": "$issue1_u",
+        "creator": {
+         "id": "$viewer_id"
+        },
+        "description": "null",
+        "id": "$issue1",
+        "identifier": "$issue1_ident",
+        "number": "$issue1_n",
+        "parent": "null",
+        "state": {
+         "id": "$state_default",
+         "type": "backlog"
+        },
+        "team": {
+         "id": "$team_id"
+        },
+        "title": "PROBE-$run Grüße café naïve",
+        "updatedAt": "$issue1_u",
+        "url": "url:probe-$run-grusse-cafe-naive"
+       },
+       "lastSyncId": "int",
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "issue": {
+       "createdAt": "$issue1_u",
+       "creator": {
+        "id": "$viewer_id"
+       },
+       "description": "null",
+       "id": "$issue1",
+       "identifier": "$issue1_ident",
+       "number": "$issue1_n",
+       "parent": "null",
+       "state": {
+        "id": "$state_default",
+        "type": "backlog"
+       },
+       "team": {
+        "id": "$team_id"
+       },
+       "title": "PROBE-$run Grüße café naïve",
+       "updatedAt": "$issue1_u",
+       "url": "url:probe-$run-grusse-cafe-naive"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "create/symbols",
+   "digest": "da9e1d137927",
+   "steps": [
+    {
+     "http": 200,
+     "data": {
+      "issueCreate": {
+       "issue": {
+        "createdAt": "$issue1_u",
+        "creator": {
+         "id": "$viewer_id"
+        },
+        "description": "null",
+        "id": "$issue1",
+        "identifier": "$issue1_ident",
+        "number": "$issue1_n",
+        "parent": "null",
+        "state": {
+         "id": "$state_default",
+         "type": "backlog"
+        },
+        "team": {
+         "id": "$team_id"
+        },
+        "title": "PROBE-$run cost & 50% $ off",
+        "updatedAt": "$issue1_u",
+        "url": "url:probe-$run-cost-and-50percent-dollar-off"
+       },
+       "lastSyncId": "int",
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "issue": {
+       "createdAt": "$issue1_u",
+       "creator": {
+        "id": "$viewer_id"
+       },
+       "description": "null",
+       "id": "$issue1",
+       "identifier": "$issue1_ident",
+       "number": "$issue1_n",
+       "parent": "null",
+       "state": {
+        "id": "$state_default",
+        "type": "backlog"
+       },
+       "team": {
+        "id": "$team_id"
+       },
+       "title": "PROBE-$run cost & 50% $ off",
+       "updatedAt": "$issue1_u",
+       "url": "url:probe-$run-cost-and-50percent-dollar-off"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "create/newline-title",
+   "digest": "f92d06283ca4",
+   "steps": [
+    {
+     "http": 200,
+     "data": {
+      "issueCreate": {
+       "issue": {
+        "createdAt": "$issue1_u",
+        "creator": {
+         "id": "$viewer_id"
+        },
+        "description": "null",
+        "id": "$issue1",
+        "identifier": "$issue1_ident",
+        "number": "$issue1_n",
+        "parent": "null",
+        "state": {
+         "id": "$state_default",
+         "type": "backlog"
+        },
+        "team": {
+         "id": "$team_id"
+        },
+        "title": "PROBE-$run line one line two",
+        "updatedAt": "$issue1_u",
+        "url": "url:probe-$run-line-one-line-two"
+       },
+       "lastSyncId": "int",
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "issue": {
+       "createdAt": "$issue1_u",
+       "creator": {
+        "id": "$viewer_id"
+       },
+       "description": "null",
+       "id": "$issue1",
+       "identifier": "$issue1_ident",
+       "number": "$issue1_n",
+       "parent": "null",
+       "state": {
+        "id": "$state_default",
+        "type": "backlog"
+       },
+       "team": {
+        "id": "$team_id"
+       },
+       "title": "PROBE-$run line one line two",
+       "updatedAt": "$issue1_u",
+       "url": "url:probe-$run-line-one-line-two"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "create/inner-whitespace-title",
+   "digest": "4a7a1a0deb28",
+   "steps": [
+    {
+     "http": 200,
+     "data": {
+      "issueCreate": {
+       "issue": {
+        "createdAt": "$issue1_u",
+        "creator": {
+         "id": "$viewer_id"
+        },
+        "description": "null",
+        "id": "$issue1",
+        "identifier": "$issue1_ident",
+        "number": "$issue1_n",
+        "parent": "null",
+        "state": {
+         "id": "$state_default",
+         "type": "backlog"
+        },
+        "team": {
+         "id": "$team_id"
+        },
+        "title": "PROBE-$run double space tab\r end",
+        "updatedAt": "$issue1_u",
+        "url": "url:probe-$run-double-space-tab-end"
+       },
+       "lastSyncId": "int",
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "issue": {
+       "createdAt": "$issue1_u",
+       "creator": {
+        "id": "$viewer_id"
+       },
+       "description": "null",
+       "id": "$issue1",
+       "identifier": "$issue1_ident",
+       "number": "$issue1_n",
+       "parent": "null",
+       "state": {
+        "id": "$state_default",
+        "type": "backlog"
+       },
+       "team": {
+        "id": "$team_id"
+       },
+       "title": "PROBE-$run double space tab\r end",
+       "updatedAt": "$issue1_u",
+       "url": "url:probe-$run-double-space-tab-end"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "create/err-empty-title",
+   "digest": "0a520bc596b3",
+   "steps": [
+    {
+     "http": 200,
+     "data": "null",
+     "errors": [
+      {
+       "message": "Argument Validation Error",
+       "path": [
+        "issueCreate"
+       ],
+       "ext_keys": [
+        "code",
+        "type",
+        "userError",
+        "userPresentableMessage",
+        "validationErrors"
+       ],
+       "code": "INVALID_INPUT",
+       "type": "invalid input",
+       "userError": true,
+       "userPresentableMessage": "title must be longer than or equal to 1 characters."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "create/err-whitespace-title",
+   "digest": "3e0f5a313052",
+   "steps": [
+    {
+     "http": 200,
+     "data": "null",
+     "errors": [
+      {
+       "message": "invalid issue title",
+       "path": [
+        "issueCreate"
+       ],
+       "ext_keys": [
+        "code",
+        "statusCode",
+        "type",
+        "userError",
+        "userPresentableMessage"
+       ],
+       "code": "INPUT_ERROR",
+       "type": "invalid input",
+       "statusCode": 400,
+       "userError": true,
+       "userPresentableMessage": "Title cannot be an empty string after trimming."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "create/err-whitespace-title-missing-team",
+   "digest": "90adfd26715c",
+   "steps": [
+    {
+     "http": 200,
+     "data": "null",
+     "errors": [
+      {
+       "message": "Entity not found: Team",
+       "path": [
+        "issueCreate"
+       ],
+       "ext_keys": [
+        "code",
+        "statusCode",
+        "type",
+        "userError",
+        "userPresentableMessage"
+       ],
+       "code": "INPUT_ERROR",
+       "type": "invalid input",
+       "statusCode": 400,
+       "userError": true,
+       "userPresentableMessage": "Could not find referenced Team."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "create/err-missing-team",
+   "digest": "8ecee1158239",
+   "steps": [
+    {
+     "http": 200,
+     "data": "null",
+     "errors": [
+      {
+       "message": "Entity not found: Team",
+       "path": [
+        "issueCreate"
+       ],
+       "ext_keys": [
+        "code",
+        "statusCode",
+        "type",
+        "userError",
+        "userPresentableMessage"
+       ],
+       "code": "INPUT_ERROR",
+       "type": "invalid input",
+       "statusCode": 400,
+       "userError": true,
+       "userPresentableMessage": "Could not find referenced Team."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "create/err-missing-state",
+   "digest": "7e117c03978c",
+   "steps": [
+    {
+     "http": 200,
+     "data": "null",
+     "errors": [
+      {
+       "message": "Entity not found in validateAccess: stateId",
+       "path": [
+        "issueCreate"
+       ],
+       "ext_keys": [
+        "code",
+        "meta",
+        "statusCode",
+        "type",
+        "userError",
+        "userPresentableMessage"
+       ],
+       "code": "INPUT_ERROR",
+       "type": "invalid input",
+       "statusCode": 400,
+       "userError": true,
+       "userPresentableMessage": "An item needed to save your changes is unavailable."
+      }
+     ]
+    },
+    {
+     "http": 200,
+     "data": {
+      "issues": {
+       "nodes": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "create/err-missing-parent",
+   "digest": "39ff10802e54",
+   "steps": [
+    {
+     "http": 200,
+     "data": "null",
+     "errors": [
+      {
+       "message": "Entity not found in validateAccess: parentId",
+       "path": [
+        "issueCreate"
+       ],
+       "ext_keys": [
+        "code",
+        "meta",
+        "statusCode",
+        "type",
+        "userError",
+        "userPresentableMessage"
+       ],
+       "code": "INPUT_ERROR",
+       "type": "invalid input",
+       "statusCode": 400,
+       "userError": true,
+       "userPresentableMessage": "An item needed to save your changes is unavailable."
+      }
+     ]
+    },
+    {
+     "http": 200,
+     "data": {
+      "issues": {
+       "nodes": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "update/same-state",
+   "digest": "83af594ce54d",
+   "steps": [
+    {
+     "http": 200,
+     "data": {
+      "issueCreate": {
+       "issue": {
+        "createdAt": "$issue1_u",
+        "creator": {
+         "id": "$viewer_id"
+        },
+        "description": "null",
+        "id": "$issue1",
+        "identifier": "$issue1_ident",
+        "number": "$issue1_n",
+        "parent": "null",
+        "state": {
+         "id": "$state_default",
+         "type": "backlog"
+        },
+        "team": {
+         "id": "$team_id"
+        },
+        "title": "PROBE-$run same state",
+        "updatedAt": "$issue1_u",
+        "url": "url:probe-$run-same-state"
+       },
+       "lastSyncId": "int",
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "issueUpdate": {
+       "issue": {
+        "id": "$issue1",
+        "state": {
+         "id": "$state_default",
+         "type": "backlog"
+        },
+        "updatedAt": "$issue1_u"
+       },
+       "lastSyncId": "int",
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "issue": {
+       "createdAt": "$issue1_u",
+       "creator": {
+        "id": "$viewer_id"
+       },
+       "description": "null",
+       "id": "$issue1",
+       "identifier": "$issue1_ident",
+       "number": "$issue1_n",
+       "parent": "null",
+       "state": {
+        "id": "$state_default",
+        "type": "backlog"
+       },
+       "team": {
+        "id": "$team_id"
+       },
+       "title": "PROBE-$run same state",
+       "updatedAt": "$issue1_u",
+       "url": "url:probe-$run-same-state"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "update/each-state-type",
+   "digest": "bea8de43200e",
+   "steps": [
+    {
+     "http": 200,
+     "data": {
+      "issueCreate": {
+       "issue": {
+        "id": "$issue1",
+        "identifier": "$issue1_ident",
+        "number": "int",
+        "updatedAt": "$issue1_u"
+       },
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "issueUpdate": {
+       "issue": {
+        "id": "$issue1",
+        "state": {
+         "type": "backlog"
+        }
+       },
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "issue": {
+       "canceledAt": "null",
+       "completedAt": "null",
+       "startedAt": "null"
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "issueUpdate": {
+       "issue": {
+        "id": "$issue1",
+        "state": {
+         "type": "unstarted"
+        }
+       },
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "issue": {
+       "canceledAt": "null",
+       "completedAt": "null",
+       "startedAt": "null"
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "issueUpdate": {
+       "issue": {
+        "id": "$issue1",
+        "state": {
+         "type": "started"
+        }
+       },
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "issue": {
+       "canceledAt": "null",
+       "completedAt": "null",
+       "startedAt": "datetime"
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "issueUpdate": {
+       "issue": {
+        "id": "$issue1",
+        "state": {
+         "type": "completed"
+        }
+       },
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "issue": {
+       "canceledAt": "null",
+       "completedAt": "datetime",
+       "startedAt": "datetime"
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "issueUpdate": {
+       "issue": {
+        "id": "$issue1",
+        "state": {
+         "type": "canceled"
+        }
+       },
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "issue": {
+       "canceledAt": "datetime",
+       "completedAt": "null",
+       "startedAt": "datetime"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "update/started-stamps",
+   "digest": "ff58e410e313",
+   "steps": [
+    {
+     "http": 200,
+     "data": {
+      "issueCreate": {
+       "issue": {
+        "id": "$issue1",
+        "identifier": "$issue1_ident",
+        "number": "int",
+        "updatedAt": "$issue1_u"
+       },
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "issueUpdate": {
+       "issue": {
+        "id": "$issue1",
+        "state": {
+         "id": "$state_started",
+         "type": "started"
+        },
+        "updatedAt": "datetime"
+       },
+       "lastSyncId": "int",
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "issue": {
+       "canceledAt": "null",
+       "completedAt": "null",
+       "startedAt": "datetime"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "update/err-missing-state",
+   "digest": "0dee7bb3ee04",
+   "steps": [
+    {
+     "http": 200,
+     "data": {
+      "issueCreate": {
+       "issue": {
+        "id": "$issue1",
+        "identifier": "$issue1_ident",
+        "number": "int",
+        "updatedAt": "$issue1_u"
+       },
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": "null",
+     "errors": [
+      {
+       "message": "Entity not found in validateAccess: stateId",
+       "path": [
+        "issueUpdate"
+       ],
+       "ext_keys": [
+        "code",
+        "meta",
+        "statusCode",
+        "type",
+        "userError",
+        "userPresentableMessage"
+       ],
+       "code": "INPUT_ERROR",
+       "type": "invalid input",
+       "statusCode": 400,
+       "userError": true,
+       "userPresentableMessage": "An item needed to save your changes is unavailable."
+      }
+     ]
+    },
+    {
+     "http": 200,
+     "data": {
+      "issue": {
+       "createdAt": "$issue1_u",
+       "creator": {
+        "id": "$viewer_id"
+       },
+       "description": "null",
+       "id": "$issue1",
+       "identifier": "$issue1_ident",
+       "number": "int",
+       "parent": "null",
+       "state": {
+        "id": "$state_default",
+        "type": "backlog"
+       },
+       "team": {
+        "id": "$team_id"
+       },
+       "title": "PROBE-$run update missing state",
+       "updatedAt": "$issue1_u",
+       "url": "url:probe-$run-update-missing-state"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "update/err-missing-issue",
+   "digest": "c43f61adfbfe",
+   "steps": [
+    {
+     "http": 200,
+     "data": "null",
+     "errors": [
+      {
+       "message": "Entity not found: Issue",
+       "path": [
+        "issueUpdate"
+       ],
+       "ext_keys": [
+        "code",
+        "statusCode",
+        "type",
+        "userError",
+        "userPresentableMessage"
+       ],
+       "code": "INPUT_ERROR",
+       "type": "invalid input",
+       "statusCode": 400,
+       "userError": true,
+       "userPresentableMessage": "Could not find referenced Issue."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "comment/basic",
+   "digest": "00dd11ba0810",
+   "steps": [
+    {
+     "http": 200,
+     "data": {
+      "issueCreate": {
+       "issue": {
+        "id": "$issue1",
+        "identifier": "$issue1_ident",
+        "number": "int",
+        "updatedAt": "$issue1_u"
+       },
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "commentCreate": {
+       "__typename": "CommentPayload",
+       "comment": {
+        "body": "  padded comment body  \n",
+        "createdAt": "datetime",
+        "id": "uuid",
+        "issue": {
+         "id": "$issue1"
+        },
+        "parent": "null",
+        "parentId": "null",
+        "updatedAt": "datetime",
+        "url": "url:probe-$run-comment-basic#comment",
+        "user": {
+         "id": "$viewer_id"
+        }
+       },
+       "lastSyncId": "int",
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "issue": {
+       "comments": {
+        "nodes": [
+         {
+          "body": "  padded comment body  \n",
+          "id": "uuid",
+          "parent": "null"
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "comment/by-identifier",
+   "digest": "7b3a7fdd5ea3",
+   "steps": [
+    {
+     "http": 200,
+     "data": {
+      "issueCreate": {
+       "issue": {
+        "id": "$issue1",
+        "identifier": "$issue1_ident",
+        "number": "int",
+        "updatedAt": "$issue1_u"
+       },
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "commentCreate": {
+       "comment": {
+        "body": "by identifier",
+        "createdAt": "datetime",
+        "id": "uuid",
+        "issue": {
+         "id": "$issue1"
+        },
+        "parent": "null",
+        "parentId": "null",
+        "updatedAt": "datetime",
+        "url": "url:probe-$run-comment-by-identifier#comment",
+        "user": {
+         "id": "$viewer_id"
+        }
+       },
+       "lastSyncId": "int",
+       "success": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "comment/reply-to-reply",
+   "digest": "b41d6cab0ae7",
+   "steps": [
+    {
+     "http": 200,
+     "data": {
+      "issueCreate": {
+       "issue": {
+        "id": "$issue1",
+        "identifier": "$issue1_ident",
+        "number": "int",
+        "updatedAt": "$issue1_u"
+       },
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "commentCreate": {
+       "comment": {
+        "body": "root comment",
+        "createdAt": "datetime",
+        "id": "$c1",
+        "issue": {
+         "id": "$issue1"
+        },
+        "parent": "null",
+        "parentId": "null",
+        "updatedAt": "datetime",
+        "url": "url:probe-$run-reply-to-reply#comment",
+        "user": {
+         "id": "$viewer_id"
+        }
+       },
+       "lastSyncId": "int",
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "commentCreate": {
+       "comment": {
+        "body": "first reply",
+        "createdAt": "datetime",
+        "id": "$c2",
+        "issue": {
+         "id": "$issue1"
+        },
+        "parent": {
+         "id": "$c1"
+        },
+        "parentId": "$c1",
+        "updatedAt": "datetime",
+        "url": "url:probe-$run-reply-to-reply#comment",
+        "user": {
+         "id": "$viewer_id"
+        }
+       },
+       "lastSyncId": "int",
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": "null",
+     "errors": [
+      {
+       "message": "incorrect parent",
+       "path": [
+        "commentCreate"
+       ],
+       "ext_keys": [
+        "code",
+        "statusCode",
+        "type",
+        "userError",
+        "userPresentableMessage"
+       ],
+       "code": "INPUT_ERROR",
+       "type": "invalid input",
+       "statusCode": 400,
+       "userError": true,
+       "userPresentableMessage": "Parent comment must be a top level comment. When creating a reply the `parentId` should be set to the same value as the comment you're replying to."
+      }
+     ]
+    },
+    {
+     "http": 200,
+     "data": {
+      "issue": {
+       "comments": {
+        "nodes": [
+         {
+          "body": "first reply",
+          "id": "$c2",
+          "parent": {
+           "id": "$c1"
+          }
+         },
+         {
+          "body": "root comment",
+          "id": "$c1",
+          "parent": "null"
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "comment/order",
+   "digest": "ca1e06cd2df1",
+   "steps": [
+    {
+     "http": 200,
+     "data": {
+      "issueCreate": {
+       "issue": {
+        "id": "$issue1",
+        "identifier": "$issue1_ident",
+        "number": "int",
+        "updatedAt": "$issue1_u"
+       },
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "commentCreate": {
+       "comment": {
+        "body": "comment one",
+        "createdAt": "datetime",
+        "id": "uuid",
+        "issue": {
+         "id": "$issue1"
+        },
+        "parent": "null",
+        "parentId": "null",
+        "updatedAt": "datetime",
+        "url": "url:probe-$run-comment-order#comment",
+        "user": {
+         "id": "$viewer_id"
+        }
+       },
+       "lastSyncId": "int",
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "commentCreate": {
+       "comment": {
+        "body": "comment two",
+        "createdAt": "datetime",
+        "id": "uuid",
+        "issue": {
+         "id": "$issue1"
+        },
+        "parent": "null",
+        "parentId": "null",
+        "updatedAt": "datetime",
+        "url": "url:probe-$run-comment-order#comment",
+        "user": {
+         "id": "$viewer_id"
+        }
+       },
+       "lastSyncId": "int",
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "commentCreate": {
+       "comment": {
+        "body": "comment three",
+        "createdAt": "datetime",
+        "id": "uuid",
+        "issue": {
+         "id": "$issue1"
+        },
+        "parent": "null",
+        "parentId": "null",
+        "updatedAt": "datetime",
+        "url": "url:probe-$run-comment-order#comment",
+        "user": {
+         "id": "$viewer_id"
+        }
+       },
+       "lastSyncId": "int",
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "issue": {
+       "comments": {
+        "nodes": [
+         {
+          "body": "comment three",
+          "id": "uuid",
+          "parent": "null"
+         },
+         {
+          "body": "comment two",
+          "id": "uuid",
+          "parent": "null"
+         },
+         {
+          "body": "comment one",
+          "id": "uuid",
+          "parent": "null"
+         }
+        ]
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "comment/err-missing-parent",
+   "digest": "3ef163b0e135",
+   "steps": [
+    {
+     "http": 200,
+     "data": {
+      "issueCreate": {
+       "issue": {
+        "id": "$issue1",
+        "identifier": "$issue1_ident",
+        "number": "int",
+        "updatedAt": "$issue1_u"
+       },
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": "null",
+     "errors": [
+      {
+       "message": "Entity not found: Comment",
+       "path": [
+        "commentCreate"
+       ],
+       "ext_keys": [
+        "code",
+        "statusCode",
+        "type",
+        "userError",
+        "userPresentableMessage"
+       ],
+       "code": "INPUT_ERROR",
+       "type": "invalid input",
+       "statusCode": 400,
+       "userError": true,
+       "userPresentableMessage": "Could not find referenced Comment."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "comment/err-missing-issue",
+   "digest": "e0fe9fd0765b",
+   "steps": [
+    {
+     "http": 200,
+     "data": "null",
+     "errors": [
+      {
+       "message": "Entity not found: Issue",
+       "path": [
+        "commentCreate"
+       ],
+       "ext_keys": [
+        "code",
+        "statusCode",
+        "type",
+        "userError",
+        "userPresentableMessage"
+       ],
+       "code": "INPUT_ERROR",
+       "type": "invalid input",
+       "statusCode": 400,
+       "userError": true,
+       "userPresentableMessage": "Could not find referenced Issue."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "comment/err-parent-other-issue",
+   "digest": "785fbae799b1",
+   "steps": [
+    {
+     "http": 200,
+     "data": {
+      "issueCreate": {
+       "issue": {
+        "id": "$issue1",
+        "identifier": "$issue1_ident",
+        "number": "int",
+        "updatedAt": "$issue1_u"
+       },
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "issueCreate": {
+       "issue": {
+        "id": "$issue2",
+        "identifier": "$issue2_ident",
+        "number": "int",
+        "updatedAt": "$issue2_u"
+       },
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "commentCreate": {
+       "comment": {
+        "body": "home root",
+        "createdAt": "datetime",
+        "id": "$c1",
+        "issue": {
+         "id": "$issue1"
+        },
+        "parent": "null",
+        "parentId": "null",
+        "updatedAt": "datetime",
+        "url": "url:probe-$run-comment-home#comment",
+        "user": {
+         "id": "$viewer_id"
+        }
+       },
+       "lastSyncId": "int",
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": "null",
+     "errors": [
+      {
+       "message": "incorrect parent",
+       "path": [
+        "commentCreate"
+       ],
+       "ext_keys": [
+        "code",
+        "statusCode",
+        "type",
+        "userError",
+        "userPresentableMessage"
+       ],
+       "code": "INPUT_ERROR",
+       "type": "invalid input",
+       "statusCode": 400,
+       "userError": true,
+       "userPresentableMessage": "Parent comment needs to be associated with the same issue."
+      }
+     ]
+    },
+    {
+     "http": 200,
+     "data": {
+      "issue": {
+       "comments": {
+        "nodes": []
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "comment/err-whitespace-body",
+   "digest": "e6e5afea2822",
+   "steps": [
+    {
+     "http": 200,
+     "data": {
+      "issueCreate": {
+       "issue": {
+        "id": "$issue1",
+        "identifier": "$issue1_ident",
+        "number": "int",
+        "updatedAt": "$issue1_u"
+       },
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "commentCreate": {
+       "comment": {
+        "body": "   ",
+        "createdAt": "datetime",
+        "id": "uuid",
+        "issue": {
+         "id": "$issue1"
+        },
+        "parent": "null",
+        "parentId": "null",
+        "updatedAt": "datetime",
+        "url": "url:probe-$run-whitespace-comment#comment",
+        "user": {
+         "id": "$viewer_id"
+        }
+       },
+       "lastSyncId": "int",
+       "success": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "comment/err-empty-body",
+   "digest": "78832054a276",
+   "steps": [
+    {
+     "http": 200,
+     "data": {
+      "issueCreate": {
+       "issue": {
+        "id": "$issue1",
+        "identifier": "$issue1_ident",
+        "number": "int",
+        "updatedAt": "$issue1_u"
+       },
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "commentCreate": {
+       "comment": {
+        "body": "",
+        "createdAt": "datetime",
+        "id": "uuid",
+        "issue": {
+         "id": "$issue1"
+        },
+        "parent": "null",
+        "parentId": "null",
+        "updatedAt": "datetime",
+        "url": "url:probe-$run-empty-comment#comment",
+        "user": {
+         "id": "$viewer_id"
+        }
+       },
+       "lastSyncId": "int",
+       "success": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "multi/valid-then-invalid",
+   "digest": "d2f62734466f",
+   "steps": [
+    {
+     "http": 200,
+     "data": "null",
+     "errors": [
+      {
+       "message": "Entity not found: Team",
+       "path": [
+        "b"
+       ],
+       "ext_keys": [
+        "code",
+        "statusCode",
+        "type",
+        "userError",
+        "userPresentableMessage"
+       ],
+       "code": "INPUT_ERROR",
+       "type": "invalid input",
+       "statusCode": 400,
+       "userError": true,
+       "userPresentableMessage": "Could not find referenced Team."
+      }
+     ]
+    },
+    {
+     "http": 200,
+     "data": {
+      "issues": {
+       "nodes": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "multi/invalid-then-valid",
+   "digest": "d169023014ac",
+   "steps": [
+    {
+     "http": 200,
+     "data": "null",
+     "errors": [
+      {
+       "message": "Entity not found: Team",
+       "path": [
+        "a"
+       ],
+       "ext_keys": [
+        "code",
+        "statusCode",
+        "type",
+        "userError",
+        "userPresentableMessage"
+       ],
+       "code": "INPUT_ERROR",
+       "type": "invalid input",
+       "statusCode": 400,
+       "userError": true,
+       "userPresentableMessage": "Could not find referenced Team."
+      }
+     ]
+    },
+    {
+     "http": 200,
+     "data": {
+      "issues": {
+       "nodes": []
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "create/title-len-255",
+   "digest": "7e6020ea9244",
+   "steps": [
+    {
+     "http": 200,
+     "data": {
+      "issueCreate": {
+       "issue": {
+        "description": "null",
+        "id": "uuid",
+        "title": "PROBE-$run aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "url": "url:probe-$run"
+       },
+       "lastSyncId": "int",
+       "success": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "create/title-len-256",
+   "digest": "a253c31000eb",
+   "steps": [
+    {
+     "http": 200,
+     "data": {
+      "issueCreate": {
+       "issue": {
+        "description": "null",
+        "id": "uuid",
+        "title": "PROBE-$run aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "url": "url:probe-$run"
+       },
+       "lastSyncId": "int",
+       "success": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "create/title-len-512",
+   "digest": "b3bb889550b3",
+   "steps": [
+    {
+     "http": 200,
+     "data": {
+      "issueCreate": {
+       "issue": {
+        "description": "null",
+        "id": "uuid",
+        "title": "PROBE-$run aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "url": "url:probe-$run"
+       },
+       "lastSyncId": "int",
+       "success": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "create/slug-long-words",
+   "digest": "48d2518a34af",
+   "steps": [
+    {
+     "http": 200,
+     "data": {
+      "issueCreate": {
+       "issue": {
+        "description": "null",
+        "id": "uuid",
+        "title": "PROBE-$run alpha bravo charlie delta echo foxtrot golf hotel india juliet kilo lima",
+        "url": "url:probe-$run-alpha-bravo-charlie-delta-echo-foxtrot-golf-hotel-india"
+       },
+       "lastSyncId": "int",
+       "success": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "create/title-unicode-emoji-dashes",
+   "digest": "eec748cbe5d0",
+   "steps": [
+    {
+     "http": 200,
+     "data": {
+      "issueCreate": {
+       "issue": {
+        "description": "null",
+        "id": "uuid",
+        "title": "PROBE-$run 🚀 日本語 café — em–en_under",
+        "url": "url:probe-$run-日本語-cafe-em-en-under"
+       },
+       "lastSyncId": "int",
+       "success": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "create/title-html-markdown",
+   "digest": "83d15b389f7c",
+   "steps": [
+    {
+     "http": 200,
+     "data": {
+      "issueCreate": {
+       "issue": {
+        "description": "null",
+        "id": "uuid",
+        "title": "PROBE-$run <b>bold</b> [link](https://example.com) `code`",
+        "url": "url:probe-$run-bboldb-linkhttpsexamplecom-code"
+       },
+       "lastSyncId": "int",
+       "success": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "create/title-cr-and-nbsp",
+   "digest": "5ccc83953a53",
+   "steps": [
+    {
+     "http": 200,
+     "data": {
+      "issueCreate": {
+       "issue": {
+        "description": "",
+        "id": "uuid",
+        "title": "PROBE-$run cr\rnbsp end",
+        "url": "url:probe-$run-cr-nbsp-end"
+       },
+       "lastSyncId": "int",
+       "success": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "create/err-only-newlines-title",
+   "digest": "c0f4b5842779",
+   "steps": [
+    {
+     "http": 200,
+     "data": "null",
+     "errors": [
+      {
+       "message": "invalid issue title",
+       "path": [
+        "issueCreate"
+       ],
+       "ext_keys": [
+        "code",
+        "statusCode",
+        "type",
+        "userError",
+        "userPresentableMessage"
+       ],
+       "code": "INPUT_ERROR",
+       "type": "invalid input",
+       "statusCode": 400,
+       "userError": true,
+       "userPresentableMessage": "Title cannot be an empty string after trimming."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "create/err-nbsp-title",
+   "digest": "28e4a32c75c1",
+   "steps": [
+    {
+     "http": 200,
+     "data": "null",
+     "errors": [
+      {
+       "message": "invalid issue title",
+       "path": [
+        "issueCreate"
+       ],
+       "ext_keys": [
+        "code",
+        "statusCode",
+        "type",
+        "userError",
+        "userPresentableMessage"
+       ],
+       "code": "INPUT_ERROR",
+       "type": "invalid input",
+       "statusCode": 400,
+       "userError": true,
+       "userPresentableMessage": "Title cannot be an empty string after trimming."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "create/description-rich-long",
+   "digest": "2302dbb94e70",
+   "steps": [
+    {
+     "http": 200,
+     "data": {
+      "issueCreate": {
+       "issue": {
+        "description": "# Heading\n\n**bold** *italic* `code` [link](<https://example.com>) <b>html</b> <script>x</script>\nUnicode: 日本語 🚀 café — em–en\n\n```python\ndef f(x):\n    return x + 1\n```\n\nlorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet lorem ipsum dolor sit amet",
+        "id": "uuid",
+        "title": "PROBE-$run rich long desc",
+        "url": "url:probe-$run-rich-long-desc"
+       },
+       "lastSyncId": "int",
+       "success": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "create/explicit-nulls-rich-payload",
+   "digest": "014caf76c1bb",
+   "steps": [
+    {
+     "http": 200,
+     "data": {
+      "issueCreate": {
+       "__typename": "IssuePayload",
+       "issue": {
+        "__typename": "Issue",
+        "assignee": "null",
+        "comments": {
+         "nodes": [],
+         "pageInfo": {
+          "endCursor": "null",
+          "hasNextPage": false,
+          "hasPreviousPage": false,
+          "startCursor": "null"
+         }
+        },
+        "creator": {
+         "id": "$viewer_id",
+         "name": "$viewer_name"
+        },
+        "description": "null",
+        "id": "uuid",
+        "identifier": "str",
+        "labels": {
+         "nodes": [],
+         "pageInfo": {
+          "endCursor": "null",
+          "hasNextPage": false,
+          "hasPreviousPage": false,
+          "startCursor": "null"
+         }
+        },
+        "number": "int",
+        "parent": "null",
+        "project": "null",
+        "state": {
+         "id": "$state_default",
+         "name": "$state_backlog_name",
+         "type": "backlog"
+        },
+        "team": {
+         "id": "$team_id",
+         "key": "$team_key",
+         "name": "$team_name"
+        },
+        "title": "PROBE-$run explicit nulls",
+        "url": "url:probe-$run-explicit-nulls"
+       },
+       "lastSyncId": "int",
+       "success": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "create/stateId-canceled-and-filter",
+   "digest": "dcb8b174b97a",
+   "steps": [
+    {
+     "http": 200,
+     "data": {
+      "issueCreate": {
+       "issue": {
+        "createdAt": "$issue1_u",
+        "creator": {
+         "id": "$viewer_id"
+        },
+        "description": "null",
+        "id": "$issue1",
+        "identifier": "$issue1_ident",
+        "number": "$issue1_n",
+        "parent": "null",
+        "state": {
+         "id": "$state_canceled",
+         "type": "canceled"
+        },
+        "team": {
+         "id": "$team_id"
+        },
+        "title": "PROBE-$run filtertag canceled",
+        "updatedAt": "$issue1_u",
+        "url": "url:probe-$run-filtertag-canceled"
+       },
+       "lastSyncId": "int",
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "issues": {
+       "nodes": [
+        {
+         "id": "$issue1",
+         "state": {
+          "id": "$state_canceled",
+          "type": "canceled"
+         },
+         "title": "PROBE-$run filtertag canceled"
+        }
+       ],
+       "pageInfo": {
+        "endCursor": "$issue1",
+        "hasNextPage": false,
+        "hasPreviousPage": false,
+        "startCursor": "$issue1"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "create/sub-sub-issue",
+   "digest": "8fce7a397ecb",
+   "steps": [
+    {
+     "http": 200,
+     "data": {
+      "issueCreate": {
+       "issue": {
+        "id": "$gp",
+        "identifier": "$gp_ident",
+        "number": "$gp_n",
+        "updatedAt": "$gp_u"
+       },
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "issueCreate": {
+       "issue": {
+        "id": "$mid",
+        "identifier": "str",
+        "number": "$gp_n_next",
+        "updatedAt": "datetime"
+       },
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "issueCreate": {
+       "issue": {
+        "id": "uuid",
+        "identifier": "str",
+        "parent": {
+         "id": "$mid",
+         "parent": {
+          "id": "$gp"
+         }
+        },
+        "title": "PROBE-$run grandchild"
+       },
+       "lastSyncId": "int",
+       "success": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "create/duplicate-payload",
+   "digest": "9123281e9cc3",
+   "steps": [
+    {
+     "http": 200,
+     "data": {
+      "issueCreate": {
+       "issue": {
+        "createdAt": "$issue1_u",
+        "creator": {
+         "id": "$viewer_id"
+        },
+        "description": "same body",
+        "id": "$issue1",
+        "identifier": "str",
+        "number": "$issue1_n",
+        "parent": "null",
+        "state": {
+         "id": "$state_default",
+         "type": "backlog"
+        },
+        "team": {
+         "id": "$team_id"
+        },
+        "title": "PROBE-$run dup identical",
+        "updatedAt": "$issue1_u",
+        "url": "url:probe-$run-dup-identical"
+       },
+       "lastSyncId": "int",
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "issueCreate": {
+       "issue": {
+        "createdAt": "$issue2_u",
+        "creator": {
+         "id": "$viewer_id"
+        },
+        "description": "same body",
+        "id": "$issue2",
+        "identifier": "str",
+        "number": "$issue1_n_next",
+        "parent": "null",
+        "state": {
+         "id": "$state_default",
+         "type": "backlog"
+        },
+        "team": {
+         "id": "$team_id"
+        },
+        "title": "PROBE-$run dup identical",
+        "updatedAt": "$issue2_u",
+        "url": "url:probe-$run-dup-identical"
+       },
+       "lastSyncId": "int",
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "issues": {
+       "nodes": [
+        {
+         "id": "$issue2",
+         "number": "$issue1_n_next",
+         "title": "PROBE-$run dup identical"
+        },
+        {
+         "id": "$issue1",
+         "number": "$issue1_n",
+         "title": "PROBE-$run dup identical"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "create/number-after-failed-create",
+   "digest": "6ef68ea74d68",
+   "steps": [
+    {
+     "http": 200,
+     "data": {
+      "issueCreate": {
+       "issue": {
+        "id": "$issue1",
+        "identifier": "$issue1_ident",
+        "number": "$issue1_n",
+        "updatedAt": "$issue1_u"
+       },
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": "null",
+     "errors": [
+      {
+       "message": "Entity not found in validateAccess: stateId",
+       "path": [
+        "issueCreate"
+       ],
+       "ext_keys": [
+        "code",
+        "meta",
+        "statusCode",
+        "type",
+        "userError",
+        "userPresentableMessage"
+       ],
+       "code": "INPUT_ERROR",
+       "type": "invalid input",
+       "statusCode": 400,
+       "userError": true,
+       "userPresentableMessage": "An item needed to save your changes is unavailable."
+      }
+     ]
+    },
+    {
+     "http": 200,
+     "data": {
+      "issueCreate": {
+       "issue": {
+        "createdAt": "datetime",
+        "creator": {
+         "id": "$viewer_id"
+        },
+        "description": "null",
+        "id": "uuid",
+        "identifier": "str",
+        "number": "int",
+        "parent": "null",
+        "state": {
+         "id": "$state_default",
+         "type": "backlog"
+        },
+        "team": {
+         "id": "$team_id"
+        },
+        "title": "PROBE-$run after failed num",
+        "updatedAt": "=createdAt",
+        "url": "url:probe-$run-after-failed-num"
+       },
+       "lastSyncId": "int",
+       "success": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "create/err-invalid-teamId-uuid",
+   "digest": "08099f977f11",
+   "steps": [
+    {
+     "http": 200,
+     "data": "null",
+     "errors": [
+      {
+       "message": "Argument Validation Error",
+       "path": [
+        "issueCreate"
+       ],
+       "ext_keys": [
+        "code",
+        "type",
+        "userError",
+        "userPresentableMessage",
+        "validationErrors"
+       ],
+       "code": "INVALID_INPUT",
+       "type": "invalid input",
+       "userError": true,
+       "userPresentableMessage": "teamId must be a UUID."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "create/err-nil-teamId",
+   "digest": "64ac37d56021",
+   "steps": [
+    {
+     "http": 200,
+     "data": "null",
+     "errors": [
+      {
+       "message": "Entity not found: Team",
+       "path": [
+        "issueCreate"
+       ],
+       "ext_keys": [
+        "code",
+        "statusCode",
+        "type",
+        "userError",
+        "userPresentableMessage"
+       ],
+       "code": "INPUT_ERROR",
+       "type": "invalid input",
+       "statusCode": 400,
+       "userError": true,
+       "userPresentableMessage": "Could not find referenced Team."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "create/err-invalid-stateId-uuid",
+   "digest": "3e7a53664ae9",
+   "steps": [
+    {
+     "http": 200,
+     "data": "null",
+     "errors": [
+      {
+       "message": "Argument Validation Error",
+       "path": [
+        "issueCreate"
+       ],
+       "ext_keys": [
+        "code",
+        "type",
+        "userError",
+        "userPresentableMessage",
+        "validationErrors"
+       ],
+       "code": "INVALID_INPUT",
+       "type": "invalid input",
+       "userError": true,
+       "userPresentableMessage": "stateId must be a UUID."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "create/err-nil-stateId",
+   "digest": "6a2601bcd734",
+   "steps": [
+    {
+     "http": 200,
+     "data": "null",
+     "errors": [
+      {
+       "message": "Received non-uuid id",
+       "path": [
+        "issueCreate"
+       ],
+       "ext_keys": [
+        "code",
+        "statusCode",
+        "type",
+        "userError",
+        "userPresentableMessage"
+       ],
+       "code": "INPUT_ERROR",
+       "type": "invalid input",
+       "statusCode": 400,
+       "userError": true,
+       "userPresentableMessage": "stateId contained a non-uuid identifier."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "create/err-invalid-parentId-uuid",
+   "digest": "c68f6679d2c4",
+   "steps": [
+    {
+     "http": 200,
+     "data": "null",
+     "errors": [
+      {
+       "message": "Argument Validation Error",
+       "path": [
+        "issueCreate"
+       ],
+       "ext_keys": [
+        "code",
+        "type",
+        "userError",
+        "userPresentableMessage",
+        "validationErrors"
+       ],
+       "code": "INVALID_INPUT",
+       "type": "invalid input",
+       "userError": true,
+       "userPresentableMessage": "parentId must be a valid UUID or issue identifier (e.g., 'LIN-123')."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "create/err-nil-parentId",
+   "digest": "94a340ce8f59",
+   "steps": [
+    {
+     "http": 200,
+     "data": "null",
+     "errors": [
+      {
+       "message": "Argument Validation Error",
+       "path": [
+        "issueCreate"
+       ],
+       "ext_keys": [
+        "code",
+        "type",
+        "userError",
+        "userPresentableMessage",
+        "validationErrors"
+       ],
+       "code": "INVALID_INPUT",
+       "type": "invalid input",
+       "userError": true,
+       "userPresentableMessage": "parentId must be a valid UUID or issue identifier (e.g., 'LIN-123')."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "create/err-multiple-validation",
+   "digest": "e692aff1829c",
+   "steps": [
+    {
+     "http": 200,
+     "data": "null",
+     "errors": [
+      {
+       "message": "Argument Validation Error",
+       "path": [
+        "issueCreate"
+       ],
+       "ext_keys": [
+        "code",
+        "type",
+        "userError",
+        "userPresentableMessage",
+        "validationErrors"
+       ],
+       "code": "INVALID_INPUT",
+       "type": "invalid input",
+       "userError": true,
+       "userPresentableMessage": "title must be longer than or equal to 1 characters."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "create/err-missing-parent-and-state",
+   "digest": "225f8f9c2dc1",
+   "steps": [
+    {
+     "http": 200,
+     "data": "null",
+     "errors": [
+      {
+       "message": "Entity not found in validateAccess: stateId",
+       "path": [
+        "issueCreate"
+       ],
+       "ext_keys": [
+        "code",
+        "meta",
+        "statusCode",
+        "type",
+        "userError",
+        "userPresentableMessage"
+       ],
+       "code": "INPUT_ERROR",
+       "type": "invalid input",
+       "statusCode": 400,
+       "userError": true,
+       "userPresentableMessage": "An item needed to save your changes is unavailable."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "update/empty-input",
+   "digest": "3831a0ae578c",
+   "steps": [
+    {
+     "http": 200,
+     "data": {
+      "issueCreate": {
+       "issue": {
+        "id": "$issue1",
+        "identifier": "$issue1_ident",
+        "number": "$issue1_n",
+        "updatedAt": "$issue1_u"
+       },
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "issueUpdate": {
+       "__typename": "IssuePayload",
+       "issue": {
+        "id": "$issue1",
+        "identifier": "$issue1_ident",
+        "state": {
+         "id": "$state_default",
+         "name": "$state_backlog_name",
+         "type": "backlog"
+        },
+        "updatedAt": "$issue1_u"
+       },
+       "lastSyncId": "int",
+       "success": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "update/err-empty-input-missing-issue",
+   "digest": "3da4bb448a9a",
+   "steps": [
+    {
+     "http": 200,
+     "data": "null",
+     "errors": [
+      {
+       "message": "Entity not found: Issue",
+       "path": [
+        "issueUpdate"
+       ],
+       "ext_keys": [
+        "code",
+        "statusCode",
+        "type",
+        "userError",
+        "userPresentableMessage"
+       ],
+       "code": "INPUT_ERROR",
+       "type": "invalid input",
+       "statusCode": 400,
+       "userError": true,
+       "userPresentableMessage": "Could not find referenced Issue."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "update/err-null-stateId",
+   "digest": "29519767fb51",
+   "steps": [
+    {
+     "http": 200,
+     "data": {
+      "issueCreate": {
+       "issue": {
+        "id": "$issue1",
+        "identifier": "$issue1_ident",
+        "number": "$issue1_n",
+        "updatedAt": "$issue1_u"
+       },
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": "null",
+     "errors": [
+      {
+       "message": "Argument Validation Error",
+       "path": [
+        "issueUpdate"
+       ],
+       "ext_keys": [
+        "code",
+        "type",
+        "userError",
+        "userPresentableMessage",
+        "validationErrors"
+       ],
+       "code": "INVALID_INPUT",
+       "type": "invalid input",
+       "userError": true,
+       "userPresentableMessage": "stateId should not be null."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "update/by-identifier-and-repeat",
+   "digest": "87b51a539188",
+   "steps": [
+    {
+     "http": 200,
+     "data": {
+      "issueCreate": {
+       "issue": {
+        "id": "$issue1",
+        "identifier": "$issue1_ident",
+        "number": "$issue1_n",
+        "updatedAt": "$issue1_u"
+       },
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "issueUpdate": {
+       "__typename": "IssuePayload",
+       "issue": {
+        "__typename": "Issue",
+        "creator": {
+         "id": "$viewer_id",
+         "name": "$viewer_name"
+        },
+        "id": "$issue1",
+        "identifier": "$issue1_ident",
+        "state": {
+         "id": "$state_started",
+         "name": "$state_started_name",
+         "type": "started"
+        },
+        "team": {
+         "id": "$team_id",
+         "key": "$team_key",
+         "name": "$team_name"
+        },
+        "updatedAt": "datetime"
+       },
+       "lastSyncId": "int",
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "issueUpdate": {
+       "__typename": "IssuePayload",
+       "issue": {
+        "id": "$issue1",
+        "identifier": "$issue1_ident",
+        "state": {
+         "id": "$state_started",
+         "name": "$state_started_name",
+         "type": "started"
+        },
+        "updatedAt": "datetime"
+       },
+       "lastSyncId": "int",
+       "success": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "update/state-roundtrip",
+   "digest": "2bacb4294fd3",
+   "steps": [
+    {
+     "http": 200,
+     "data": {
+      "issueCreate": {
+       "issue": {
+        "id": "$issue1",
+        "identifier": "$issue1_ident",
+        "number": "$issue1_n",
+        "updatedAt": "$issue1_u"
+       },
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "issueUpdate": {
+       "__typename": "IssuePayload",
+       "issue": {
+        "id": "$issue1",
+        "identifier": "$issue1_ident",
+        "state": {
+         "id": "$state_completed",
+         "name": "$state_completed_name",
+         "type": "completed"
+        },
+        "updatedAt": "datetime"
+       },
+       "lastSyncId": "int",
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "issueUpdate": {
+       "__typename": "IssuePayload",
+       "issue": {
+        "id": "$issue1",
+        "identifier": "$issue1_ident",
+        "state": {
+         "id": "$state_started",
+         "name": "$state_started_name",
+         "type": "started"
+        },
+        "updatedAt": "datetime"
+       },
+       "lastSyncId": "int",
+       "success": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "update/err-invalid-id-uuid",
+   "digest": "2789c3f2102e",
+   "steps": [
+    {
+     "http": 200,
+     "data": "null",
+     "errors": [
+      {
+       "message": "Entity not found: Issue",
+       "path": [
+        "issueUpdate"
+       ],
+       "ext_keys": [
+        "code",
+        "statusCode",
+        "type",
+        "userError",
+        "userPresentableMessage"
+       ],
+       "code": "INPUT_ERROR",
+       "type": "invalid input",
+       "statusCode": 400,
+       "userError": true,
+       "userPresentableMessage": "Could not find referenced Issue."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "update/err-nil-id-uuid",
+   "digest": "409286fa21c5",
+   "steps": [
+    {
+     "http": 200,
+     "data": "null",
+     "errors": [
+      {
+       "message": "Entity not found: Issue",
+       "path": [
+        "issueUpdate"
+       ],
+       "ext_keys": [
+        "code",
+        "statusCode",
+        "type",
+        "userError",
+        "userPresentableMessage"
+       ],
+       "code": "INPUT_ERROR",
+       "type": "invalid input",
+       "statusCode": 400,
+       "userError": true,
+       "userPresentableMessage": "Could not find referenced Issue."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "update/err-invalid-stateId-uuid",
+   "digest": "8c2b36977679",
+   "steps": [
+    {
+     "http": 200,
+     "data": "null",
+     "errors": [
+      {
+       "message": "Argument Validation Error",
+       "path": [
+        "issueUpdate"
+       ],
+       "ext_keys": [
+        "code",
+        "type",
+        "userError",
+        "userPresentableMessage",
+        "validationErrors"
+       ],
+       "code": "INVALID_INPUT",
+       "type": "invalid input",
+       "userError": true,
+       "userPresentableMessage": "stateId must be a UUID."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "update/err-missing-issue-and-state",
+   "digest": "2a25facadc07",
+   "steps": [
+    {
+     "http": 200,
+     "data": "null",
+     "errors": [
+      {
+       "message": "Entity not found: Issue",
+       "path": [
+        "issueUpdate"
+       ],
+       "ext_keys": [
+        "code",
+        "statusCode",
+        "type",
+        "userError",
+        "userPresentableMessage"
+       ],
+       "code": "INPUT_ERROR",
+       "type": "invalid input",
+       "statusCode": 400,
+       "userError": true,
+       "userPresentableMessage": "Could not find referenced Issue."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "comment/paging-replies-and-rich-payload",
+   "digest": "0e2312f7671d",
+   "steps": [
+    {
+     "http": 200,
+     "data": {
+      "issueCreate": {
+       "issue": {
+        "id": "$issue1",
+        "identifier": "$issue1_ident",
+        "number": "$issue1_n",
+        "updatedAt": "$issue1_u"
+       },
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "commentCreate": {
+       "__typename": "CommentPayload",
+       "comment": {
+        "__typename": "Comment",
+        "body": "root one",
+        "createdAt": "datetime",
+        "id": "$c1",
+        "issue": {
+         "id": "$issue1",
+         "identifier": "$issue1_ident",
+         "title": "PROBE-$run comment paging"
+        },
+        "issueId": "$issue1",
+        "parent": "null",
+        "parentId": "null",
+        "updatedAt": "datetime",
+        "url": "url:probe-$run-comment-paging#comment",
+        "user": {
+         "id": "$viewer_id",
+         "name": "$viewer_name"
+        }
+       },
+       "lastSyncId": "int",
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "commentCreate": {
+       "__typename": "CommentPayload",
+       "comment": {
+        "body": "reply by ident",
+        "createdAt": "datetime",
+        "id": "$c2",
+        "issue": {
+         "id": "$issue1"
+        },
+        "issueId": "$issue1",
+        "parent": {
+         "id": "$c1"
+        },
+        "parentId": "$c1",
+        "updatedAt": "datetime",
+        "url": "url:probe-$run-comment-paging#comment",
+        "user": {
+         "id": "$viewer_id"
+        }
+       },
+       "lastSyncId": "int",
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "commentCreate": {
+       "__typename": "CommentPayload",
+       "comment": {
+        "body": "second reply",
+        "createdAt": "datetime",
+        "id": "$c3",
+        "issue": {
+         "id": "$issue1"
+        },
+        "issueId": "$issue1",
+        "parent": {
+         "id": "$c1"
+        },
+        "parentId": "$c1",
+        "updatedAt": "datetime",
+        "url": "url:probe-$run-comment-paging#comment",
+        "user": {
+         "id": "$viewer_id"
+        }
+       },
+       "lastSyncId": "int",
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "commentCreate": {
+       "__typename": "CommentPayload",
+       "comment": {
+        "body": "root two",
+        "createdAt": "datetime",
+        "id": "$c4",
+        "issue": {
+         "id": "$issue1"
+        },
+        "issueId": "$issue1",
+        "parent": "null",
+        "parentId": "null",
+        "updatedAt": "datetime",
+        "url": "url:probe-$run-comment-paging#comment",
+        "user": {
+         "id": "$viewer_id"
+        }
+       },
+       "lastSyncId": "int",
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "issue": {
+       "comments": {
+        "nodes": [
+         {
+          "body": "root two",
+          "id": "$c4",
+          "parent": "null",
+          "parentId": "null"
+         },
+         {
+          "body": "second reply",
+          "id": "$c3",
+          "parent": {
+           "id": "$c1"
+          },
+          "parentId": "$c1"
+         }
+        ],
+        "pageInfo": {
+         "endCursor": "$c3",
+         "hasNextPage": true,
+         "hasPreviousPage": false,
+         "startCursor": "$c4"
+        }
+       }
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "issue": {
+       "comments": {
+        "nodes": [
+         {
+          "body": "reply by ident",
+          "id": "$c2",
+          "parent": {
+           "id": "$c1"
+          },
+          "parentId": "$c1"
+         },
+         {
+          "body": "root one",
+          "id": "$c1",
+          "parent": "null",
+          "parentId": "null"
+         }
+        ],
+        "pageInfo": {
+         "endCursor": "$c1",
+         "hasNextPage": false,
+         "hasPreviousPage": false,
+         "startCursor": "$c2"
+        }
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "comment/body-edge-cases",
+   "digest": "d0ef438a812b",
+   "steps": [
+    {
+     "http": 200,
+     "data": {
+      "issueCreate": {
+       "issue": {
+        "id": "$issue1",
+        "identifier": "$issue1_ident",
+        "number": "$issue1_n",
+        "updatedAt": "$issue1_u"
+       },
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "commentCreate": {
+       "__typename": "CommentPayload",
+       "comment": {
+        "body": "\n\n\n",
+        "createdAt": "datetime",
+        "id": "uuid",
+        "issue": {
+         "id": "$issue1"
+        },
+        "issueId": "$issue1",
+        "parent": "null",
+        "parentId": "null",
+        "updatedAt": "datetime",
+        "url": "url:probe-$run-comment-bodies#comment",
+        "user": {
+         "id": "$viewer_id"
+        }
+       },
+       "lastSyncId": "int",
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": {
+      "commentCreate": {
+       "__typename": "CommentPayload",
+       "comment": {
+        "body": "\r# Comment\r\n**bold** <b>tag</b> 🚀 日本語 — café\r\nalpha beta gamma delta alpha beta gamma delta alpha beta gamma delta alpha beta gamma delta alpha beta gamma delta alpha beta gamma delta alpha beta gamma delta alpha beta gamma delta alpha beta gamma delta alpha beta gamma delta alpha beta gamma delta alpha beta gamma delta alpha beta gamma delta alpha beta gamma delta alpha beta gamma delta alpha beta gamma delta alpha beta gamma delta alpha beta gamma delta alpha beta gamma delta alpha beta gamma delta alpha beta gamma delta alpha beta gamma delta alpha beta gamma delta alpha beta gamma delta alpha beta gamma delta alpha beta gamma delta alpha beta gamma delta alpha beta gamma delta alpha beta gamma delta alpha beta gamma delta alpha beta gamma delta alpha beta gamma delta alpha beta gamma delta alpha beta gamma delta alpha beta gamma delta alpha beta gamma delta alpha beta gamma delta alpha beta gamma delta alpha beta gamma delta alpha beta gamma delta alpha beta gamma delta alpha beta gamma delta alpha beta gamma delta alpha beta gamma delta alpha beta gamma delta alpha beta gamma delta alpha beta gamma delta alpha beta gamma delta alpha beta gamma delta alpha beta gamma delta alpha beta gamma delta alpha beta gamma delta alpha beta gamma delta alpha beta gamma delta alpha beta gamma delta \r",
+        "createdAt": "datetime",
+        "id": "uuid",
+        "issue": {
+         "id": "$issue1"
+        },
+        "issueId": "$issue1",
+        "parent": "null",
+        "parentId": "null",
+        "updatedAt": "datetime",
+        "url": "url:probe-$run-comment-bodies#comment",
+        "user": {
+         "id": "$viewer_id"
+        }
+       },
+       "lastSyncId": "int",
+       "success": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "comment/err-null-body",
+   "digest": "260b2278df0c",
+   "steps": [
+    {
+     "http": 200,
+     "data": {
+      "issueCreate": {
+       "issue": {
+        "id": "$issue1",
+        "identifier": "$issue1_ident",
+        "number": "$issue1_n",
+        "updatedAt": "$issue1_u"
+       },
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": "null",
+     "errors": [
+      {
+       "message": "invalid comment body",
+       "path": [
+        "commentCreate"
+       ],
+       "ext_keys": [
+        "code",
+        "statusCode",
+        "type",
+        "userError",
+        "userPresentableMessage"
+       ],
+       "code": "INPUT_ERROR",
+       "type": "invalid input",
+       "statusCode": 400,
+       "userError": true,
+       "userPresentableMessage": "Could not parse the comment's body."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "comment/err-missing-body",
+   "digest": "478a216f1354",
+   "steps": [
+    {
+     "http": 200,
+     "data": "null",
+     "errors": [
+      {
+       "message": "Argument Validation Error",
+       "path": [
+        "commentCreate"
+       ],
+       "ext_keys": [
+        "code",
+        "type",
+        "userError",
+        "userPresentableMessage",
+        "validationErrors"
+       ],
+       "code": "INVALID_INPUT",
+       "type": "invalid input",
+       "userError": true,
+       "userPresentableMessage": "Exactly one of body or bodyData must be defined."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "comment/err-invalid-issueId-uuid",
+   "digest": "35434ae99a00",
+   "steps": [
+    {
+     "http": 200,
+     "data": "null",
+     "errors": [
+      {
+       "message": "Argument Validation Error",
+       "path": [
+        "commentCreate"
+       ],
+       "ext_keys": [
+        "code",
+        "type",
+        "userError",
+        "userPresentableMessage",
+        "validationErrors"
+       ],
+       "code": "INVALID_INPUT",
+       "type": "invalid input",
+       "userError": true,
+       "userPresentableMessage": "issueId must be a valid UUID or issue identifier (e.g., 'LIN-123')."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "comment/err-nil-issueId",
+   "digest": "9c3e729988cf",
+   "steps": [
+    {
+     "http": 200,
+     "data": "null",
+     "errors": [
+      {
+       "message": "Argument Validation Error",
+       "path": [
+        "commentCreate"
+       ],
+       "ext_keys": [
+        "code",
+        "type",
+        "userError",
+        "userPresentableMessage",
+        "validationErrors"
+       ],
+       "code": "INVALID_INPUT",
+       "type": "invalid input",
+       "userError": true,
+       "userPresentableMessage": "issueId must be a valid UUID or issue identifier (e.g., 'LIN-123')."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "comment/err-v6-issueId",
+   "digest": "643f3b49fd31",
+   "steps": [
+    {
+     "http": 200,
+     "data": "null",
+     "errors": [
+      {
+       "message": "Argument Validation Error",
+       "path": [
+        "commentCreate"
+       ],
+       "ext_keys": [
+        "code",
+        "type",
+        "userError",
+        "userPresentableMessage",
+        "validationErrors"
+       ],
+       "code": "INVALID_INPUT",
+       "type": "invalid input",
+       "userError": true,
+       "userPresentableMessage": "issueId must be a valid UUID or issue identifier (e.g., 'LIN-123')."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "comment/err-invalid-parentId-uuid",
+   "digest": "67ce759fd382",
+   "steps": [
+    {
+     "http": 200,
+     "data": "null",
+     "errors": [
+      {
+       "message": "Argument Validation Error",
+       "path": [
+        "commentCreate"
+       ],
+       "ext_keys": [
+        "code",
+        "type",
+        "userError",
+        "userPresentableMessage",
+        "validationErrors"
+       ],
+       "code": "INVALID_INPUT",
+       "type": "invalid input",
+       "userError": true,
+       "userPresentableMessage": "parentId must be a UUID."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "comment/err-missing-body-and-invalid-ids",
+   "digest": "049483a0ac7e",
+   "steps": [
+    {
+     "http": 200,
+     "data": "null",
+     "errors": [
+      {
+       "message": "Argument Validation Error",
+       "path": [
+        "commentCreate"
+       ],
+       "ext_keys": [
+        "code",
+        "type",
+        "userError",
+        "userPresentableMessage",
+        "validationErrors"
+       ],
+       "code": "INVALID_INPUT",
+       "type": "invalid input",
+       "userError": true,
+       "userPresentableMessage": "Exactly one of body or bodyData must be defined."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "comment/err-missing-issue-and-parent",
+   "digest": "9a88a67a828d",
+   "steps": [
+    {
+     "http": 200,
+     "data": "null",
+     "errors": [
+      {
+       "message": "Entity not found: Issue",
+       "path": [
+        "commentCreate"
+       ],
+       "ext_keys": [
+        "code",
+        "statusCode",
+        "type",
+        "userError",
+        "userPresentableMessage"
+       ],
+       "code": "INPUT_ERROR",
+       "type": "invalid input",
+       "statusCode": 400,
+       "userError": true,
+       "userPresentableMessage": "Could not find referenced Issue."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "op/named-aliased-default-and-fragment",
+   "digest": "83472877c2ee",
+   "steps": [
+    {
+     "http": 200,
+     "data": {
+      "created": {
+       "__typename": "IssuePayload",
+       "issue": {
+        "__typename": "Issue",
+        "description": "default desc",
+        "id": "uuid",
+        "title": "PROBE-$run aliased default frag"
+       },
+       "lastSyncId": "int",
+       "success": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "op/two-operations-no-name",
+   "digest": "1a1f2118d289",
+   "steps": [
+    {
+     "http": 400,
+     "data": "absent",
+     "errors": [
+      {
+       "message": "operation does not exist",
+       "path": null,
+       "ext_keys": [
+        "code",
+        "http",
+        "statusCode",
+        "type",
+        "userError",
+        "userPresentableMessage"
+       ],
+       "code": "INPUT_ERROR",
+       "type": "invalid input",
+       "statusCode": 400,
+       "userError": true,
+       "userPresentableMessage": "The operation does not exist on the query."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "op/unknown-payload-field",
+   "digest": "bd3044ddf8ed",
+   "steps": [
+    {
+     "http": 400,
+     "data": "absent",
+     "errors": [
+      {
+       "message": "Cannot query field \"bogusField\" on type \"IssuePayload\".",
+       "path": null,
+       "ext_keys": [
+        "code",
+        "http",
+        "type",
+        "userError"
+       ],
+       "code": "GRAPHQL_VALIDATION_FAILED",
+       "type": "graphql error",
+       "userError": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "vars/wrong-type-description",
+   "digest": "d8553fd336b1",
+   "steps": [
+    {
+     "http": 400,
+     "data": "absent",
+     "errors": [
+      {
+       "message": "Variable \"$i\" got invalid value 123 at \"i.description\"; String cannot represent a non string value: 123",
+       "path": null,
+       "ext_keys": [
+        "code",
+        "type",
+        "userError"
+       ],
+       "code": "BAD_USER_INPUT",
+       "type": "graphql error",
+       "userError": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "vars/wrong-type-comment-body",
+   "digest": "7009dfeedc37",
+   "steps": [
+    {
+     "http": 400,
+     "data": "absent",
+     "errors": [
+      {
+       "message": "Variable \"$c\" got invalid value 123 at \"c.body\"; String cannot represent a non string value: 123",
+       "path": null,
+       "ext_keys": [
+        "code",
+        "type",
+        "userError"
+       ],
+       "code": "BAD_USER_INPUT",
+       "type": "graphql error",
+       "userError": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "vars/wrong-graphql-var-type",
+   "digest": "3667ea71c9b7",
+   "steps": [
+    {
+     "http": 400,
+     "data": "absent",
+     "errors": [
+      {
+       "message": "Variable \"$b\" of type \"Int\" used in position expecting type \"String\".",
+       "path": null,
+       "ext_keys": [
+        "code",
+        "http",
+        "type",
+        "userError"
+       ],
+       "code": "GRAPHQL_VALIDATION_FAILED",
+       "type": "graphql error",
+       "userError": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "vars/missing-required-var",
+   "digest": "36241d98bb55",
+   "steps": [
+    {
+     "http": 400,
+     "data": "absent",
+     "errors": [
+      {
+       "message": "Variable \"$d\" of required type \"String!\" was not provided.",
+       "path": null,
+       "ext_keys": [
+        "code",
+        "type",
+        "userError"
+       ],
+       "code": "BAD_USER_INPUT",
+       "type": "graphql error",
+       "userError": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "vars/unused-var",
+   "digest": "d24cbb61e9d3",
+   "steps": [
+    {
+     "http": 400,
+     "data": "absent",
+     "errors": [
+      {
+       "message": "Variable \"$unused\" is never used.",
+       "path": null,
+       "ext_keys": [
+        "code",
+        "http",
+        "type",
+        "userError"
+       ],
+       "code": "GRAPHQL_VALIDATION_FAILED",
+       "type": "graphql error",
+       "userError": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "multi/two-valid-creates",
+   "digest": "772576f8f75b",
+   "steps": [
+    {
+     "http": 200,
+     "data": {
+      "a": {
+       "issue": {
+        "id": "uuid",
+        "number": "$a_n",
+        "title": "PROBE-$run multi ok one"
+       },
+       "lastSyncId": "int",
+       "success": true
+      },
+      "b": {
+       "issue": {
+        "id": "uuid",
+        "number": "$a_n_next",
+        "title": "PROBE-$run multi ok two"
+       },
+       "lastSyncId": "int",
+       "success": true
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "multi/two-failing-creates",
+   "digest": "91dd86f59726",
+   "steps": [
+    {
+     "http": 200,
+     "data": "null",
+     "errors": [
+      {
+       "message": "Entity not found: Team",
+       "path": [
+        "a"
+       ],
+       "ext_keys": [
+        "code",
+        "statusCode",
+        "type",
+        "userError",
+        "userPresentableMessage"
+       ],
+       "code": "INPUT_ERROR",
+       "type": "invalid input",
+       "statusCode": 400,
+       "userError": true,
+       "userPresentableMessage": "Could not find referenced Team."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "multi/update-then-fail-rollback",
+   "digest": "d77c288511ec",
+   "steps": [
+    {
+     "http": 200,
+     "data": {
+      "issueCreate": {
+       "issue": {
+        "id": "$issue1",
+        "identifier": "$issue1_ident",
+        "number": "$issue1_n",
+        "updatedAt": "$issue1_u"
+       },
+       "success": true
+      }
+     }
+    },
+    {
+     "http": 200,
+     "data": "null",
+     "errors": [
+      {
+       "message": "Entity not found in validateAccess: stateId",
+       "path": [
+        "b"
+       ],
+       "ext_keys": [
+        "code",
+        "meta",
+        "statusCode",
+        "type",
+        "userError",
+        "userPresentableMessage"
+       ],
+       "code": "INPUT_ERROR",
+       "type": "invalid input",
+       "statusCode": 400,
+       "userError": true,
+       "userPresentableMessage": "An item needed to save your changes is unavailable."
+      }
+     ]
+    },
+    {
+     "http": 200,
+     "data": {
+      "issue": {
+       "id": "$issue1",
+       "state": {
+        "id": "$state_default",
+        "type": "backlog"
+       }
+      }
+     }
+    }
+   ]
+  },
+  {
+   "name": "multi/create-then-comment-fail-rollback",
+   "digest": "9ff1575ceb24",
+   "steps": [
+    {
+     "http": 200,
+     "data": "null",
+     "errors": [
+      {
+       "message": "Entity not found: Issue",
+       "path": [
+        "b"
+       ],
+       "ext_keys": [
+        "code",
+        "statusCode",
+        "type",
+        "userError",
+        "userPresentableMessage"
+       ],
+       "code": "INPUT_ERROR",
+       "type": "invalid input",
+       "statusCode": 400,
+       "userError": true,
+       "userPresentableMessage": "Could not find referenced Issue."
+      }
+     ]
+    },
+    {
+     "http": 200,
+     "data": {
+      "issues": {
+       "nodes": []
+      }
+     }
+    }
+   ]
+  }
+ ]
+}

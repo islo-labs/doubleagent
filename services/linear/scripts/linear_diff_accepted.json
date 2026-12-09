@@ -1,0 +1,23 @@
+{
+ "classes": {
+  "GAP": "a real Linear field, argument or type the fake does not serve; it answers 404 unsupported instead of inventing a value"
+ },
+ "cases": {
+  "err/unauthenticated": "run selection uses the SDK protocol HTTP 401 body instead of Linear vendor-authentication GraphQL errors; valid run requests preserve Linear envelopes",
+  "C/C2/mixgap/filter-real-plus-bogus": "Python-style value in the message where live prints GraphQL literals",
+  "C/C2/mixgap/fragment-on-live-type": "live has the type Cycle, the fake's reduced schema does not",
+  "C/C2/mixgap/orderBy-bad-enum": "live validates the arguments of a field the fake does not serve (orderBy)",
+  "C/C2/var/and-list-var-null-item": "Python-style value in the message where live prints GraphQL literals",
+  "C/C2/var/filter-as-string": "Python-style value in the message where live prints GraphQL literals",
+  "C/C2/var/filter-id-eq-bool": "Python-style value in the message where live prints GraphQL literals",
+  "C/C2/var/filter-list-for-object": "Python-style value in the message where live prints GraphQL literals",
+  "C/C2/var/list-for-string": "Python-style value in the message where live prints GraphQL literals",
+  "C/C2/var/nested-object-for-string": "Python-style value in the message where live prints GraphQL literals",
+  "H/F/num-var-bool": "Python-style value in the message where live prints GraphQL literals",
+  "err/bad-filter-comparator": "Python-style value in the message where live prints GraphQL literals",
+  "err/bad-filter-field": "Python-style value in the message where live prints GraphQL literals",
+  "err/subscription-invalid-field": "subscriptions are not served; live validates against its Subscription type",
+  "err/var-bad-string-comparator": "Python-style value in the message where live prints GraphQL literals",
+  "err/var-null-in-nonnull-list": "Python-style value in the message where live prints GraphQL literals"
+ }
+}
