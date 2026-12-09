@@ -120,6 +120,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: jdx/mise-action@v2
+      - uses: actions/setup-python@v5
+        if: matrix.service == 'linear'
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v6
+        if: matrix.service == 'linear'
       - name: Download CLI binary
         uses: actions/download-artifact@v4
         with:
