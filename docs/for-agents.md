@@ -23,6 +23,11 @@ curl https://mise.run | sh
 
 ## Adding a New Service
 
+Read the [service protocol](service-protocol.md) for required endpoints, optional
+run isolation, control authentication and advertised URLs. The examples below
+show a simple local service with global state; hosted services also require
+control authentication.
+
 For live import, read [the import protocol and stub contract](import-contract.md)
 before enabling `import.supported` in `service.yaml`. The CLI supplies a UTC
 window and source token; the service owns vendor requests, pagination, mapping,

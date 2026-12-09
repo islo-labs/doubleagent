@@ -24,6 +24,11 @@ When you run `doubleagent start` or `doubleagent contract`, the CLI will automat
 
 ## Adding a New Service
 
+Read the [service protocol](service-protocol.md) for required endpoints, optional
+run isolation, control authentication and advertised URLs. The examples below
+show a simple local service with global state; hosted services also require
+control authentication.
+
 ### Live import capability
 
 Services are fixture-only by default. To support `doubleagent seed <service>

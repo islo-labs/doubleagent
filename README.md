@@ -168,6 +168,9 @@ See [docs/contributing.md](docs/contributing.md) for details.
 
 ### Required Service Interface
 
+See the [service protocol](docs/service-protocol.md) for the complete contract,
+optional run isolation, hosted control authentication, and URL handling.
+
 Every service must implement these endpoints:
 
 | Endpoint | Method | Purpose |
