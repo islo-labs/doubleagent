@@ -44,6 +44,22 @@ jobs:
       - run: uv run --frozen ruff format --check linear scripts tests server
         working-directory: services/linear
 
+  islo:
+    name: Islo service
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v6
+      - run: uv run --frozen pytest -q
+        working-directory: services/islo
+      - run: uv run --frozen ruff check islo scripts tests server contract
+        working-directory: services/islo
+      - run: uv run --frozen ruff format --check islo scripts tests server contract
+        working-directory: services/islo
+
   fmt:
     name: Format
     runs-on: ubuntu-latest
@@ -121,11 +137,11 @@ jobs:
       - uses: actions/checkout@v4
       - uses: jdx/mise-action@v2
       - uses: actions/setup-python@v5
-        if: matrix.service == 'linear'
+        if: matrix.service == 'linear' || matrix.service == 'islo'
         with:
           python-version: "3.12"
       - uses: astral-sh/setup-uv@v6
-        if: matrix.service == 'linear'
+        if: matrix.service == 'linear' || matrix.service == 'islo'
       - name: Download CLI binary
         uses: actions/download-artifact@v4
         with:

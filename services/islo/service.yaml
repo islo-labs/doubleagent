@@ -1,0 +1,10 @@
+name: islo
+version: "1.0"
+description: Run-isolated Islo fake for factories, lines, jobs, tenant chat and agents
+runs: true
+run_token_header: X-Doubleagent-Run-Token
+server:
+  command: ["uv", "run", "python", "main.py"]
+contracts:
+  directory: tests
+  command: ["uv", "run", "pytest", ".", "-q"]

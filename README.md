@@ -6,6 +6,7 @@
 
 Writing your own Python fake? The [service SDK guide](docs/python-sdk.md) covers
 the installable package, isolated runs, a working template and protocol tests.
+The [Islo service](services/islo/README.md) runs the real `islo` CLI against isolated factory, job and tenant-chat fixtures.
 
 **Test against real APIs without the real APIs.**
 
