@@ -1,0 +1,1020 @@
+{
+  "id": "islo-service-test",
+  "now": "2026-11-20T09:00:00+00:00",
+  "factories": [
+    {
+      "id": "30000000-0000-4000-8000-000000000002",
+      "key": "widgets",
+      "name": "widgets",
+      "status": "active",
+      "created_at": "2026-09-01T09:00:00+00:00",
+      "updated_at": "2026-09-01T09:00:00+00:00"
+    },
+    {
+      "id": "30000000-0000-4000-8000-000000000003",
+      "key": "data-pipeline",
+      "name": "data-pipeline",
+      "status": "active",
+      "created_at": "2026-09-01T09:00:00+00:00",
+      "updated_at": "2026-09-01T09:00:00+00:00"
+    },
+    {
+      "id": "30000000-0000-4000-8000-000000000004",
+      "key": "marketing-site",
+      "name": "marketing-site",
+      "status": "active",
+      "created_at": "2026-09-01T09:00:00+00:00",
+      "updated_at": "2026-09-01T09:00:00+00:00"
+    }
+  ],
+  "lines": [
+    {
+      "id": "31000000-0000-4000-8000-000000000011",
+      "factory_id": "30000000-0000-4000-8000-000000000002",
+      "name": "review",
+      "description": "Reviews one pull request and posts review comments.",
+      "created_at": "2026-10-01T09:00:00+00:00",
+      "latest_version": {
+        "manifest": {
+          "line": {
+            "run_name": null
+          },
+          "stages": [
+            {
+              "id": "review",
+              "agent": "reviewer",
+              "description": "Reviews one pull request and posts review comments.",
+              "params": {
+                "pr_url": {
+                  "type": "string",
+                  "required": true,
+                  "description": "URL of the pull request to review"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "31000000-0000-4000-8000-000000000012",
+      "factory_id": "30000000-0000-4000-8000-000000000002",
+      "name": "implement",
+      "description": "Implements a task in acme/widgets and opens a pull request.",
+      "created_at": "2026-10-01T09:00:00+00:00",
+      "latest_version": {
+        "manifest": {
+          "line": {
+            "run_name": null
+          },
+          "stages": [
+            {
+              "id": "implement",
+              "agent": "engineer",
+              "description": "Implements a task in acme/widgets and opens a pull request.",
+              "params": {
+                "task": {
+                  "type": "string",
+                  "required": true,
+                  "description": "What to implement"
+                },
+                "issue_id": {
+                  "type": "string",
+                  "required": false,
+                  "description": "Tracker issue this work belongs to"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "31000000-0000-4000-8000-000000000022",
+      "factory_id": "30000000-0000-4000-8000-000000000003",
+      "name": "implement",
+      "description": "Implements a task in acme/pipelines and opens a pull request.",
+      "created_at": "2026-10-01T09:00:00+00:00",
+      "latest_version": {
+        "manifest": {
+          "line": {
+            "run_name": null
+          },
+          "stages": [
+            {
+              "id": "implement",
+              "agent": "engineer",
+              "description": "Implements a task in acme/pipelines and opens a pull request.",
+              "params": {
+                "task": {
+                  "type": "string",
+                  "required": true,
+                  "description": "What to implement"
+                },
+                "issue_id": {
+                  "type": "string",
+                  "required": false,
+                  "description": "Tracker issue this work belongs to"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "31000000-0000-4000-8000-000000000013",
+      "factory_id": "30000000-0000-4000-8000-000000000002",
+      "name": "investigate",
+      "description": "Investigates a problem in acme/widgets read-only and reports findings.",
+      "created_at": "2026-10-01T09:00:00+00:00",
+      "latest_version": {
+        "manifest": {
+          "line": {
+            "run_name": null
+          },
+          "stages": [
+            {
+              "id": "investigate",
+              "agent": "investigator",
+              "description": "Investigates a problem in acme/widgets read-only and reports findings.",
+              "params": {
+                "task": {
+                  "type": "string",
+                  "required": true,
+                  "description": "What to investigate"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "31000000-0000-4000-8000-000000000021",
+      "factory_id": "30000000-0000-4000-8000-000000000003",
+      "name": "pipeline-change",
+      "description": "Changes a pipeline in acme/pipelines and opens a pull request.",
+      "created_at": "2026-10-01T09:00:00+00:00",
+      "latest_version": {
+        "manifest": {
+          "line": {
+            "run_name": null
+          },
+          "stages": [
+            {
+              "id": "change",
+              "agent": "engineer",
+              "description": "Changes a pipeline in acme/pipelines and opens a pull request.",
+              "params": {
+                "task": {
+                  "type": "string",
+                  "required": true,
+                  "description": "The pipeline change to make"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "line_runs": [
+    {
+      "id": "20000000-0000-4000-8000-000000000101",
+      "factory_id": "30000000-0000-4000-8000-000000000002",
+      "line_name": "review",
+      "status": "running",
+      "name": "review: acme/widgets#42",
+      "run_params": {
+        "pr_url": "https://github.com/acme/widgets/pull/42"
+      },
+      "created_at": "2026-11-19T10:00:00+00:00",
+      "stages": [
+        {
+          "stage_name": "review",
+          "status": "running"
+        }
+      ],
+      "artifacts": [
+        {
+          "type": "pull_request",
+          "provider": "github",
+          "url": "https://github.com/acme/widgets/pull/42",
+          "title": "Pull request #42",
+          "external_ref": {
+            "kind": "pull_request",
+            "provider": "github",
+            "owner": "acme",
+            "repo": "widgets",
+            "number": 42,
+            "id": "900042",
+            "node_id": "PR_acme_widgets_42"
+          }
+        }
+      ]
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000102",
+      "factory_id": "30000000-0000-4000-8000-000000000002",
+      "line_name": "review",
+      "status": "succeeded",
+      "name": "review: acme/widgets#38",
+      "run_params": {
+        "pr_url": "https://github.com/acme/widgets/pull/38"
+      },
+      "created_at": "2026-11-12T10:00:00+00:00",
+      "stages": [
+        {
+          "stage_name": "review",
+          "status": "succeeded"
+        }
+      ],
+      "artifacts": [
+        {
+          "type": "pull_request",
+          "provider": "github",
+          "url": "https://github.com/acme/widgets/pull/38",
+          "title": "Pull request #38",
+          "external_ref": {
+            "kind": "pull_request",
+            "provider": "github",
+            "owner": "acme",
+            "repo": "widgets",
+            "number": 38,
+            "id": "900038",
+            "node_id": "PR_acme_widgets_38"
+          }
+        }
+      ],
+      "completed_at": "2026-11-12T10:20:00+00:00"
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000103",
+      "factory_id": "30000000-0000-4000-8000-000000000003",
+      "line_name": "implement",
+      "status": "running",
+      "name": "implement: loader retry",
+      "run_params": {
+        "task": "Add a retry to the loader"
+      },
+      "created_at": "2026-11-19T15:00:00+00:00",
+      "stages": [
+        {
+          "stage_name": "implement",
+          "status": "running"
+        }
+      ],
+      "artifacts": []
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000901",
+      "factory_id": "30000000-0000-4000-8000-000000000002",
+      "line_name": "implement",
+      "status": "failed",
+      "name": "implement: webhook signature",
+      "run_params": {
+        "task": "Add a webhook signature check"
+      },
+      "created_at": "2026-11-19T20:00:00+00:00",
+      "stages": [
+        {
+          "stage_name": "implement",
+          "status": "failed"
+        }
+      ],
+      "artifacts": [],
+      "completed_at": "2026-11-19T21:00:00+00:00",
+      "error_message": "Stage implement failed: the test suite did not pass"
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000902",
+      "factory_id": "30000000-0000-4000-8000-000000000003",
+      "line_name": "pipeline-change",
+      "status": "failed",
+      "name": "pipeline-change: orders staging",
+      "run_params": {
+        "task": "Rename the orders staging table"
+      },
+      "created_at": "2026-11-19T22:00:00+00:00",
+      "stages": [
+        {
+          "stage_name": "change",
+          "status": "failed"
+        }
+      ],
+      "artifacts": [],
+      "completed_at": "2026-11-19T22:40:00+00:00",
+      "error_message": "Stage change failed: the migration check did not pass"
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000601",
+      "factory_id": "30000000-0000-4000-8000-000000000002",
+      "line_name": "implement",
+      "status": "cancelled",
+      "name": "implement: webhook retry",
+      "run_params": {
+        "task": "Add retry with backoff to the webhook sender"
+      },
+      "created_at": "2026-11-18T13:00:00+00:00",
+      "stages": [
+        {
+          "stage_name": "implement",
+          "status": "stopped"
+        }
+      ],
+      "artifacts": [
+        {
+          "type": "message",
+          "provider": "slack",
+          "url": "<origin>",
+          "title": "Slack thread",
+          "external_ref": {
+            "kind": "message",
+            "provider": "slack",
+            "channel": "CACME0001",
+            "ts": "1768758444.000100"
+          }
+        }
+      ],
+      "completed_at": "2026-11-18T13:30:00+00:00"
+    }
+  ],
+  "jobs": [
+    {
+      "id": "40000000-0000-4000-8000-000000000012",
+      "factory_id": "30000000-0000-4000-8000-000000000003",
+      "name": "sync-search-index",
+      "description": "Pushes the product catalog to the search service every hour. Idempotent: each batch overwrites by id.",
+      "created_at": "2026-10-02T09:00:00+00:00",
+      "latest_version": {
+        "manifest": {
+          "job": {
+            "description": "Pushes the product catalog to the search service every hour. Idempotent: each batch overwrites by id.",
+            "params": {}
+          },
+          "outputs": {
+            "result": {
+              "type": "string",
+              "required": false,
+              "reduce": "last",
+              "description": "Result summary"
+            }
+          },
+          "run": {
+            "timeout": 900,
+            "workdir": "/workspace",
+            "sandbox": {
+              "image": "islo-runner:latest",
+              "vcpus": 2,
+              "memory_mb": 4096,
+              "disk_gb": 20,
+              "mode": "ephemeral",
+              "internet_enabled": true,
+              "gateway_profile": "default",
+              "init": {
+                "type": "none"
+              }
+            },
+            "tasks": [
+              {
+                "name": "run",
+                "steps": [
+                  {
+                    "name": "upload",
+                    "exec": [
+                      "sh",
+                      "-c",
+                      "python sync.py"
+                    ],
+                    "timeout": 600
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "job_runs": [
+    {
+      "id": "0043202f-3e0f-5bd4-ac7a-b85589459c1d",
+      "factory_id": "30000000-0000-4000-8000-000000000003",
+      "job_name": "sync-search-index",
+      "status": "failed",
+      "created_at": "2026-11-20T08:00:00+00:00",
+      "completed_at": "2026-11-20T08:06:00+00:00",
+      "error_message": "Step upload failed: ConnectionResetError: connection reset by peer while uploading batch 14 of 40 to search.acme.example",
+      "run_params": {},
+      "step_timeline": [
+        {
+          "name": "provision",
+          "action": "provision_sandbox",
+          "status": "succeeded",
+          "task_name": "run",
+          "error_message": null,
+          "compute_command_id": "c0000000-0000-4000-8000-120000000001"
+        },
+        {
+          "name": "upload",
+          "action": "exec",
+          "status": "failed",
+          "task_name": "run",
+          "error_message": "Step upload failed: ConnectionResetError: connection reset by peer while uploading batch 14 of 40 to search.acme.example",
+          "compute_command_id": "c0000000-0000-4000-8000-120000000002"
+        },
+        {
+          "name": "teardown",
+          "action": "teardown_sandbox",
+          "status": "succeeded",
+          "task_name": "run",
+          "error_message": null,
+          "compute_command_id": "c0000000-0000-4000-8000-120000000003"
+        }
+      ]
+    },
+    {
+      "id": "50000000-0000-4000-8000-000000001201",
+      "factory_id": "30000000-0000-4000-8000-000000000003",
+      "job_name": "sync-search-index",
+      "status": "succeeded",
+      "created_at": "2026-11-20T07:00:00+00:00",
+      "completed_at": "2026-11-20T07:06:00+00:00",
+      "run_params": {},
+      "step_timeline": [
+        {
+          "name": "provision",
+          "action": "provision_sandbox",
+          "status": "succeeded",
+          "task_name": "run",
+          "error_message": null,
+          "compute_command_id": "c0000000-0000-4000-8000-120001000001"
+        },
+        {
+          "name": "upload",
+          "action": "exec",
+          "status": "succeeded",
+          "task_name": "run",
+          "error_message": null,
+          "compute_command_id": "c0000000-0000-4000-8000-120001000002"
+        },
+        {
+          "name": "teardown",
+          "action": "teardown_sandbox",
+          "status": "succeeded",
+          "task_name": "run",
+          "error_message": null,
+          "compute_command_id": "c0000000-0000-4000-8000-120001000003"
+        }
+      ]
+    },
+    {
+      "id": "50000000-0000-4000-8000-000000001202",
+      "factory_id": "30000000-0000-4000-8000-000000000003",
+      "job_name": "sync-search-index",
+      "status": "succeeded",
+      "created_at": "2026-11-20T06:00:00+00:00",
+      "completed_at": "2026-11-20T06:06:00+00:00",
+      "run_params": {},
+      "step_count": 3
+    },
+    {
+      "id": "50000000-0000-4000-8000-000000001203",
+      "factory_id": "30000000-0000-4000-8000-000000000003",
+      "job_name": "sync-search-index",
+      "status": "succeeded",
+      "created_at": "2026-11-20T05:00:00+00:00",
+      "completed_at": "2026-11-20T05:06:00+00:00",
+      "run_params": {},
+      "step_count": 3
+    },
+    {
+      "id": "50000000-0000-4000-8000-000000001204",
+      "factory_id": "30000000-0000-4000-8000-000000000003",
+      "job_name": "sync-search-index",
+      "status": "succeeded",
+      "created_at": "2026-11-20T04:00:00+00:00",
+      "completed_at": "2026-11-20T04:06:00+00:00",
+      "run_params": {},
+      "step_count": 3
+    },
+    {
+      "id": "50000000-0000-4000-8000-000000001205",
+      "factory_id": "30000000-0000-4000-8000-000000000003",
+      "job_name": "sync-search-index",
+      "status": "succeeded",
+      "created_at": "2026-11-20T03:00:00+00:00",
+      "completed_at": "2026-11-20T03:06:00+00:00",
+      "run_params": {},
+      "step_count": 3
+    },
+    {
+      "id": "50000000-0000-4000-8000-000000001206",
+      "factory_id": "30000000-0000-4000-8000-000000000003",
+      "job_name": "sync-search-index",
+      "status": "succeeded",
+      "created_at": "2026-11-20T02:00:00+00:00",
+      "completed_at": "2026-11-20T02:06:00+00:00",
+      "run_params": {},
+      "step_count": 3
+    },
+    {
+      "id": "50000000-0000-4000-8000-000000001207",
+      "factory_id": "30000000-0000-4000-8000-000000000003",
+      "job_name": "sync-search-index",
+      "status": "succeeded",
+      "created_at": "2026-11-20T01:00:00+00:00",
+      "completed_at": "2026-11-20T01:06:00+00:00",
+      "run_params": {},
+      "step_count": 3
+    },
+    {
+      "id": "50000000-0000-4000-8000-000000001208",
+      "factory_id": "30000000-0000-4000-8000-000000000003",
+      "job_name": "sync-search-index",
+      "status": "succeeded",
+      "created_at": "2026-11-20T00:00:00+00:00",
+      "completed_at": "2026-11-20T00:06:00+00:00",
+      "run_params": {},
+      "step_count": 3
+    },
+    {
+      "id": "50000000-0000-4000-8000-000000001209",
+      "factory_id": "30000000-0000-4000-8000-000000000003",
+      "job_name": "sync-search-index",
+      "status": "succeeded",
+      "created_at": "2026-11-19T23:00:00+00:00",
+      "completed_at": "2026-11-19T23:06:00+00:00",
+      "run_params": {},
+      "step_count": 3
+    },
+    {
+      "id": "50000000-0000-4000-8000-000000001210",
+      "factory_id": "30000000-0000-4000-8000-000000000003",
+      "job_name": "sync-search-index",
+      "status": "succeeded",
+      "created_at": "2026-11-19T22:00:00+00:00",
+      "completed_at": "2026-11-19T22:06:00+00:00",
+      "run_params": {},
+      "step_count": 3
+    },
+    {
+      "id": "50000000-0000-4000-8000-000000001211",
+      "factory_id": "30000000-0000-4000-8000-000000000003",
+      "job_name": "sync-search-index",
+      "status": "succeeded",
+      "created_at": "2026-11-19T21:00:00+00:00",
+      "completed_at": "2026-11-19T21:06:00+00:00",
+      "run_params": {},
+      "step_count": 3
+    },
+    {
+      "id": "50000000-0000-4000-8000-000000001212",
+      "factory_id": "30000000-0000-4000-8000-000000000003",
+      "job_name": "sync-search-index",
+      "status": "succeeded",
+      "created_at": "2026-11-19T20:00:00+00:00",
+      "completed_at": "2026-11-19T20:06:00+00:00",
+      "run_params": {},
+      "step_count": 3
+    },
+    {
+      "id": "50000000-0000-4000-8000-000000001213",
+      "factory_id": "30000000-0000-4000-8000-000000000003",
+      "job_name": "sync-search-index",
+      "status": "succeeded",
+      "created_at": "2026-11-19T19:00:00+00:00",
+      "completed_at": "2026-11-19T19:06:00+00:00",
+      "run_params": {},
+      "step_count": 3
+    },
+    {
+      "id": "50000000-0000-4000-8000-000000001214",
+      "factory_id": "30000000-0000-4000-8000-000000000003",
+      "job_name": "sync-search-index",
+      "status": "succeeded",
+      "created_at": "2026-11-19T18:00:00+00:00",
+      "completed_at": "2026-11-19T18:06:00+00:00",
+      "run_params": {},
+      "step_count": 3
+    },
+    {
+      "id": "50000000-0000-4000-8000-000000001215",
+      "factory_id": "30000000-0000-4000-8000-000000000003",
+      "job_name": "sync-search-index",
+      "status": "succeeded",
+      "created_at": "2026-11-19T17:00:00+00:00",
+      "completed_at": "2026-11-19T17:06:00+00:00",
+      "run_params": {},
+      "step_count": 3
+    },
+    {
+      "id": "50000000-0000-4000-8000-000000001216",
+      "factory_id": "30000000-0000-4000-8000-000000000003",
+      "job_name": "sync-search-index",
+      "status": "succeeded",
+      "created_at": "2026-11-19T16:00:00+00:00",
+      "completed_at": "2026-11-19T16:06:00+00:00",
+      "run_params": {},
+      "step_count": 3
+    },
+    {
+      "id": "50000000-0000-4000-8000-000000001217",
+      "factory_id": "30000000-0000-4000-8000-000000000003",
+      "job_name": "sync-search-index",
+      "status": "succeeded",
+      "created_at": "2026-11-19T15:00:00+00:00",
+      "completed_at": "2026-11-19T15:06:00+00:00",
+      "run_params": {},
+      "step_count": 3
+    },
+    {
+      "id": "50000000-0000-4000-8000-000000001218",
+      "factory_id": "30000000-0000-4000-8000-000000000003",
+      "job_name": "sync-search-index",
+      "status": "succeeded",
+      "created_at": "2026-11-19T14:00:00+00:00",
+      "completed_at": "2026-11-19T14:06:00+00:00",
+      "run_params": {},
+      "step_count": 3
+    },
+    {
+      "id": "50000000-0000-4000-8000-000000001219",
+      "factory_id": "30000000-0000-4000-8000-000000000003",
+      "job_name": "sync-search-index",
+      "status": "succeeded",
+      "created_at": "2026-11-19T13:00:00+00:00",
+      "completed_at": "2026-11-19T13:06:00+00:00",
+      "run_params": {},
+      "step_count": 3
+    },
+    {
+      "id": "50000000-0000-4000-8000-000000001220",
+      "factory_id": "30000000-0000-4000-8000-000000000003",
+      "job_name": "sync-search-index",
+      "status": "succeeded",
+      "created_at": "2026-11-19T12:00:00+00:00",
+      "completed_at": "2026-11-19T12:06:00+00:00",
+      "run_params": {},
+      "step_count": 3
+    },
+    {
+      "id": "50000000-0000-4000-8000-000000001221",
+      "factory_id": "30000000-0000-4000-8000-000000000003",
+      "job_name": "sync-search-index",
+      "status": "succeeded",
+      "created_at": "2026-11-19T11:00:00+00:00",
+      "completed_at": "2026-11-19T11:06:00+00:00",
+      "run_params": {},
+      "step_count": 3
+    },
+    {
+      "id": "50000000-0000-4000-8000-000000001222",
+      "factory_id": "30000000-0000-4000-8000-000000000003",
+      "job_name": "sync-search-index",
+      "status": "succeeded",
+      "created_at": "2026-11-19T10:00:00+00:00",
+      "completed_at": "2026-11-19T10:06:00+00:00",
+      "run_params": {},
+      "step_count": 3
+    },
+    {
+      "id": "50000000-0000-4000-8000-000000001223",
+      "factory_id": "30000000-0000-4000-8000-000000000003",
+      "job_name": "sync-search-index",
+      "status": "succeeded",
+      "created_at": "2026-11-19T09:00:00+00:00",
+      "completed_at": "2026-11-19T09:06:00+00:00",
+      "run_params": {},
+      "step_count": 3
+    },
+    {
+      "id": "50000000-0000-4000-8000-000000001224",
+      "factory_id": "30000000-0000-4000-8000-000000000003",
+      "job_name": "sync-search-index",
+      "status": "succeeded",
+      "created_at": "2026-11-19T08:00:00+00:00",
+      "completed_at": "2026-11-19T08:06:00+00:00",
+      "run_params": {},
+      "step_count": 3
+    },
+    {
+      "id": "50000000-0000-4000-8000-000000001225",
+      "factory_id": "30000000-0000-4000-8000-000000000003",
+      "job_name": "sync-search-index",
+      "status": "succeeded",
+      "created_at": "2026-11-19T07:00:00+00:00",
+      "completed_at": "2026-11-19T07:06:00+00:00",
+      "run_params": {},
+      "step_count": 3
+    },
+    {
+      "id": "50000000-0000-4000-8000-000000001226",
+      "factory_id": "30000000-0000-4000-8000-000000000003",
+      "job_name": "sync-search-index",
+      "status": "succeeded",
+      "created_at": "2026-11-19T06:00:00+00:00",
+      "completed_at": "2026-11-19T06:06:00+00:00",
+      "run_params": {},
+      "step_count": 3
+    },
+    {
+      "id": "50000000-0000-4000-8000-000000001227",
+      "factory_id": "30000000-0000-4000-8000-000000000003",
+      "job_name": "sync-search-index",
+      "status": "succeeded",
+      "created_at": "2026-11-19T05:00:00+00:00",
+      "completed_at": "2026-11-19T05:06:00+00:00",
+      "run_params": {},
+      "step_count": 3
+    },
+    {
+      "id": "50000000-0000-4000-8000-000000001228",
+      "factory_id": "30000000-0000-4000-8000-000000000003",
+      "job_name": "sync-search-index",
+      "status": "succeeded",
+      "created_at": "2026-11-19T04:00:00+00:00",
+      "completed_at": "2026-11-19T04:06:00+00:00",
+      "run_params": {},
+      "step_count": 3
+    },
+    {
+      "id": "50000000-0000-4000-8000-000000001229",
+      "factory_id": "30000000-0000-4000-8000-000000000003",
+      "job_name": "sync-search-index",
+      "status": "succeeded",
+      "created_at": "2026-11-19T03:00:00+00:00",
+      "completed_at": "2026-11-19T03:06:00+00:00",
+      "run_params": {},
+      "step_count": 3
+    },
+    {
+      "id": "50000000-0000-4000-8000-000000001230",
+      "factory_id": "30000000-0000-4000-8000-000000000003",
+      "job_name": "sync-search-index",
+      "status": "succeeded",
+      "created_at": "2026-11-19T02:00:00+00:00",
+      "completed_at": "2026-11-19T02:06:00+00:00",
+      "run_params": {},
+      "step_count": 3
+    },
+    {
+      "id": "50000000-0000-4000-8000-000000001231",
+      "factory_id": "30000000-0000-4000-8000-000000000003",
+      "job_name": "sync-search-index",
+      "status": "failed",
+      "created_at": "2026-11-17T09:00:00+00:00",
+      "completed_at": "2026-11-17T09:06:00+00:00",
+      "error_message": "Step upload failed: ConnectionResetError: connection reset by peer while uploading batch 14 of 40 to search.acme.example",
+      "run_params": {},
+      "step_timeline": [
+        {
+          "name": "provision",
+          "action": "provision_sandbox",
+          "status": "succeeded",
+          "task_name": "run",
+          "error_message": null,
+          "compute_command_id": "c0000000-0000-4000-8000-120031000001"
+        },
+        {
+          "name": "upload",
+          "action": "exec",
+          "status": "failed",
+          "task_name": "run",
+          "error_message": "Step upload failed: ConnectionResetError: connection reset by peer while uploading batch 14 of 40 to search.acme.example",
+          "compute_command_id": "c0000000-0000-4000-8000-120031000002"
+        },
+        {
+          "name": "teardown",
+          "action": "teardown_sandbox",
+          "status": "succeeded",
+          "task_name": "run",
+          "error_message": null,
+          "compute_command_id": "c0000000-0000-4000-8000-120031000003"
+        }
+      ]
+    },
+    {
+      "id": "50000000-0000-4000-8000-0000000029ff",
+      "factory_id": "30000000-0000-4000-8000-000000000003",
+      "job_name": "sync-search-index",
+      "status": "running",
+      "created_at": "2026-11-20T08:00:00+00:00",
+      "completed_at": null,
+      "error_message": null,
+      "run_params": {},
+      "step_timeline": [
+        {
+          "name": "provision",
+          "action": "provision_sandbox",
+          "status": "succeeded",
+          "task_name": "run",
+          "error_message": null,
+          "compute_command_id": "c0000000-0000-4000-8000-120000000001"
+        },
+        {
+          "name": "upload",
+          "action": "exec",
+          "status": "failed",
+          "task_name": "run",
+          "error_message": "Step upload failed: ConnectionResetError: connection reset by peer while uploading batch 14 of 40 to search.acme.example",
+          "compute_command_id": "c0000000-0000-4000-8000-120000000002"
+        },
+        {
+          "name": "teardown",
+          "action": "teardown_sandbox",
+          "status": "succeeded",
+          "task_name": "run",
+          "error_message": null,
+          "compute_command_id": "c0000000-0000-4000-8000-120000000003"
+        }
+      ]
+    }
+  ],
+  "command_events": {
+    "c0000000-0000-4000-8000-120000000001": {
+      "action": "provision_sandbox",
+      "success": true,
+      "error_message": null,
+      "started_at": "2026-11-20T09:00:00+00:00",
+      "completed_at": "2026-11-20T09:00:00+00:00",
+      "result": {
+        "type": "sandbox",
+        "id": "c0000000-0000-4000-8000-120000000001",
+        "name": "job-sandbox",
+        "status": "running"
+      }
+    },
+    "c0000000-0000-4000-8000-120000000002": {
+      "action": "exec",
+      "success": false,
+      "error_message": "Step upload failed: ConnectionResetError: connection reset by peer while uploading batch 14 of 40 to search.acme.example",
+      "started_at": "2026-11-20T09:00:00+00:00",
+      "completed_at": "2026-11-20T09:00:00+00:00",
+      "result": {
+        "type": "exec",
+        "exec_id": "c0000000-0000-4000-8000-120000000002",
+        "status": "failed",
+        "exit_code": 1,
+        "stdout": "uploaded batch 1 of 40\nuploaded batch 2 of 40\nuploaded batch 3 of 40\nuploaded batch 4 of 40\nuploaded batch 5 of 40\nuploaded batch 6 of 40\nuploaded batch 7 of 40\nuploaded batch 8 of 40\nuploaded batch 9 of 40\nuploaded batch 10 of 40\nuploaded batch 11 of 40\nuploaded batch 12 of 40\nuploaded batch 13 of 40\n",
+        "stderr": "Traceback (most recent call last):\n  File \"sync.py\", line 52, in upload\nConnectionResetError: connection reset by peer\nwhile uploading batch 14 of 40 to search.acme.example\n",
+        "truncated": false
+      }
+    },
+    "c0000000-0000-4000-8000-120000000003": {
+      "action": "teardown_sandbox",
+      "success": true,
+      "error_message": null,
+      "started_at": "2026-11-20T09:00:00+00:00",
+      "completed_at": "2026-11-20T09:00:00+00:00",
+      "result": {
+        "type": "sandbox",
+        "id": "c0000000-0000-4000-8000-120000000003",
+        "name": "job-sandbox",
+        "status": "running"
+      }
+    },
+    "c0000000-0000-4000-8000-120001000001": {
+      "action": "provision_sandbox",
+      "success": true,
+      "error_message": null,
+      "started_at": "2026-11-20T09:00:00+00:00",
+      "completed_at": "2026-11-20T09:00:00+00:00",
+      "result": {
+        "type": "sandbox",
+        "id": "c0000000-0000-4000-8000-120001000001",
+        "name": "job-sandbox",
+        "status": "running"
+      }
+    },
+    "c0000000-0000-4000-8000-120001000002": {
+      "action": "exec",
+      "success": true,
+      "error_message": null,
+      "started_at": "2026-11-20T09:00:00+00:00",
+      "completed_at": "2026-11-20T09:00:00+00:00",
+      "result": {
+        "type": "exec",
+        "exec_id": "c0000000-0000-4000-8000-120001000002",
+        "status": "completed",
+        "exit_code": 0,
+        "stdout": "uploaded batch 1 of 40\nuploaded batch 2 of 40\nuploaded batch 3 of 40\nuploaded batch 4 of 40\nuploaded batch 5 of 40\nuploaded batch 6 of 40\nuploaded batch 7 of 40\nuploaded batch 8 of 40\nuploaded batch 9 of 40\nuploaded batch 10 of 40\nuploaded batch 11 of 40\nuploaded batch 12 of 40\nuploaded batch 13 of 40\nuploaded batch 14 of 40\nuploaded batch 15 of 40\nuploaded batch 16 of 40\nuploaded batch 17 of 40\nuploaded batch 18 of 40\nuploaded batch 19 of 40\nuploaded batch 20 of 40\nuploaded batch 21 of 40\nuploaded batch 22 of 40\nuploaded batch 23 of 40\nuploaded batch 24 of 40\nuploaded batch 25 of 40\nuploaded batch 26 of 40\nuploaded batch 27 of 40\nuploaded batch 28 of 40\nuploaded batch 29 of 40\nuploaded batch 30 of 40\nuploaded batch 31 of 40\nuploaded batch 32 of 40\nuploaded batch 33 of 40\nuploaded batch 34 of 40\nuploaded batch 35 of 40\nuploaded batch 36 of 40\nuploaded batch 37 of 40\nuploaded batch 38 of 40\nuploaded batch 39 of 40\nuploaded batch 40 of 40\n",
+        "stderr": "",
+        "truncated": false
+      }
+    },
+    "c0000000-0000-4000-8000-120001000003": {
+      "action": "teardown_sandbox",
+      "success": true,
+      "error_message": null,
+      "started_at": "2026-11-20T09:00:00+00:00",
+      "completed_at": "2026-11-20T09:00:00+00:00",
+      "result": {
+        "type": "sandbox",
+        "id": "c0000000-0000-4000-8000-120001000003",
+        "name": "job-sandbox",
+        "status": "running"
+      }
+    },
+    "c0000000-0000-4000-8000-120031000001": {
+      "action": "provision_sandbox",
+      "success": true,
+      "error_message": null,
+      "started_at": "2026-11-20T09:00:00+00:00",
+      "completed_at": "2026-11-20T09:00:00+00:00",
+      "result": {
+        "type": "sandbox",
+        "id": "c0000000-0000-4000-8000-120031000001",
+        "name": "job-sandbox",
+        "status": "running"
+      }
+    },
+    "c0000000-0000-4000-8000-120031000002": {
+      "action": "exec",
+      "success": false,
+      "error_message": "Step upload failed: ConnectionResetError: connection reset by peer while uploading batch 14 of 40 to search.acme.example",
+      "started_at": "2026-11-20T09:00:00+00:00",
+      "completed_at": "2026-11-20T09:00:00+00:00",
+      "result": {
+        "type": "exec",
+        "exec_id": "c0000000-0000-4000-8000-120031000002",
+        "status": "failed",
+        "exit_code": 1,
+        "stdout": "uploaded batch 1 of 40\nuploaded batch 2 of 40\nuploaded batch 3 of 40\nuploaded batch 4 of 40\nuploaded batch 5 of 40\nuploaded batch 6 of 40\nuploaded batch 7 of 40\nuploaded batch 8 of 40\nuploaded batch 9 of 40\nuploaded batch 10 of 40\nuploaded batch 11 of 40\nuploaded batch 12 of 40\nuploaded batch 13 of 40\n",
+        "stderr": "Traceback (most recent call last):\n  File \"sync.py\", line 52, in upload\nConnectionResetError: connection reset by peer\nwhile uploading batch 14 of 40 to search.acme.example\n",
+        "truncated": false
+      }
+    },
+    "c0000000-0000-4000-8000-120031000003": {
+      "action": "teardown_sandbox",
+      "success": true,
+      "error_message": null,
+      "started_at": "2026-11-20T09:00:00+00:00",
+      "completed_at": "2026-11-20T09:00:00+00:00",
+      "result": {
+        "type": "sandbox",
+        "id": "c0000000-0000-4000-8000-120031000003",
+        "name": "job-sandbox",
+        "status": "running"
+      }
+    }
+  },
+  "agents": [
+    {
+      "id": "60000000-0000-4000-8000-000000000001",
+      "factory_id": "30000000-0000-4000-8000-000000000002",
+      "name": "reviewer",
+      "description": "Reads a pull request and reports findings. Never pushes or comments.",
+      "icon": "eye",
+      "color": "blue",
+      "type": "prompt",
+      "machine": "standard",
+      "harness": "claude",
+      "model": "example-model",
+      "model_provider": "islo",
+      "prompt": "Review the pull request read-only and summarize the findings.",
+      "skills": [
+        "code-review"
+      ],
+      "mcp": [],
+      "knowledge": [
+        {
+          "type": "doc",
+          "slug": "review-guide",
+          "version": null
+        }
+      ],
+      "created_at": "2026-10-01T09:00:00+00:00"
+    },
+    {
+      "id": "60000000-0000-4000-8000-000000000002",
+      "factory_id": "30000000-0000-4000-8000-000000000002",
+      "name": "engineer",
+      "description": "Implements a change on a branch.",
+      "icon": "wrench",
+      "color": "green",
+      "type": "prompt",
+      "machine": "standard",
+      "harness": "claude",
+      "model": "example-model",
+      "prompt": "Implement the task and open a pull request.",
+      "effort": "high",
+      "created_at": "2026-10-02T09:00:00+00:00"
+    },
+    {
+      "id": "60000000-0000-4000-8000-000000000003",
+      "factory_id": "30000000-0000-4000-8000-000000000002",
+      "name": "linter",
+      "description": null,
+      "icon": "check",
+      "color": "gray",
+      "type": "script",
+      "machine": "small",
+      "commands": [
+        "make lint"
+      ],
+      "created_at": "2026-10-03T09:00:00+00:00"
+    }
+  ]
+}

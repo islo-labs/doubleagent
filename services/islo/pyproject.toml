@@ -1,0 +1,35 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "doubleagent-islo"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = ["doubleagent-sdk"]
+
+[dependency-groups]
+dev = ["pytest==8.4.2", "ruff==0.12.12"]
+
+[tool.uv.sources]
+doubleagent-sdk = { path = "../../sdk/python" }
+
+[tool.hatch.build.targets.wheel]
+packages = ["islo", "scripts"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"fixtures/example.json" = "islo/example.json"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 200
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "W"]
+ignore = ["E731"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["E501"]
+"scripts/*" = ["E501"]

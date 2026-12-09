@@ -1,0 +1,1147 @@
+{
+ "agent-get": {
+  "color": "str",
+  "commands": [
+   "str"
+  ],
+  "description": "str",
+  "icon": "str",
+  "id": "str",
+  "machine": "str",
+  "name": "str",
+  "type": "str"
+ },
+ "agent-list": [
+  {
+   "color": "str",
+   "commands": [
+    "str"
+   ],
+   "description": "null|str",
+   "effort": "str",
+   "harness": "str",
+   "icon": "str",
+   "id": "str",
+   "knowledge": [
+    {
+     "slug": "str",
+     "type": "str",
+     "version": "null"
+    }
+   ],
+   "machine": "str",
+   "mcp": [
+    {
+     "key": "str",
+     "url": "str"
+    }
+   ],
+   "model": "str",
+   "model_provider": "str",
+   "name": "str",
+   "prompt": "str",
+   "questions": {
+    "*": {
+     "criteria": "any",
+     "instructions": "str",
+     "type": "str"
+    }
+   },
+   "skills": [
+    "str"
+   ],
+   "type": "str"
+  }
+ ],
+ "api-job-run": {
+  "artifact_refs": [],
+  "completed_at": "str",
+  "compute_cost_cents": "int",
+  "cost_rated_at": "str",
+  "created_at": "str",
+  "error_code": "str",
+  "error_details": "null",
+  "error_message": "str",
+  "failure_class": "str",
+  "id": "str",
+  "inference_cost_cents": "int",
+  "job_name": "str",
+  "job_version_id": "str",
+  "manifest": {
+   "job": {
+    "description": "str",
+    "name": "str",
+    "params": {
+     "*": {
+      "description": "str",
+      "required": "bool",
+      "type": "str"
+     }
+    },
+    "version": "str"
+   },
+   "outputs": {
+    "*": {
+     "description": "str",
+     "reduce": "str",
+     "required": "bool",
+     "type": "str"
+    }
+   },
+   "run": {
+    "fail_fast": "bool",
+    "fanout": "bool",
+    "sandbox": {
+     "disk_gb": "int",
+     "gateway_profile": "str",
+     "image": "str",
+     "init": {
+      "type": "str"
+     },
+     "internet_enabled": "bool",
+     "memory_mb": "int",
+     "mode": "str",
+     "vcpus": "int"
+    },
+    "tasks": [
+     {
+      "name": "str",
+      "steps": [
+       {
+        "exec": [
+         "str"
+        ],
+        "name": "str",
+        "outputs": {
+         "*": {
+          "required": "bool"
+         }
+        },
+        "timeout": "int"
+       }
+      ]
+     }
+    ],
+    "timeout": "int",
+    "workdir": "str"
+   }
+  },
+  "region": "str",
+  "result_payload": {
+   "*": "any"
+  },
+  "run_as": {
+   "display_name": "str",
+   "id": "str"
+  },
+  "run_params": {
+   "*": "str"
+  },
+  "started_at": "str",
+  "status": "str",
+  "step_timeline": [
+   {
+    "action": "str",
+    "agent_session_id": "null",
+    "agent_session_name": "null",
+    "completed_at": "str",
+    "compute_command_id": "str",
+    "error_code": "null|str",
+    "error_details": "null",
+    "error_message": "null|str",
+    "exit_code": "int|null",
+    "failure_class": "null|str",
+    "name": "str",
+    "sandbox_name": "null",
+    "started_at": "str",
+    "status": "str",
+    "task_name": "str",
+    "trace_ref": "null",
+    "transcript_summary": "null"
+   }
+  ],
+  "total_cost_cents": "int"
+ },
+ "factory-get": {
+  "created_at": "str",
+  "id": "str",
+  "key": "str",
+  "name": "str",
+  "status": "str",
+  "updated_at": "str"
+ },
+ "factory-list": [
+  {
+   "created_at": "str",
+   "id": "str",
+   "key": "str",
+   "name": "str",
+   "status": "str",
+   "updated_at": "str"
+  }
+ ],
+ "job-event-exec": {
+  "action": "str",
+  "agent_id": "null",
+  "command_id": "str",
+  "completed_at": "str",
+  "error_message": "null",
+  "result": {
+   "*": "bool|int|str"
+  },
+  "started_at": "str",
+  "success": "bool"
+ },
+ "job-get": {
+  "created_at": "str",
+  "description": "null",
+  "id": "str",
+  "latest_version": {
+   "content_hash": "str",
+   "deployed_at": "str",
+   "id": "str",
+   "manifest": {
+    "job": {
+     "description": "str",
+     "name": "str",
+     "params": {
+      "*": {
+       "default": "null",
+       "description": "str",
+       "enum": "null",
+       "items": "null",
+       "pattern": "null",
+       "prefix": "null",
+       "required": "bool",
+       "type": "str"
+      }
+     },
+     "version": "str"
+    },
+    "outputs": {
+     "*": {
+      "description": "str",
+      "enum": "null",
+      "items": "null",
+      "reduce": "str",
+      "required": "bool",
+      "type": "str"
+     }
+    },
+    "run": {
+     "concurrency": "int",
+     "fail_fast": "bool",
+     "fanout": "bool",
+     "machine_author_prompt": "null",
+     "region": "null",
+     "resume_on_start": "null",
+     "sandbox": {
+      "cache_key": "null",
+      "disk_gb": "int",
+      "env": "null",
+      "environment": "null",
+      "gateway_profile": "str",
+      "image": "str",
+      "init": {
+       "type": "str"
+      },
+      "internet_enabled": "bool",
+      "lifecycle": "null",
+      "memory_mb": "int",
+      "mode": "str",
+      "name": "null",
+      "setup_scripts": "null",
+      "snapshot_name": "null",
+      "sources": "null",
+      "template": "null",
+      "vcpus": "int",
+      "workdir": "null"
+     },
+     "tasks": [
+      {
+       "name": "str",
+       "sandbox": "null",
+       "steps": [
+        {
+         "delete": "null",
+         "download": "null",
+         "exec": [
+          "str"
+         ],
+         "name": "str",
+         "outputs": {
+          "*": {
+           "from": "null",
+           "required": "bool"
+          }
+         },
+         "pause": "null",
+         "resume": "null",
+         "run_agent": "null",
+         "run_decision": "null",
+         "snapshot": "null",
+         "timeout": "int",
+         "upload": "null",
+         "user": "null",
+         "workdir": "null"
+        }
+       ]
+      }
+     ],
+     "teardown_on_complete": "null",
+     "timeout": "int",
+     "workdir": "str"
+    },
+    "schedule": "null",
+    "verification": "null"
+   },
+   "version_number": "int"
+  },
+  "name": "str",
+  "params": [
+   {
+    "*": "bool|str"
+   }
+  ]
+ },
+ "job-list": [
+  {
+   "created_at": "str",
+   "id": "str",
+   "latest_version_number": "int",
+   "name": "str"
+  }
+ ],
+ "job-runs": [
+  {
+   "completed_at": "str",
+   "created_at": "str",
+   "error_message": "null|str",
+   "id": "str",
+   "job_name": "str",
+   "job_version_id": "str",
+   "region": "str",
+   "started_at": "str",
+   "status": "str",
+   "step_count": "int"
+  }
+ ],
+ "job-status": {
+  "artifact_refs": [],
+  "completed_at": "str",
+  "created_at": "str",
+  "error_message": "str",
+  "id": "str",
+  "job_name": "str",
+  "job_version_id": "str",
+  "manifest": {
+   "job": {
+    "description": "str",
+    "name": "str",
+    "params": {
+     "*": {
+      "description": "str",
+      "required": "bool",
+      "type": "str"
+     }
+    },
+    "version": "str"
+   },
+   "outputs": {
+    "*": {
+     "description": "str",
+     "reduce": "str",
+     "required": "bool",
+     "type": "str"
+    }
+   },
+   "run": {
+    "fail_fast": "bool",
+    "fanout": "bool",
+    "sandbox": {
+     "disk_gb": "int",
+     "gateway_profile": "str",
+     "image": "str",
+     "init": {
+      "type": "str"
+     },
+     "internet_enabled": "bool",
+     "memory_mb": "int",
+     "mode": "str",
+     "vcpus": "int"
+    },
+    "tasks": [
+     {
+      "name": "str",
+      "steps": [
+       {
+        "exec": [
+         "str"
+        ],
+        "name": "str",
+        "outputs": {
+         "*": {
+          "required": "bool"
+         }
+        },
+        "timeout": "int"
+       }
+      ]
+     }
+    ],
+    "timeout": "int",
+    "workdir": "str"
+   }
+  },
+  "region": "str",
+  "result_payload": {
+   "*": "any"
+  },
+  "run_params": {
+   "*": "str"
+  },
+  "started_at": "str",
+  "status": "str",
+  "step_timeline": [
+   {
+    "action": "str",
+    "agent_session_id": "null",
+    "completed_at": "str",
+    "compute_command_id": "str",
+    "error_message": "null|str",
+    "name": "str",
+    "sandbox_name": "null",
+    "started_at": "str",
+    "status": "str",
+    "task_name": "str"
+   }
+  ]
+ },
+ "line-get": {
+  "category": "str",
+  "created_at": "str",
+  "description": "str",
+  "factory_id": "str",
+  "factory_name": "str",
+  "id": "str",
+  "latest_version": {
+   "content_hash": "str",
+   "deployed_at": "str",
+   "id": "str",
+   "manifest": {
+    "agent": "null",
+    "limits": {
+     "budget_usd": "str",
+     "max_iterations": "int",
+     "timeout": "str"
+    },
+    "line": {
+     "category": "str",
+     "description": "str",
+     "name": "str",
+     "run_name": "str"
+    },
+    "manager": "null",
+    "required_machine_level": "null",
+    "run_as": "null",
+    "stages": [
+     {
+      "agent": "str",
+      "description": "str",
+      "effort": "null",
+      "harness": "null",
+      "id": "str",
+      "job": "null",
+      "job_version_id": "null",
+      "machine": "null",
+      "max_attempts": "int|null",
+      "mcp": "null",
+      "model": "null",
+      "model_provider": "null",
+      "outputs": {
+       "*": {
+        "description": "null",
+        "enum": "any",
+        "items": "null|str",
+        "reduce": "str",
+        "required": "bool",
+        "type": "str"
+       }
+      },
+      "params": {
+       "*": {
+        "default": "bool|null|str",
+        "description": "null",
+        "enum": "null",
+        "items": "null|str",
+        "pattern": "null",
+        "prefix": "null",
+        "required": "bool",
+        "type": "str"
+       }
+      },
+      "prompt": "null",
+      "sandbox_name": "null|str",
+      "skills": "null"
+     }
+    ],
+    "transitions": [
+     {
+      "from": "str",
+      "id": "str",
+      "instructions": {
+       "*": "str"
+      },
+      "label": "null",
+      "max_iterations": "int|null",
+      "options": [
+       {
+        "label": "str",
+        "name": "str",
+        "params": {
+         "*": "any"
+        },
+        "to": "str"
+       }
+      ],
+      "params": {
+       "*": "any"
+      },
+      "to": "str",
+      "type": "str",
+      "when": {
+       "conditions": [
+        {
+         "left": {
+          "path": "str",
+          "stage": "null",
+          "type": "str"
+         },
+         "op": "str",
+         "operand": {
+          "id": "str",
+          "path": "str",
+          "type": "str"
+         },
+         "right": {
+          "type": "str",
+          "value": "str"
+         }
+        }
+       ],
+       "left": {
+        "path": "str",
+        "stage": "null",
+        "type": "str"
+       },
+       "op": "str",
+       "right": {
+        "type": "str",
+        "value": "str"
+       }
+      }
+     }
+    ],
+    "trigger": {
+     "origin_param": "null",
+     "type": "str"
+    }
+   },
+   "version_number": "int"
+  },
+  "latest_version_number": "int",
+  "name": "str",
+  "resolved_stages": [
+   {
+    "agent": "str",
+    "agent_model": "null",
+    "agent_role": "null",
+    "description": "str",
+    "harness": "null",
+    "id": "str",
+    "job": "null",
+    "kind": "str",
+    "params": [],
+    "runtime": "null"
+   }
+  ],
+  "stage_count": "int",
+  "status": "str",
+  "trigger_type": "str"
+ },
+ "line-list": [
+  {
+   "category": "null|str",
+   "created_at": "str",
+   "description": "null|str",
+   "factory_id": "str",
+   "factory_name": "str",
+   "id": "str",
+   "latest_version": {
+    "content_hash": "str",
+    "deployed_at": "str",
+    "id": "str",
+    "manifest": {
+     "agent": "any",
+     "limits": {
+      "budget_usd": "null|str",
+      "max_iterations": "int|null",
+      "timeout": "null|str"
+     },
+     "line": {
+      "category": "null|str",
+      "description": "null|str",
+      "name": "str",
+      "run_name": "null|str"
+     },
+     "manager": "null",
+     "required_machine_level": "null",
+     "run_as": "null",
+     "stages": [
+      {
+       "agent": "null|str",
+       "description": "null|str",
+       "effort": "null",
+       "harness": "null",
+       "id": "str",
+       "job": "null|str",
+       "job_version_id": "null|str",
+       "machine": "null|str",
+       "max_attempts": "int|null",
+       "mcp": "null",
+       "model": "null",
+       "model_provider": "null",
+       "outputs": "any",
+       "params": "any",
+       "prompt": "null",
+       "sandbox_name": "null|str",
+       "skills": "any|null"
+      }
+     ],
+     "transitions": [
+      {
+       "from": "str",
+       "id": "str",
+       "instructions": {
+        "*": "null|str"
+       },
+       "label": "null|str",
+       "max_iterations": "int|null",
+       "options": [
+        {
+         "label": "null|str",
+         "name": "str",
+         "params": {
+          "*": "any"
+         },
+         "to": "str"
+        }
+       ],
+       "params": {
+        "*": "any"
+       },
+       "to": "str",
+       "type": "str",
+       "when": {
+        "conditions": [
+         {
+          "left": {
+           "path": "str",
+           "stage": "null",
+           "type": "str"
+          },
+          "op": "str",
+          "operand": {
+           "id": "str",
+           "path": "str",
+           "type": "str"
+          },
+          "right": {
+           "type": "str",
+           "value": "float|int|str"
+          }
+         }
+        ],
+        "left": {
+         "path": "str",
+         "stage": "null",
+         "type": "str"
+        },
+        "op": "str",
+        "operand": {
+         "path": "str",
+         "stage": "null",
+         "type": "str"
+        },
+        "right": {
+         "type": "str",
+         "value": "bool|str"
+        }
+       }
+      }
+     ],
+     "trigger": {
+      "cron": "str",
+      "filters": [
+       {
+        "*": "any"
+       }
+      ],
+      "inputs": {
+       "*": "any|bool|str"
+      },
+      "name": "str",
+      "origin_param": "null",
+      "outputs": {
+       "*": {
+        "path": "str",
+        "type": "str"
+       }
+      },
+      "path": "str",
+      "provider": "str",
+      "selector": {
+       "*": "any"
+      },
+      "timezone": "str",
+      "type": "str"
+     }
+    },
+    "version_number": "int"
+   },
+   "latest_version_number": "int",
+   "name": "str",
+   "resolved_stages": [
+    {
+     "agent": "null|str",
+     "agent_model": "null",
+     "agent_role": "null",
+     "description": "null|str",
+     "harness": "null",
+     "id": "str",
+     "job": "null|str",
+     "kind": "str",
+     "params": [],
+     "runtime": "null"
+    }
+   ],
+   "stage_count": "int",
+   "status": "str",
+   "trigger_type": "str"
+  }
+ ],
+ "line-list-tenant": [
+  {
+   "category": "null|str",
+   "created_at": "str",
+   "description": "null|str",
+   "factory_id": "str",
+   "factory_name": "str",
+   "id": "str",
+   "latest_version": {
+    "content_hash": "str",
+    "deployed_at": "str",
+    "id": "str",
+    "manifest": {
+     "agent": "any",
+     "limits": {
+      "budget_usd": "null|str",
+      "max_iterations": "int|null",
+      "timeout": "null|str"
+     },
+     "line": {
+      "category": "null|str",
+      "description": "null|str",
+      "name": "str",
+      "run_name": "null|str"
+     },
+     "manager": "null",
+     "required_machine_level": "null|str",
+     "run_as": "null",
+     "stages": [
+      {
+       "agent": "null|str",
+       "description": "null|str",
+       "effort": "null",
+       "harness": "null",
+       "id": "str",
+       "job": "null|str",
+       "job_version_id": "null|str",
+       "machine": "null|str",
+       "max_attempts": "int|null",
+       "mcp": "null",
+       "model": "null",
+       "model_provider": "null",
+       "outputs": "any",
+       "params": "any",
+       "prompt": "null",
+       "sandbox_name": "null|str",
+       "skills": "any|null"
+      }
+     ],
+     "transitions": [
+      {
+       "from": "str",
+       "id": "str",
+       "instructions": {
+        "*": "null|str"
+       },
+       "label": "null|str",
+       "max_iterations": "int|null",
+       "options": [
+        {
+         "label": "null|str",
+         "name": "str",
+         "params": {
+          "*": "any"
+         },
+         "to": "str"
+        }
+       ],
+       "params": {
+        "*": "any"
+       },
+       "to": "str",
+       "type": "str",
+       "when": {
+        "conditions": [
+         {
+          "left": {
+           "path": "str",
+           "stage": "null",
+           "type": "str"
+          },
+          "op": "str",
+          "operand": {
+           "id": "str",
+           "path": "str",
+           "type": "str"
+          },
+          "right": {
+           "type": "str",
+           "value": "float|int|str"
+          }
+         }
+        ],
+        "left": {
+         "path": "str",
+         "stage": "null",
+         "type": "str"
+        },
+        "op": "str",
+        "operand": {
+         "path": "str",
+         "stage": "null",
+         "type": "str"
+        },
+        "right": {
+         "type": "str",
+         "value": "bool|str"
+        }
+       }
+      }
+     ],
+     "trigger": {
+      "cron": "str",
+      "filters": [
+       {
+        "*": "any"
+       }
+      ],
+      "inputs": {
+       "*": "any|bool|str"
+      },
+      "name": "str",
+      "origin_param": "null",
+      "outputs": {
+       "*": {
+        "path": "str",
+        "type": "str"
+       }
+      },
+      "path": "str",
+      "provider": "str",
+      "selector": {
+       "*": "any"
+      },
+      "timezone": "str",
+      "type": "str"
+     }
+    },
+    "version_number": "int"
+   },
+   "latest_version_number": "int",
+   "name": "str",
+   "resolved_stages": [
+    {
+     "agent": "null|str",
+     "agent_model": "null",
+     "agent_role": "null",
+     "description": "null|str",
+     "harness": "null",
+     "id": "str",
+     "job": "null|str",
+     "kind": "str",
+     "params": [],
+     "runtime": "null"
+    }
+   ],
+   "stage_count": "int",
+   "status": "str",
+   "trigger_type": "str"
+  }
+ ],
+ "line-run-events": {
+  "items": [
+   {
+    "created_at": "str",
+    "event_type": "str",
+    "id": "str",
+    "payload": {
+     "*": "any|int|str"
+    },
+    "sequence": "int"
+   }
+  ],
+  "next_cursor": "str",
+  "total": "null"
+ },
+ "line-run-list-paged": {
+  "cursor": "str",
+  "items": [
+   {
+    "artifact_count": "int",
+    "artifacts": [
+     {
+      "external_ref": {
+       "*": "int|null|str"
+      },
+      "provider": "str",
+      "title": "str",
+      "type": "str",
+      "url": "str"
+     }
+    ],
+    "completed_at": "null|str",
+    "created_at": "str",
+    "error_message": "null|str",
+    "factory_id": "str",
+    "factory_name": "str",
+    "id": "str",
+    "line_name": "str",
+    "line_version_id": "str",
+    "name": "str",
+    "region": "str",
+    "run_params": {
+     "*": "any|bool|str"
+    },
+    "stages": [
+     {
+      "artifact_count": "int",
+      "completed_at": "null|str",
+      "iteration": "int",
+      "job_run_id": "str",
+      "outcome": "null|str",
+      "stage_name": "str",
+      "stage_order": "int",
+      "started_at": "str",
+      "status": "str"
+     }
+    ],
+    "started_at": "str",
+    "status": "str",
+    "trigger": {
+     "delivery_id": "null",
+     "event_name": "null",
+     "payload": {
+      "*": "any|str"
+     },
+     "provider": "null",
+     "source": "str"
+    }
+   }
+  ]
+ },
+ "line-run-status": {
+  "active_seconds": "float",
+  "budget_used_usd": "str",
+  "completed_at": "str",
+  "created_at": "str",
+  "error_message": "null",
+  "id": "str",
+  "iteration_count": "int",
+  "limits": {
+   "budget_usd": "str",
+   "max_iterations": "int",
+   "timeout": "str"
+  },
+  "line_name": "str",
+  "line_version": {
+   "content_hash": "str",
+   "deployed_at": "str",
+   "id": "str",
+   "manifest": {
+    "limits": {
+     "budget_usd": "str",
+     "max_iterations": "int",
+     "timeout": "str"
+    },
+    "line": {
+     "category": "str",
+     "description": "str",
+     "name": "str",
+     "run_name": "str"
+    },
+    "run_as": "null",
+    "stages": [
+     {
+      "agent": "str",
+      "description": "str",
+      "id": "str",
+      "max_attempts": "int",
+      "outputs": {
+       "*": {
+        "enum": [
+         "str"
+        ],
+        "items": "str",
+        "required": "bool",
+        "type": "str"
+       }
+      },
+      "params": {
+       "*": {
+        "default": "bool|str",
+        "items": "str",
+        "required": "bool",
+        "type": "str"
+       }
+      },
+      "sandbox_name": "str"
+     }
+    ],
+    "transitions": [
+     {
+      "from": "str",
+      "id": "str",
+      "instructions": {
+       "*": "str"
+      },
+      "max_iterations": "int",
+      "options": [
+       {
+        "label": "str",
+        "name": "str",
+        "params": {
+         "*": "any"
+        },
+        "to": "str"
+       }
+      ],
+      "params": {
+       "*": "any"
+      },
+      "to": "str",
+      "type": "str",
+      "when": {
+       "conditions": [
+        {
+         "left": {
+          "path": "str",
+          "type": "str"
+         },
+         "op": "str",
+         "operand": {
+          "id": "str",
+          "path": "str",
+          "type": "str"
+         },
+         "right": {
+          "type": "str",
+          "value": "str"
+         }
+        }
+       ],
+       "left": {
+        "path": "str",
+        "type": "str"
+       },
+       "op": "str",
+       "right": {
+        "type": "str",
+        "value": "str"
+       }
+      }
+     }
+    ],
+    "trigger": {
+     "type": "str"
+    }
+   },
+   "version_number": "int"
+  },
+  "line_version_id": "str",
+  "name": "str",
+  "region": "str",
+  "result_payload": {
+   "*": "any"
+  },
+  "retry": "null",
+  "run_params": {
+   "*": "bool|str"
+  },
+  "stages": [
+   {
+    "agent": "str",
+    "artifact_count": "int",
+    "artifacts": [
+     {
+      "external_ref": {
+       "*": "null|str"
+      },
+      "metadata": {
+       "*": "any"
+      },
+      "operation": "str",
+      "provider": "str",
+      "status": "null|str",
+      "title": "str",
+      "type": "str",
+      "url": "str"
+     }
+    ],
+    "completed_at": "str",
+    "harness": "null",
+    "input_payload": {
+     "*": "any"
+    },
+    "iteration": "int",
+    "job": "null",
+    "job_run_id": "str",
+    "job_version_id": "null",
+    "kind": "str",
+    "outcome": "str",
+    "result_payload": {
+     "*": "any"
+    },
+    "stage_name": "str",
+    "stage_order": "int",
+    "started_at": "str",
+    "status": "str"
+   }
+  ],
+  "started_at": "str",
+  "status": "str",
+  "trigger": {
+   "delivery_id": "null",
+   "event_name": "null",
+   "payload": {
+    "*": "str"
+   },
+   "provider": "null",
+   "source": "str"
+  },
+  "usage_reset_at": "null",
+  "workflow_run_id": "str"
+ }
+}
