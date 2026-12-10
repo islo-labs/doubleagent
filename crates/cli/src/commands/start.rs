@@ -75,7 +75,17 @@ pub async fn run(args: StartArgs) -> anyhow::Result<()> {
             .map(|(_, url)| url.clone());
 
         println!("{} Starting {}...", "▶".blue(), service.name);
-        let pid = manager.start_with(service, port, &options).await?;
+        let pid = match manager.start_with(service, port, &options).await {
+            Ok(pid) => pid,
+            Err(e) => {
+                // Services started earlier are detached and not yet in the saved state.
+                for name in &launched {
+                    manager.stop(name).await?;
+                }
+                manager.save(&config.state_file)?;
+                return Err(anyhow!("Could not start {}: {}", service.name, e));
+            }
+        };
         launched.push(service.name.clone());
 
         // Wait for health check

@@ -348,3 +348,75 @@ fn bad_launch_options_fail_before_any_process_starts() {
     // None of them started anything.
     assert!(!env.path().join("alpha/server/env.json").exists());
 }
+
+#[test]
+fn a_launch_error_stops_services_started_before_it() {
+    let env = Env::new();
+    let good = env.service("alpha", FAKE, "");
+    // The second service cannot even be spawned, so no health check ever runs for it.
+    let bad = env.service("broken", FAKE, "");
+    fs::write(
+        bad.join("service.yaml"),
+        "name: broken\nserver:\n  command: [no-such-program-for-doubleagent-test]\n",
+    )
+    .unwrap();
+    let port = free_ports(2);
+
+    let out = env
+        .command()
+        .args(["start", "--local"])
+        .arg(&good)
+        .arg("--local")
+        .arg(&bad)
+        .args(["--port", &port.to_string(), "--bind", "127.0.0.1"])
+        .output()
+        .unwrap();
+    assert!(!out.status.success());
+
+    // Nothing is left running and nothing is left unrecorded: the first service's port closes.
+    if let Ok(text) = fs::read_to_string(env.path().join("home/.doubleagent/state.json")) {
+        let state: Value = serde_json::from_str(&text).unwrap();
+        assert!(state["services"].as_object().unwrap().is_empty());
+    }
+    let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
+    while TcpListener::bind(("127.0.0.1", port)).is_err() {
+        assert!(
+            std::time::Instant::now() < deadline,
+            "alpha is still listening on {port} after a failed start"
+        );
+        std::thread::sleep(std::time::Duration::from_millis(100));
+    }
+}
+
+#[test]
+fn a_relative_control_token_path_keeps_working_from_another_directory() {
+    let env = Env::new();
+    let service = env.service("alpha", FAKE, "");
+    env.token_file(0o600);
+    let port = free_ports(1);
+
+    env.command()
+        .args(["start", "--local"])
+        .arg(&service)
+        .args(["--port", &port.to_string(), "--bind", "127.0.0.1"])
+        .args(["--base-url", "https://alpha.share.example.test", "--hosted"])
+        .args(["--control-token-file", "control-token"])
+        .assert()
+        .success();
+
+    // Later control commands run from somewhere else, against the same global state.
+    let elsewhere = tempfile::tempdir().unwrap();
+    let status = env
+        .command()
+        .current_dir(elsewhere.path())
+        .args(["status", "--json"])
+        .output()
+        .unwrap();
+    let report: Value = serde_json::from_slice(&status.stdout).unwrap();
+    assert_eq!(report["services"][0]["healthy"], true, "{report}");
+    env.command()
+        .current_dir(elsewhere.path())
+        .args(["reset", "alpha"])
+        .assert()
+        .success();
+}

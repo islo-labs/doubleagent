@@ -250,10 +250,13 @@ impl ProcessManager {
             started_at: chrono_lite_now(),
             service_path: service.path.display().to_string(),
             host: options.host.clone(),
-            control_token_file: options
-                .control_token_file
-                .as_ref()
-                .map(|p| p.display().to_string()),
+            // Later commands run from other directories, so record an absolute path.
+            control_token_file: options.control_token_file.as_ref().map(|p| {
+                fs::canonicalize(p)
+                    .unwrap_or_else(|_| p.clone())
+                    .display()
+                    .to_string()
+            }),
         };
 
         self.state.services.insert(service.name.clone(), info);
