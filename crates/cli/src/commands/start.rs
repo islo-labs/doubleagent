@@ -36,8 +36,7 @@ pub async fn run(args: StartArgs) -> anyhow::Result<()> {
         let registry =
             ServiceRegistry::new(&config.services_dir, &config.repo_url, &config.branch)?;
         for name in &args.services {
-            // Offline never fetches: the service must already be in ./services or the cache.
-            services.push(registry.get_or_install(name, !args.offline)?);
+            services.push(registry.get_or_install(name, true)?);
         }
     }
     let base_urls = resolve_base_urls(&args.base_url, &services)?;
@@ -130,9 +129,6 @@ fn base_options(args: &StartArgs) -> anyhow::Result<StartOptions> {
         base_url: None,
         hosted: args.hosted,
         control_token_file: args.control_token_file.as_ref().map(PathBuf::from),
-        offline: args.offline,
-        clean_env: args.clean_env,
-        pass_env: args.pass_env.clone(),
         log_dir: args.log_dir.as_ref().map(PathBuf::from),
         detach: true,
     };

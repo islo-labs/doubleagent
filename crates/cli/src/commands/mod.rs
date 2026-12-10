@@ -98,18 +98,6 @@ pub struct StartArgs {
     #[arg(long, value_name = "PATH")]
     pub control_token_file: Option<String>,
 
-    /// Use no network: never fetch a service, skip mise, run uv offline on an environment prepared beforehand
-    #[arg(long)]
-    pub offline: bool,
-
-    /// Start each service with a clean environment: only PATH, HOME, locale and tmp variables, plus --pass-env
-    #[arg(long)]
-    pub clean_env: bool,
-
-    /// Extra variable to inherit with --clean-env (repeatable)
-    #[arg(long = "pass-env", value_name = "NAME")]
-    pub pass_env: Vec<String>,
-
     /// Write each service's output to DIR/<service>.log (mode 0600)
     #[arg(long, value_name = "DIR")]
     pub log_dir: Option<String>,

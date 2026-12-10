@@ -13,21 +13,6 @@ use std::time::{Duration, Instant};
 /// Header that carries the control token to `/_doubleagent/*` (see docs/service-protocol.md).
 pub const CONTROL_HEADER: &str = "X-Doubleagent-Control-Token";
 
-/// Variables a clean-environment service inherits from the launcher. Anything else
-/// must be named with `StartOptions::pass_env` or set in the service's `server.env`.
-pub const CLEAN_ENV_ALLOWLIST: &[&str] = &[
-    "PATH",
-    "HOME",
-    "LANG",
-    "LC_ALL",
-    "LC_CTYPE",
-    "TMPDIR",
-    "TZ",
-    "UV_CACHE_DIR",
-    "UV_PROJECT_ENVIRONMENT",
-    "UV_PYTHON",
-];
-
 /// Information about a running service.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ServiceInfo {
@@ -106,12 +91,6 @@ pub struct StartOptions {
     pub hosted: bool,
     /// File with the control token. It reaches the service as `DA_CONTROL_TOKEN`, never as an argument.
     pub control_token_file: Option<PathBuf>,
-    /// Use no network: skip mise, and put uv in offline mode on a prepared environment
-    pub offline: bool,
-    /// Start the service with only `CLEAN_ENV_ALLOWLIST`, `pass_env` and its `server.env`
-    pub clean_env: bool,
-    /// Extra variables to inherit when `clean_env` is set
-    pub pass_env: Vec<String>,
     /// Write the service's stdout and stderr to `<dir>/<name>.log` (mode 0600)
     pub log_dir: Option<PathBuf>,
     /// Start the service in its own session, so it outlives the launcher and its process group
@@ -161,26 +140,6 @@ pub fn validate_origin(value: &str) -> Result<()> {
         || value.contains('#')
     {
         return Err(bad());
-    }
-    Ok(())
-}
-
-/// An offline start has no way to install dependencies, so the environment must already exist.
-pub fn offline_preflight(service_path: &Path, command: &[String]) -> Result<()> {
-    let uses_uv = command
-        .first()
-        .and_then(|c| Path::new(c).file_name())
-        .map(|n| n == "uv")
-        .unwrap_or(false);
-    if uses_uv
-        && !service_path.join(".venv").is_dir()
-        && std::env::var_os("UV_PROJECT_ENVIRONMENT").is_none()
-    {
-        return Err(Error::Other(format!(
-            "offline start needs a prepared environment: {} has no .venv. \
-             Run `uv sync --frozen` in it on a host with network access, at the path it will run from.",
-            service_path.display()
-        )));
     }
     Ok(())
 }
@@ -270,14 +229,8 @@ impl ProcessManager {
             None => None,
         };
 
-        let mut cmd = if options.offline {
-            // No mise: `mise install` and `mise exec` can both download tools.
-            offline_preflight(&service.path, &service.server.command)?;
-            plain_command(&service.server.command)?
-        } else {
-            mise::install_tools(&service.path)?;
-            mise::build_command(&service.path, &service.server.command)?
-        };
+        mise::install_tools(&service.path)?;
+        let mut cmd = mise::build_command(&service.path, &service.server.command)?;
 
         cmd.current_dir(service.path.join("server"))
             .stdin(Stdio::null());
@@ -411,16 +364,6 @@ fn detach_from_launcher(cmd: &mut Command) {
 #[cfg(not(unix))]
 fn detach_from_launcher(_cmd: &mut Command) {}
 
-/// A command that runs the service command directly.
-fn plain_command(command: &[String]) -> Result<Command> {
-    let (program, args) = command
-        .split_first()
-        .ok_or_else(|| Error::Other("Empty command provided".to_string()))?;
-    let mut cmd = Command::new(program);
-    cmd.args(args);
-    Ok(cmd)
-}
-
 /// Set the launcher-managed environment. These variables win over the service's own `server.env`.
 fn configure_environment(
     cmd: &mut Command,
@@ -429,19 +372,6 @@ fn configure_environment(
     options: &StartOptions,
     token: Option<&str>,
 ) {
-    if options.clean_env {
-        cmd.env_clear();
-        for name in CLEAN_ENV_ALLOWLIST
-            .iter()
-            .copied()
-            .chain(options.pass_env.iter().map(String::as_str))
-        {
-            if let Some(value) = std::env::var_os(name) {
-                cmd.env(name, value);
-            }
-        }
-    }
-
     for (key, value) in &service.server.env {
         cmd.env(key, value);
     }
@@ -458,11 +388,6 @@ fn configure_environment(
     }
     if let Some(token) = token {
         cmd.env("DA_CONTROL_TOKEN", token);
-    }
-    if options.offline {
-        cmd.env("UV_OFFLINE", "1")
-            .env("UV_NO_SYNC", "1")
-            .env("UV_PYTHON_DOWNLOADS", "never");
     }
 }
 
@@ -622,26 +547,6 @@ mod tests {
             ..no_url
         };
         assert!(complete.validate().is_ok());
-    }
-
-    #[test]
-    fn offline_uv_service_needs_a_prepared_environment() {
-        let dir = tempdir().unwrap();
-        let uv = vec![
-            "uv".to_string(),
-            "run".into(),
-            "python".into(),
-            "main.py".into(),
-        ];
-        let err = offline_preflight(dir.path(), &uv).unwrap_err().to_string();
-        assert!(err.contains("prepared environment") && err.contains("uv sync --frozen"));
-        fs::create_dir(dir.path().join(".venv")).unwrap();
-        assert!(offline_preflight(dir.path(), &uv).is_ok());
-        // A service that does not use uv has nothing to prepare.
-        let other = tempdir().unwrap();
-        assert!(
-            offline_preflight(other.path(), &["python3".to_string(), "main.py".into()]).is_ok()
-        );
     }
 
     #[test]

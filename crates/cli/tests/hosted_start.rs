@@ -1,5 +1,5 @@
-//! Launching services the way a hosted run does: offline, clean environment, control token from a file.
-//! The fake service is a few lines of Python's standard library, so no network and no package is needed.
+//! Launching services the way a hosted run does: bind address, public base URL, control token from a file.
+//! The fake service is a few lines of Python's standard library, so no package is needed.
 
 use assert_cmd::{cargo, Command};
 use serde_json::Value;
@@ -88,8 +88,7 @@ impl Env {
         let mut cmd = cargo::cargo_bin_cmd!("doubleagent");
         cmd.current_dir(self.path())
             .env("HOME", self.path().join("home"))
-            .env("NO_COLOR", "1")
-            .env("SENTINEL_PARENT_VAR", "leaked");
+            .env("NO_COLOR", "1");
         cmd
     }
 
@@ -139,8 +138,6 @@ fn args_of(pid: u64) -> String {
 fn hosted_launch_keeps_the_token_out_of_arguments_state_logs_and_output() {
     let env = Env::new();
     let service = env.service("alpha", FAKE, "");
-    // A mise config must not matter offline: nothing may call mise.
-    fs::write(service.join(".mise.toml"), "[tools]\npython = \"3.12\"\n").unwrap();
     let token_file = env.token_file(0o600);
     let port = free_ports(1);
     let logs = env.path().join("logs");
@@ -151,7 +148,7 @@ fn hosted_launch_keeps_the_token_out_of_arguments_state_logs_and_output() {
         .arg(&service)
         .args(["--port", &port.to_string(), "--bind", "127.0.0.1"])
         .args(["--base-url", "https://alpha.share.example.test"])
-        .args(["--hosted", "--offline", "--clean-env"])
+        .arg("--hosted")
         .arg("--control-token-file")
         .arg(&token_file)
         .arg("--log-dir")
@@ -171,13 +168,6 @@ fn hosted_launch_keeps_the_token_out_of_arguments_state_logs_and_output() {
     assert_eq!(vars["DA_HOST"], "127.0.0.1");
     assert_eq!(vars["DA_BASE_URL"], "https://alpha.share.example.test");
     assert_eq!(vars["PORT"], port.to_string());
-    assert_eq!(vars["UV_OFFLINE"], "1");
-    assert_eq!(vars["UV_NO_SYNC"], "1");
-    assert!(
-        vars.get("SENTINEL_PARENT_VAR").is_none(),
-        "clean env leaked the parent environment"
-    );
-    assert!(vars.get("PATH").is_some());
 
     // The token is in no argument of the service or of the CLI, no state file, no log.
     let pid = env.state()["services"]["alpha"]["pid"].as_u64().unwrap();
@@ -229,13 +219,7 @@ fn status_json_records_cli_and_service_versions() {
     env.command()
         .args(["start", "--local"])
         .arg(&service)
-        .args([
-            "--port",
-            &port.to_string(),
-            "--bind",
-            "127.0.0.1",
-            "--offline",
-        ])
+        .args(["--port", &port.to_string(), "--bind", "127.0.0.1"])
         .assert()
         .success();
 
@@ -269,7 +253,6 @@ fn several_services_start_on_consecutive_ports_each_with_its_own_public_url() {
             "--bind",
             "127.0.0.1",
             "--hosted",
-            "--offline",
         ])
         .args(["--base-url", "alpha=https://alpha.share.example.test"])
         .args(["--base-url", "beta=https://beta.share.example.test"])
@@ -317,13 +300,7 @@ fn a_failed_start_names_the_cause_and_stops_what_it_already_started() {
         .arg(&good)
         .arg("--local")
         .arg(&bad)
-        .args([
-            "--port",
-            &port.to_string(),
-            "--bind",
-            "127.0.0.1",
-            "--offline",
-        ])
+        .args(["--port", &port.to_string(), "--bind", "127.0.0.1"])
         .arg("--log-dir")
         .arg(&logs)
         .output()
@@ -348,7 +325,7 @@ fn bad_launch_options_fail_before_any_process_starts() {
         env.command()
             .args(["start", "--local"])
             .arg(&service)
-            .args(["--port", &port, "--offline"])
+            .args(["--port", &port])
             .args(extra)
             .output()
             .unwrap()
@@ -370,30 +347,4 @@ fn bad_launch_options_fail_before_any_process_starts() {
 
     // None of them started anything.
     assert!(!env.path().join("alpha/server/env.json").exists());
-}
-
-#[test]
-fn offline_start_of_a_uv_service_requires_a_prepared_environment() {
-    let env = Env::new();
-    // No .venv: uv would silently create an empty one and the service would fail on imports.
-    let root = env.service("alpha", FAKE, "");
-    fs::write(
-        root.join("service.yaml"),
-        "name: alpha\nserver:\n  command: [uv, run, python, main.py]\n",
-    )
-    .unwrap();
-    let port = free_ports(1).to_string();
-    let out = env
-        .command()
-        .args(["start", "--local"])
-        .arg(&root)
-        .args(["--port", &port, "--offline"])
-        .output()
-        .unwrap();
-    assert!(!out.status.success());
-    let stderr = String::from_utf8_lossy(&out.stderr);
-    assert!(
-        stderr.contains("prepared environment") && stderr.contains("uv sync --frozen"),
-        "{stderr}"
-    );
 }
