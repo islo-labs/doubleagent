@@ -2,7 +2,7 @@ use super::SeedArgs;
 use anyhow::{anyhow, bail, Context};
 use chrono::{DateTime, Duration, SecondsFormat, Utc};
 use colored::Colorize;
-use doubleagent_core::{Config, ProcessManager, ServiceDefinition};
+use doubleagent_core::{Config, ProcessManager, ServiceDefinition, CONTROL_HEADER};
 use serde::{Deserialize, Serialize};
 use std::{fs, path::Path};
 
@@ -58,13 +58,12 @@ pub async fn run(args: SeedArgs) -> anyhow::Result<()> {
         } else {
             serde_json::from_str(&content)?
         };
-        let url = format!("http://localhost:{}/_doubleagent/seed", info.port);
-        let response = client
-            .post(url)
-            .json(&data)
-            .send()
-            .await
-            .context("seed request failed")?;
+        let url = format!("{}/_doubleagent/seed", info.url());
+        let mut request = client.post(url).json(&data);
+        if let Some(token) = info.control_token()? {
+            request = request.header(CONTROL_HEADER, token);
+        }
+        let response = request.send().await.context("seed request failed")?;
         if !response.status().is_success() {
             bail!("fixture seed failed (HTTP {})", response.status());
         }
@@ -94,11 +93,12 @@ pub async fn run(args: SeedArgs) -> anyhow::Result<()> {
     if token.is_empty() {
         bail!("source token environment variable is empty");
     }
-    let url = format!("http://localhost:{}/_doubleagent/import", info.port);
-    let response = client
-        .post(url)
-        .bearer_auth(&token)
-        .json(&request_window)
+    let url = format!("{}/_doubleagent/import", info.url());
+    let mut request = client.post(url).bearer_auth(&token).json(&request_window);
+    if let Some(control) = info.control_token()? {
+        request = request.header(CONTROL_HEADER, control);
+    }
+    let response = request
         .send()
         .await
         .map_err(|_| anyhow!("live import request failed"))?;

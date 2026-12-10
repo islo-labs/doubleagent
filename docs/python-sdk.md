@@ -122,10 +122,11 @@ Run-token headers are case-insensitive, configurable and validated; missing,
 empty, duplicate, unknown and revoked tokens receive 401. Tokens are never put
 in advertised URLs or SDK access logs.
 
-The current Rust CLI probes health without authentication. Use `start --local`
-for private local use with the control token unset. Hosted launches must run
-the server directly and authenticate their health probes. The HTTP listener
-does not provide TLS; deployment supplies it.
+`doubleagent start` can launch a hosted service for you and authenticates its own
+health probes; see [Hosted launch](hosted-launch.md). The launcher passes its
+settings through `DA_HOST`, `DA_BASE_URL`, `DA_HOSTED` and `DA_CONTROL_TOKEN`, which
+the SDK reads when the matching flag is absent. The HTTP listener does not provide
+TLS; deployment supplies it.
 
 ## Test protocol and vendor behavior
 

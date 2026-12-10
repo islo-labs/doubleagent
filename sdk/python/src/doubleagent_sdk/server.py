@@ -233,13 +233,13 @@ class Handler(BaseHTTPRequestHandler):
 
 def serve(service: Service, argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description="Run a DoubleAgent fake over plain HTTP")
-    parser.add_argument("--host", default="0.0.0.0")
+    parser.add_argument("--host", default=os.environ.get("DA_HOST") or "0.0.0.0")
     parser.add_argument(
         "--port",
         type=int,
         default=int(os.environ.get("PORT", os.environ.get("DOUBLEAGENT_PORT", "8080"))),
     )
-    parser.add_argument("--base-url")
+    parser.add_argument("--base-url", default=os.environ.get("DA_BASE_URL") or None)
     parser.add_argument(
         "--run-token-header", default=os.environ.get("DA_RUN_TOKEN_HEADER", RUN_HEADER)
     )

@@ -31,7 +31,7 @@ pub enum Commands {
     Stop(StopArgs),
 
     /// Show status of running services
-    Status,
+    Status(StatusArgs),
 
     /// Reset service state
     Reset(ResetArgs),
@@ -59,6 +59,13 @@ pub struct AddArgs {
 }
 
 #[derive(Parser)]
+pub struct StatusArgs {
+    /// Print one JSON object: the CLI version and each running service's version, URL and health
+    #[arg(long)]
+    pub json: bool,
+}
+
+#[derive(Parser)]
 pub struct StartArgs {
     /// Services to start (ignored when --local is used)
     pub services: Vec<String>,
@@ -71,9 +78,29 @@ pub struct StartArgs {
     #[arg(short, long)]
     pub foreground: bool,
 
-    /// Start a service from a local directory (for development/testing)
+    /// Start a service from a local directory (repeat for several; for development and hosting)
     #[arg(short, long)]
-    pub local: Option<String>,
+    pub local: Vec<String>,
+
+    /// Address the services bind (default: each service's own default)
+    #[arg(long)]
+    pub bind: Option<String>,
+
+    /// Public origin a service advertises in its URLs. With several services, use NAME=URL once per service
+    #[arg(long = "base-url", value_name = "[NAME=]URL")]
+    pub base_url: Vec<String>,
+
+    /// Hosted mode: every control route needs the control token. Requires --control-token-file and --base-url
+    #[arg(long)]
+    pub hosted: bool,
+
+    /// File holding the control token (mode 0600). The token reaches the service as DA_CONTROL_TOKEN, never as an argument
+    #[arg(long, value_name = "PATH")]
+    pub control_token_file: Option<String>,
+
+    /// Write each service's output to DIR/<service>.log (mode 0600)
+    #[arg(long, value_name = "DIR")]
+    pub log_dir: Option<String>,
 }
 
 #[derive(Parser)]

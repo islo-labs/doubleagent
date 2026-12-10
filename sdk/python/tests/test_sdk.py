@@ -360,6 +360,53 @@ class TestCore(unittest.TestCase):
             serve(Service(), ["--hosted", "--base-url", "https://example.test"])
         self.assertEqual(exc.exception.code, 2)
 
+    def test_launcher_settings_come_from_the_environment(self):
+        # `doubleagent start` cannot add flags to a service's own command, so it sets variables.
+        seen = {}
+
+        def fake_server(address, service, **kwargs):
+            seen.update(address=address, **kwargs)
+            raise ValueError("stop here")
+
+        env = {
+            "DA_HOST": "127.0.0.1",
+            "PORT": "9123",
+            "DA_BASE_URL": "https://fake.example.test",
+            "DA_HOSTED": "true",
+            "DA_CONTROL_TOKEN": "secret",
+        }
+        with (
+            patch.dict(os.environ, env, clear=True),
+            patch("doubleagent_sdk.server.Server", fake_server),
+            self.assertRaises(SystemExit),
+        ):
+            serve(Service(), [])
+        self.assertEqual(seen["address"], ("127.0.0.1", 9123))
+        self.assertEqual(seen["base_url"], "https://fake.example.test")
+        self.assertTrue(seen["hosted"])
+        self.assertEqual(seen["control_token"], "secret")
+
+        # A flag still wins over the environment, and nothing set means the old defaults.
+        seen.clear()
+        with (
+            patch.dict(os.environ, env, clear=True),
+            patch("doubleagent_sdk.server.Server", fake_server),
+            self.assertRaises(SystemExit),
+        ):
+            serve(Service(), ["--host", "0.0.0.0", "--base-url", "https://other.example.test"])
+        self.assertEqual(seen["address"], ("0.0.0.0", 9123))
+        self.assertEqual(seen["base_url"], "https://other.example.test")
+        seen.clear()
+        with (
+            patch.dict(os.environ, {}, clear=True),
+            patch("doubleagent_sdk.server.Server", fake_server),
+            self.assertRaises(SystemExit),
+        ):
+            serve(Service(), [])
+        self.assertEqual(seen["address"], ("0.0.0.0", 8080))
+        self.assertIsNone(seen["base_url"])
+        self.assertFalse(seen["hosted"])
+
     def test_packaged_generator_and_contracts(self):
         # Exercise the installed module and generated main.py as a subprocess.
         with tempfile.TemporaryDirectory() as temp:

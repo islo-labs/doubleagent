@@ -13,5 +13,8 @@ pub mod service;
 // Re-exports for convenience
 pub use config::Config;
 pub use error::{Error, Result};
-pub use process::{ProcessManager, ServiceInfo};
+pub use process::{
+    log_tail, read_control_token, validate_origin, ProcessManager, ServiceInfo, StartOptions,
+    CONTROL_HEADER,
+};
 pub use service::{ContractsConfig, ServerConfig, ServiceDefinition, ServiceRegistry};
