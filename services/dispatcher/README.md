@@ -60,8 +60,9 @@ An authenticated `X-Original-Host` takes precedence over the connection Host and
 all prefix or issued-session hints. Unknown, malformed and duplicated original
 hosts fail closed. There is no default fake. When the original-host header is
 absent, a claimed direct Host wins, then an Islo-issued session, then local
-prefixes: `/api/v3` and `/api/graphql` for GitHub, `/graphql` for Linear, `/auth`
-and `/factories` for Islo. These prefixes retain the phase-one endpoint shapes;
+prefixes: `/api/v3` and `/api/graphql` for GitHub, `/graphql` for Linear, and
+`/auth/token`, `/factories`, `/job-runs`, `/compute-events`, `/integrations`,
+`/tenants` and `/sandboxes` for Islo. These prefixes retain the phase-one endpoint shapes;
 a transport adapter must supply the SDK run header. The legacy evals server's
 vendor-only run-token transports are not implemented here.
 

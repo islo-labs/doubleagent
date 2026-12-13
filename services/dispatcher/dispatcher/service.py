@@ -20,7 +20,14 @@ HOSTS = {
     "api.islo.dev": "islo",
     "islo.fake.islo.dev": "islo",
 }
-PREFIXES = {"/api/v3": "github", "/api/graphql": "github", "/graphql": "linear", "/auth": "islo", "/factories": "islo"}
+PREFIXES = {
+    "/api/v3": "github",
+    "/api/graphql": "github",
+    "/graphql": "linear",
+    **dict.fromkeys(
+        ("/auth/token", "/factories", "/job-runs", "/compute-events", "/integrations", "/tenants", "/sandboxes"), "islo"
+    ),
+}
 
 
 def hostname(value):

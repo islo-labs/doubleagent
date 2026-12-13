@@ -377,3 +377,14 @@ def test_local_created_urls_are_canonical_when_read_through_route(deployed):
     read = api(deployed, f"/repos/acme/widgets/issues/{issue['number']}").data
     assert read["url"].startswith("https://api.github.com/")
     assert read["html_url"].startswith("https://github.com/")
+
+
+@pytest.mark.parametrize("path", ["/job-runs", "/compute-events", "/integrations", "/tenants", "/sandboxes"])
+def test_historical_islo_prefixes_still_claim_requests(deployed, path):
+    server, client, seeded, _ = deployed
+    reply = client.request(
+        "GET", path, token=seeded["run_token"], headers={"Authorization": "Bearer " + seeded["run_token"]}
+    )
+    assert reply.status != 500
+    events = server.store.authenticate(seeded["run_token"]).calls
+    assert events[-1]["tool"] == "islo"
