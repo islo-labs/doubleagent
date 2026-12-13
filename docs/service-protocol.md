@@ -196,6 +196,8 @@ require global services to issue run tokens.
 The upstream connection's `Host` may name the share or local server. The gateway
 supplies `X-Original-Host` as context for the host the client originally called.
 A single-service fake MAY ignore this context and serve its own API directly.
+The optional [combined dispatcher](../services/dispatcher/README.md) implements
+strict claims after SDK run authentication and logs unsupported dispatches.
 A fake supporting several vendor host surfaces MAY use it to distinguish those
 surfaces (for example GitHub API versus git); it MUST NOT use it as a credential,
 a run selector, an outbound destination, or a reason to contact the real vendor.
@@ -276,3 +278,13 @@ There is no required call log, `/calls` endpoint, event-log format or call-log
 export capability. Islo's gateway spans record what the agent called. The
 existing optional `/_doubleagent/events` debugging endpoint and vendor webhook
 behavior do not create an observability requirement for a simple fake.
+
+
+## Optional diagnostics
+
+The SDK permits a service to implement an `events(run)` hook. Its
+`GET /_doubleagent/events?run_id=ID` endpoint requires the same control
+authentication as other control operations and runs under the run lock.
+Services without that hook return an unsupported error. Event schema is
+service-specific; credentials must never be returned. The combined dispatcher
+uses metadata-only routing diagnostics, not the legacy eval call-log schema.

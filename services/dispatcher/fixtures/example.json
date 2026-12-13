@@ -1,0 +1,40 @@
+{
+  "services": {
+    "github": {
+      "version": 1,
+      "id": "acme-github",
+      "repos": {
+        "acme/widgets": {
+          "repository": {
+            "full_name": "acme/widgets",
+            "default_branch": "main"
+          },
+          "contents": {
+            "README.md": {
+              "encoding": "base64",
+              "content": "IyBXaWRnZXRzCg=="
+            }
+          }
+        }
+      }
+    },
+    "islo": {
+      "id": "acme-islo",
+      "factories": []
+    },
+    "linear": {
+      "id": "acme-linear",
+      "now": "2026-01-01T00:00:00.000Z",
+      "viewerId": "20000000-0000-4000-8000-000000000001",
+      "users": [
+        {
+          "id": "20000000-0000-4000-8000-000000000001",
+          "name": "Eval Bot"
+        }
+      ],
+      "teams": [],
+      "issues": [],
+      "states": []
+    }
+  }
+}

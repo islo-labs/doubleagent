@@ -149,6 +149,10 @@ doubleagent start github slack
 - **Official SDK compatible** — Use PyGithub, stripe-python, etc. directly  
 - **Built by agents, for agents** — Designed for AI agent workflows
 
+The [combined dispatcher](services/dispatcher/README.md) serves GitHub, Linear
+and Islo worlds behind one private gateway share with authenticated original-host
+dispatch and synthetic raw downloads.
+
 ## Available Services
 
 | Service | Status | Official SDK |

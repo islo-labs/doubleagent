@@ -17,7 +17,7 @@ def _release_view(run, full_name, release):
         "html_url": _html(run, full_name, f"/releases/tag/{quote(tag)}"),
         "assets_url": _url(run, full_name, f"/releases/{ident}/assets"),
         "tarball_url": _url(run, full_name, f"/tarball/{quote(tag)}"),
-        "upload_url": f"{run.base_url}/api/uploads/repos/{full_name}/releases/{ident}/assets{{?name,label}}",
+        "upload_url": f"{run.uploads_url}/repos/{full_name}/releases/{ident}/assets{{?name,label}}",
         "zipball_url": _url(run, full_name, f"/zipball/{quote(tag)}"),
         "assets": [],
         **release,
@@ -59,7 +59,7 @@ def _generated_notes(run, full_name, repo, tag, releases):
 def list_releases(ctx):
     """List releases."""
     releases = reversed(ctx.repo.get("releases", []))  # newest first
-    return _list([_release_view(ctx.run, ctx.full_name, item) for item in releases], ctx.query, ctx.run.base_url, ctx.path)
+    return _list([_release_view(ctx.run, ctx.full_name, item) for item in releases], ctx.query, ctx.run.api_url, ctx.path)
 
 
 @repo_route("GET", "/releases/{key:path}")

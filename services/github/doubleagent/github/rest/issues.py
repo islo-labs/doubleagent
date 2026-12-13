@@ -86,7 +86,7 @@ def list_issues(ctx):
     if state != "all":
         items = [item for item in items if item.get("state") == state]
     items = _newest_first(_filter_issues(items, ctx.query), ctx.query)
-    return _list([issue_view(ctx.run, ctx.full_name, item) for item in items], ctx.query, ctx.run.base_url, ctx.path)
+    return _list([issue_view(ctx.run, ctx.full_name, item) for item in items], ctx.query, ctx.run.api_url, ctx.path)
 
 
 def _filter_issues(items, query):
@@ -190,7 +190,7 @@ def get_issue_timeline(ctx, number):
     events += [{**r, "event": "reviewed"} for r in repo.get("reviews", []) if _belongs(r, "pull_number", number)]
     events += [{**c, "event": "line-commented"} for c in repo.get("review_comments", []) if _belongs(c, "pull_number", number)]
     events.sort(key=lambda event: (event.get("created_at") or event.get("submitted_at") or "", event.get("id", 0)))
-    return _list(events, ctx.query, ctx.run.base_url, ctx.path)
+    return _list(events, ctx.query, ctx.run.api_url, ctx.path)
 
 
 @repo_route("POST", "/issues/{number:int}/assignees", add=True)

@@ -43,11 +43,24 @@ class GitHubRun:
         return self.core.base_url
 
     def begin(self):
+        self.routed = False
         self.write = False
         self.route = None
         self.effect = None
         self.gaps = []
         self.body = None
+
+    @property
+    def api_url(self):
+        return "https://api.github.com" if self.routed else self.base_url + "/api/v3"
+
+    @property
+    def web_url(self):
+        return "https://github.com" if self.routed else self.base_url
+
+    @property
+    def uploads_url(self):
+        return "https://uploads.github.com" if self.routed else self.base_url + "/api/uploads"
 
     @property
     def repos(self) -> dict:

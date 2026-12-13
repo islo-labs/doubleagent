@@ -61,7 +61,7 @@ def list_workflow_runs(ctx):
         if value:
             key = "head_branch" if field == "branch" else field
             runs = [r for r in runs if r.get(key) == value or (field == "status" and r.get("conclusion") == value)]
-    return Reply(200, {"total_count": len(runs), "workflow_runs": _list(runs, ctx.query, ctx.run.base_url, ctx.path).data})
+    return Reply(200, {"total_count": len(runs), "workflow_runs": _list(runs, ctx.query, ctx.run.api_url, ctx.path).data})
 
 
 @repo_route("GET", "/actions/runs/{run_id:int}")
@@ -81,7 +81,7 @@ def list_workflow_run_children(ctx, run_id, key, attempt=None):
     items = [item for item in ctx.repo.get(key, []) if str(item.get("run_id")) == run_id]
     if key == "artifacts":
         items = [_artifact_view(ctx.run, ctx.full_name, item) for item in items]
-    return Reply(200, {"total_count": len(items), key: _list(items, ctx.query, ctx.run.base_url, ctx.path).data})
+    return Reply(200, {"total_count": len(items), key: _list(items, ctx.query, ctx.run.api_url, ctx.path).data})
 
 
 @repo_route("GET", "/actions/runs/{run_id:int}/logs")
@@ -113,7 +113,7 @@ def get_job_logs(ctx, job_id):
 def list_artifacts(ctx):
     """All artifacts in the repo."""
     items = [_artifact_view(ctx.run, ctx.full_name, item) for item in ctx.repo.get("artifacts", [])]
-    return Reply(200, {"total_count": len(items), "artifacts": _list(items, ctx.query, ctx.run.base_url, ctx.path).data})
+    return Reply(200, {"total_count": len(items), "artifacts": _list(items, ctx.query, ctx.run.api_url, ctx.path).data})
 
 
 @repo_route("GET", "/actions/artifacts/{artifact_id:int}")
@@ -160,4 +160,4 @@ def list_workflow_runs_of(ctx, value):
         wanted = _one(ctx.query, field)
         if wanted:
             runs = [r for r in runs if r.get(field if field != "branch" else "head_branch") == wanted or r.get("conclusion") == wanted]
-    return Reply(200, {"total_count": len(runs), "workflow_runs": _list(runs, ctx.query, ctx.run.base_url, ctx.path).data})
+    return Reply(200, {"total_count": len(runs), "workflow_runs": _list(runs, ctx.query, ctx.run.api_url, ctx.path).data})

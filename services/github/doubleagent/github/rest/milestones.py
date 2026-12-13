@@ -55,7 +55,7 @@ def list_milestones(ctx):
     state = _one(ctx.query, "state", "open")
     items = [item for item in ctx.repo.get("milestones", []) if state == "all" or item.get("state") == state]
     items.sort(key=lambda item: item["number"], reverse=_one(ctx.query, "direction", "asc") == "desc")
-    return _list([_milestone_view(ctx.repo, item) for item in items], ctx.query, ctx.run.base_url, ctx.path)
+    return _list([_milestone_view(ctx.repo, item) for item in items], ctx.query, ctx.run.api_url, ctx.path)
 
 
 @repo_route("GET", "/milestones/{number:int}")

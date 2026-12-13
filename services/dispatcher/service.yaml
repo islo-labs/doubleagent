@@ -1,0 +1,10 @@
+name: dispatcher
+version: "1.0"
+description: Combined isolated GitHub, Linear and Islo world for private gateway routes
+runs: true
+run_token_header: X-Doubleagent-Run-Token
+server:
+  command: ["uv", "run", "--frozen", "python", "main.py"]
+contracts:
+  directory: tests
+  command: ["uv", "run", "--frozen", "pytest", ".", "-q"]

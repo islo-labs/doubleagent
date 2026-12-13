@@ -149,7 +149,7 @@ class Fields:
         if kind == "Repository" and field == "repositoryTopics":
             return _connection(
                 [
-                    {"__typename": "RepositoryTopic", "id": f"RT_{topic}", "url": f"{self.run.base_url}/topics/{topic}", "topic": {"__typename": "Topic", "id": f"T_{topic}", "name": topic}}
+                    {"__typename": "RepositoryTopic", "id": f"RT_{topic}", "url": f"{self.run.web_url}/topics/{topic}", "topic": {"__typename": "Topic", "id": f"T_{topic}", "name": topic}}
                     for topic in obj.get("topics", [])
                 ],
                 args,
@@ -327,7 +327,7 @@ class Fields:
         if field == "state" and kind == "PullRequestReview":
             return obj.get("state", "COMMENTED").upper()
         if field == "url":
-            return obj.get("html_url") or self.web_url(kind, obj) or obj.get("url") or self.run.base_url
+            return obj.get("html_url") or self.web_url(kind, obj) or obj.get("url") or self.run.web_url
         if kind == "Repository" and field == "visibility":
             return "PRIVATE" if obj.get("private") else "PUBLIC"
         if kind == "Repository" and field == "pushedAt":
@@ -436,7 +436,7 @@ class Fields:
         if named.name in ("DateTime", "GitTimestamp", "Date"):
             return self.now
         if named.name == "URI":
-            return self.run.base_url
+            return self.run.web_url
         if named.name == "GitObjectID":
             return "0" * 40
         return ""

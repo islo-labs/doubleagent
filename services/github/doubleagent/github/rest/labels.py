@@ -44,7 +44,7 @@ def _label_names(body):
 @repo_route("GET", "/issues/{number:int}/labels")
 def list_issue_labels(ctx, number):
     """Labels on an issue or pull request."""
-    return _list(_issue(ctx.repo, number).get("labels", []), ctx.query, ctx.run.base_url, ctx.path)
+    return _list(_issue(ctx.repo, number).get("labels", []), ctx.query, ctx.run.api_url, ctx.path)
 
 
 @repo_route("POST", "/issues/{number:int}/labels")
@@ -79,7 +79,7 @@ def remove_issue_label(ctx, number, name):
 @repo_route("GET", "/labels")
 def list_labels(ctx):
     """Labels the repository defines."""
-    return _list(repo_labels(ctx.repo), ctx.query, ctx.run.base_url, ctx.path)
+    return _list(repo_labels(ctx.repo), ctx.query, ctx.run.api_url, ctx.path)
 
 
 @repo_route("GET", "/labels/{name:path}")

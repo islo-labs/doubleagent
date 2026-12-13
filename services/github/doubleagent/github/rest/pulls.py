@@ -207,7 +207,7 @@ def list_pulls(ctx):
         wanted = _one(ctx.query, field)
         if wanted:
             items = [p for p in items if p.get(field, {}).get("ref") == str(wanted).split(":")[-1]]
-    return _list(_newest_first(items, ctx.query), ctx.query, ctx.run.base_url, ctx.path)
+    return _list(_newest_first(items, ctx.query), ctx.query, ctx.run.api_url, ctx.path)
 
 
 @repo_route("POST", "/pulls")
@@ -306,7 +306,7 @@ def update_pull(ctx, number):
 def list_pull_files(ctx, number):
     """Files a pull request changes, from the merge base."""
     pull = _pull(ctx.repo, number)
-    return _list(pull_files(ctx.run, ctx.repo, ctx.full_name, pull), ctx.query, ctx.run.base_url, ctx.path)
+    return _list(pull_files(ctx.run, ctx.repo, ctx.full_name, pull), ctx.query, ctx.run.api_url, ctx.path)
 
 
 @repo_route("GET", "/pulls/{number:int}/commits", needs_git=True)
@@ -314,7 +314,7 @@ def list_pull_commits(ctx, number):
     """Commits a pull request adds."""
     pull = _pull(ctx.repo, number)
     shas = ctx.run.git(ctx.full_name, "rev-list", "--reverse", f"{pull['base']['sha']}..{pull['head']['sha']}").decode().split()
-    return _list([_git_commit(ctx.run, ctx.full_name, sha) for sha in shas], ctx.query, ctx.run.base_url, ctx.path)
+    return _list([_git_commit(ctx.run, ctx.full_name, sha) for sha in shas], ctx.query, ctx.run.api_url, ctx.path)
 
 
 @repo_route("GET", "/pulls/{number:int}/merge")
@@ -434,7 +434,7 @@ def list_commit_pulls(ctx, ref):
         for pull in repo.get("pulls", {}).values()
         if pull.get("merge_commit_sha") == sha or pull["head"]["sha"] == sha or sha in run.git(full_name, "rev-list", f"{pull['base']['sha']}..{pull['head']['sha']}").decode().split()
     ]
-    return _list(public(_newest_first(found, {})), ctx.query, run.base_url, ctx.path)
+    return _list(public(_newest_first(found, {})), ctx.query, run.api_url, ctx.path)
 
 
 def _try_auto_merge(run, full_name, sha):

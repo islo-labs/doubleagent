@@ -71,6 +71,16 @@ jobs:
       - run: uv run --frozen ruff format --check islo scripts tests server contract
         working-directory: services/islo
 
+  dispatcher:
+    name: Combined gateway dispatcher
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f services/dispatcher/Dockerfile --target tests -t doubleagent-dispatcher-tests .
+      - run: docker run --rm doubleagent-dispatcher-tests
+      - run: docker run --rm --entrypoint ruff doubleagent-dispatcher-tests check dispatcher server tests
+      - run: docker run --rm --entrypoint ruff doubleagent-dispatcher-tests format --check dispatcher server tests
+
   fmt:
     name: Format
     runs-on: ubuntu-latest

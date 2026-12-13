@@ -78,16 +78,16 @@ def _list(items, query, base_url, path):
     headers = {}
     if page * per_page < len(items):
         params = {**query, "page": page + 1, "per_page": per_page}
-        headers["Link"] = f'<{base_url}/api/v3{path}?{urlencode(params, doseq=True)}>; rel="next"'
+        headers["Link"] = f'<{base_url}{path}?{urlencode(params, doseq=True)}>; rel="next"'
     return Reply(200, public(selected), headers)
 
 
 def _url(run, full_name, suffix=""):
-    return f"{run.base_url}/api/v3/repos/{full_name}{suffix}"
+    return f"{run.api_url}/repos/{full_name}{suffix}"
 
 
 def _html(run, full_name, suffix=""):
-    return f"{run.base_url}/{full_name}{suffix}"
+    return f"{run.web_url}/{full_name}{suffix}"
 
 
 def _actor(run):

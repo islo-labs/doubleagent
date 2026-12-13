@@ -21,7 +21,8 @@ from doubleagent.github.rest.registry import repo_route
 from doubleagent.store import BadRequest, Gap, Reply
 
 
-def _contents(run, repo, full_name, path, query, headers):
+def read_contents(run, repo, full_name, path, query, headers):
+    """Read the same synthetic file or directory for REST and raw-file transport."""
     ref = _one(query, "ref", repo.get("repository", {}).get("default_branch", "main"))
     seeded = repo.get("contents", {}).get(path)
     raw = "raw" in headers.get("accept", "") or _one(query, "raw") == "1"
@@ -72,7 +73,7 @@ def _content_metadata(run, full_name, path, sha, is_dir, ref):
         "url": url,
         "html_url": html,
         "git_url": git_url,
-        "download_url": None if is_dir else url + "&raw=1",
+        "download_url": None if is_dir else (f"https://raw.githubusercontent.com/{full_name}/{ref}/{quote(path)}" if run.routed else url + "&raw=1"),
         "type": "dir" if is_dir else "file",
         "_links": {"self": url, "git": git_url, "html": html},
     }
@@ -82,7 +83,7 @@ def _content_metadata(run, full_name, path, sha, is_dir, ref):
 @repo_route("GET", "/contents/{file_path:path}")
 def get_contents(ctx, file_path=""):
     """A file or directory: seeded in a sparse world, read from git otherwise."""
-    return _contents(ctx.run, ctx.repo, ctx.full_name, file_path.lstrip("/"), ctx.query, ctx.headers)
+    return read_contents(ctx.run, ctx.repo, ctx.full_name, file_path.lstrip("/"), ctx.query, ctx.headers)
 
 
 @repo_route("GET", "/readme")
@@ -90,7 +91,7 @@ def get_readme(ctx):
     """The repository README."""
     repo = ctx.repo
     readme = next((name for name in repo.get("contents", {}) if name.lower() in ("readme.md", "readme.rst", "readme")), "README.md")
-    return _contents(ctx.run, repo, ctx.full_name, readme, ctx.query, ctx.headers)
+    return read_contents(ctx.run, repo, ctx.full_name, readme, ctx.query, ctx.headers)
 
 
 def _tree_after(run, full_name, parent, edits):

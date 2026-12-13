@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 from doubleagent_sdk import BadRequest, Gap, Reply, Request, Service
 from graphql import get_operation_ast, parse
 
-from doubleagent.github import git, graphql, rest
+from doubleagent.github import git, graphql, raw, rest
 from doubleagent.github.run import GitHubRun
 from doubleagent.github.support import json_body
 
@@ -33,9 +33,9 @@ def validation(message: str) -> dict:
 
 def _rewrite(value, base: str):
     if isinstance(value, str):
-        origin = re.match(r"\Ahttps://(api\.github\.com|github\.com)(?=[/?#]|\Z)", value)
+        origin = re.match(r"\Ahttps://(api\.github\.com|github\.com|uploads\.github\.com)(?=[/?#]|\Z)", value)
         if origin:
-            prefix = "/api/v3" if origin[1] == "api.github.com" else ""
+            prefix = {"api.github.com": "/api/v3", "uploads.github.com": "/api/uploads"}.get(origin[1], "")
             return base + prefix + value[origin.end() :]
         if value.startswith("git@github.com:"):
             return base + "/" + value[len("git@github.com:") :]
@@ -88,6 +88,9 @@ class GitHub(Service):
     def handle(self, run, request):
         state = run.github
         state.begin()
+        # Keep stored object URLs canonical even when a local client creates
+        # them; response adaptation below is per request, never persisted.
+        state.routed = True
         state.write = self.classify(state, request.method, request.path, request.query)
         try:
             reply = self.serve(state, request)
@@ -114,7 +117,19 @@ class GitHub(Service):
 
     def serve(self, state: GitHubRun, request: Request) -> Reply:
         path, content_type = request.path, request.headers.get("content-type", "")
-        host = urlsplit("//" + request.headers.get("x-original-host", "")).hostname
+        original = request.headers.get("x-original-host")
+        if original is not None and not re.fullmatch(r"[A-Za-z0-9.-]+(?::[0-9]+)?", original):
+            raise Gap("unknown GitHub surface")
+        try:
+            authority = urlsplit("//" + (original or ""))
+            authority.port
+            host = authority.hostname
+        except ValueError:
+            raise Gap("unknown GitHub surface") from None
+        if host == "raw.githubusercontent.com":
+            return raw.serve(state, request)
+        if host == "github.fake.islo.dev":
+            host = "api.github.com" if not re.match(r"^/[^/]+/[^/]+\.git/", path) else "github.com"
         if host not in (None, "api.github.com", "github.com"):
             raise Gap("unknown GitHub surface")
         is_git = bool(re.match(r"^/[^/]+/[^/]+\.git/", path))
@@ -156,3 +171,11 @@ class GitHub(Service):
 
     def rewrite(self, data, base_url: str):
         return _rewrite(data, base_url)
+
+    def response(self, reply: Reply, request: Request, base_url: str) -> Reply:
+        if request.headers.get("x-original-host"):
+            # This context is consumed only after SDK run authentication.
+            return reply
+        reply = super().response(reply, request, base_url)
+        reply.headers = {key: value.replace("<https://api.github.com/", f"<{base_url}/api/v3/") if key.lower() == "link" else _rewrite(value, base_url) for key, value in reply.headers.items()}
+        return reply

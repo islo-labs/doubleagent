@@ -41,7 +41,7 @@ def _comment(run, repo, full_name, number, body):
 def list_issue_comments(ctx, number):
     """Comments on an issue or pull request conversation."""
     _issue(ctx.repo, number)
-    return _list([c for c in ctx.repo.get("comments", []) if _belongs(c, "issue_number", number)], ctx.query, ctx.run.base_url, ctx.path)
+    return _list([c for c in ctx.repo.get("comments", []) if _belongs(c, "issue_number", number)], ctx.query, ctx.run.api_url, ctx.path)
 
 
 @repo_route("POST", "/issues/{number:int}/comments")
@@ -88,4 +88,4 @@ def delete_comment(ctx, comment_id, kind):
 @repo_route("GET", "/pulls/comments", kind="pulls")
 def list_comments(ctx, kind):
     """All issue comments (/issues/comments) or review comments (/pulls/comments) in the repo."""
-    return _list(_comment_collection(ctx.repo, kind), ctx.query, ctx.run.base_url, ctx.path)
+    return _list(_comment_collection(ctx.repo, kind), ctx.query, ctx.run.api_url, ctx.path)

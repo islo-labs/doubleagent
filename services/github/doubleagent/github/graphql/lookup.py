@@ -204,7 +204,7 @@ class Lookup:
 
     def web_url(self, kind, obj):
         """The page URL of an object that the world seeded without html_url."""
-        repo, base = obj.get("_repo"), self.run.base_url
+        repo, base = obj.get("_repo"), self.run.web_url
         if not repo:
             return None
         if kind == "Repository":
