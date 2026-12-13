@@ -94,6 +94,56 @@ def test_islo_with_gateway_header_and_no_vendor_credential(deployed, host):
     assert api(deployed, "/factories", host).data == []
 
 
+@pytest.mark.parametrize("host", ["api.islo.dev", "islo.fake.islo.dev"])
+def test_routed_islo_region_discovery_keeps_compute_requests_on_claimed_host(deployed, host):
+    server, client, _, fixture = deployed
+    fixture["services"]["islo"]["sandboxes"] = [{"name": "region-sandbox"}]
+    seeded = client.seed(fixture)
+    discovery = client.request("GET", "/tenants/regions", token=seeded["run_token"], headers={"X-Original-Host": host})
+    assert discovery.status == 200
+    region = discovery.data["regions"][0]
+    assert region["api_url"] == "https://api.islo.dev"
+    assert region["ws_url"] == "wss://api.islo.dev"
+
+    # Stand in for the gateway: connect only to the local production SDK
+    # server, selecting the inspected host from the origin discovery returned.
+    compute = urlsplit(region["api_url"])
+    path = compute.path + "/sandboxes"
+    followup = client.request("GET", path, token=seeded["run_token"], headers={"X-Original-Host": compute.netloc})
+    assert followup.status == 200
+    assert [item["name"] for item in followup.data["items"]] == ["region-sandbox"]
+    assert server.store.authenticate(seeded["run_token"]).calls[-1]["tool"] == "islo"
+    for token in (None, "wrong", "control"):
+        assert (
+            client.request(
+                "GET",
+                path,
+                token=token,
+                headers={"X-Original-Host": compute.netloc, "Authorization": "Bearer " + seeded["run_token"]},
+            ).status
+            == 401
+        )
+
+
+def test_local_islo_region_discovery_retains_explicit_base_url(deployed):
+    _, client, seeded, _ = deployed
+    local = client.request(
+        "GET",
+        "/tenants/regions",
+        token=seeded["run_token"],
+        headers={"Authorization": "Bearer " + seeded["run_token"]},
+    )
+    assert local.status == 200
+    region = local.data["regions"][0]
+    assert region["api_url"] == "https://private.share.test"
+    assert region["ws_url"] == "wss://private.share.test"
+    # Local adaptation must not mutate the canonical region fixture.
+    routed = api(deployed, "/tenants/regions", "api.islo.dev")
+    assert routed.status == 200
+    assert routed.data["regions"][0]["api_url"] == "https://api.islo.dev"
+    assert routed.data["regions"][0]["ws_url"] == "wss://api.islo.dev"
+
+
 @pytest.mark.parametrize("token", [None, "wrong", "control"])
 def test_original_host_never_authenticates_or_rescues_a_run(deployed, token):
     assert api(deployed, "/graphql", "api.linear.app", "POST", {"query": "{viewer{id}}"}, token).status == 401

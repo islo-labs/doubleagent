@@ -13,6 +13,7 @@ from islo.router import ROUTER, json_body, match
 from islo.run import COLLECTIONS, IsloRun
 
 AUTH_TOKEN = "/auth/token"
+ROUTED_HOSTS = ("api.islo.dev", "islo.fake.islo.dev")
 UUID_PARAMS = {"run": "run_id", "command": "command_id"}
 
 
@@ -79,7 +80,7 @@ class Islo(Service):
                 token = ""
         else:
             token = auth.run_token(credential(request.headers.get("authorization", "")))
-        routed = request.headers.get("x-original-host") in ("api.islo.dev", "islo.fake.islo.dev")
+        routed = request.headers.get("x-original-host") in ROUTED_HOSTS
         if not routed and not hmac.compare_digest(token.encode(), run.token.encode()):
             return self.unauthorized(request)
         state.write = request.method not in ("GET", "HEAD") and not exchange
@@ -120,6 +121,13 @@ class Islo(Service):
         reply.headers.update(self.headers)
         reply.headers["X-Request-ID"] = sent
         return reply
+
+    def response(self, reply: Reply, request: Request, base_url: str) -> Reply:
+        if request.headers.get("x-original-host") in ROUTED_HOSTS:
+            # SDK run authentication precedes this hook. Canonical compute
+            # origins keep follow-up calls on the gateway's inspected route.
+            return reply
+        return super().response(reply, request, base_url)
 
     def rewrite(self, data, base_url: str):
         if isinstance(data, str):

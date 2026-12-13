@@ -49,6 +49,12 @@ not change dispatch. Existing `/factories`, `/job-runs`, `/compute-events`,
 `/integrations`, `/tenants`, `/sandboxes` and `/auth/token` paths work directly, with
 no mount prefix. Unknown paths anywhere return the same unsupported 404.
 
+After SDK run authentication, requests carrying the Islo canonical or verifier
+original-host claim retain canonical API/compute URLs in responses. In particular,
+`GET /tenants/regions` advertises `https://api.islo.dev` and `wss://api.islo.dev`,
+so subsequent compute requests traverse the inspected gateway route. Local
+responses without that context retain the explicit `--base-url` rewrite.
+
 The [service protocol](../../docs/service-protocol.md) specifies control authentication
 and run lifecycle. Local control endpoints are open by default. Hosted startup requires
 `DA_CONTROL_TOKEN` and an explicit public origin:

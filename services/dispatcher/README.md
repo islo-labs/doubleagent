@@ -72,6 +72,11 @@ accepts API paths and git. Islo routed requests need no vendor credential: the
 run header authorizes that run. Local Islo clients retain their existing key/JWT
 exchange; a session cannot select a different run.
 
+Authenticated routed Islo replies retain canonical API and compute origins,
+including `https://api.islo.dev` and `wss://api.islo.dev` in region discovery.
+Clients following the advertised compute origin re-enter the inspected Islo
+route. Local replies still adapt those URLs to the explicit `--base-url`.
+
 Routed GitHub replies keep canonical API, web, pagination, raw-download and
 release-upload origins, including objects created earlier by local clients.
 Without original-host context, replies keep the explicit local `--base-url`.

@@ -1,7 +1,7 @@
 """What `islo status` reads: integrations, the plan, compute regions, and the sandbox list.
 
 The tenant is a fixed invented one. Only the sandbox list comes from the world (`sandboxes`, empty when it has none).
-The compute region points back at this DoubleAgent, so the CLI's compute-plane calls land on the `/sandboxes` routes below.
+Compute URLs stay canonical for gateway routing; local responses adapt them to the explicit base URL.
 """
 
 from __future__ import annotations
@@ -50,7 +50,7 @@ def get_subscription(state: IsloRun, request: Request, args: dict) -> Reply:
 
 @route("GET", "/tenants/regions")
 def list_regions(state: IsloRun, request: Request, args: dict) -> Reply:
-    """One compute region, whose URLs are this DoubleAgent."""
+    """One compute region, with canonical URLs adapted by the response hook for local clients."""
     return Reply(200, {"regions": [{"key": "default", "label": "Default", "api_url": UPSTREAM, "ws_url": UPSTREAM_WS, "is_default": True}]})
 
 
