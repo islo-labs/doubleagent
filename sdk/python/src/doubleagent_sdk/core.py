@@ -168,6 +168,14 @@ class Service:
         """Optionally rewrite fake-owned URLs; external links must stay intact."""
         return data
 
+    def events(self, run: Run) -> list[dict]:
+        """Optional control-authenticated diagnostics; never include credentials."""
+        raise Gap("events are not supported")
+
+    def response(self, reply: Reply, request: Request, base_url: str) -> Reply:
+        """Prepare advertised URLs after the handler, inside the transaction."""
+        return Reply(reply.status, self.rewrite(copy.deepcopy(reply.data), base_url), dict(reply.headers))
+
     def handle(self, run: Run, request: Request) -> Reply:
         path = request.path
         if self.github_rest and (path == "/api/v3" or path.startswith("/api/v3/")):
@@ -252,11 +260,7 @@ class Store:
                     return copy.deepcopy(reply)
                 if not self.service.ok(run, reply):
                     self.service.restore(run, snapshot)
-                reply = Reply(
-                    reply.status,
-                    self.service.rewrite(copy.deepcopy(reply.data), run.base_url),
-                    dict(reply.headers),
-                )
+                reply = self.service.response(reply, request, run.base_url)
                 # Detect serialization failures inside the transaction as well.
                 if not isinstance(reply.data, bytes):
                     json.dumps(reply.data)

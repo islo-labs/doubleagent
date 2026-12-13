@@ -35,13 +35,13 @@ def list_collaborators(ctx):
         {**user, "role_name": "admin" if login == viewer else "write", "permissions": {"admin": login == viewer, "maintain": True, "push": True, "triage": True, "pull": True}}
         for login, user in known_users(ctx.run).items()
     ]
-    return _list(items, ctx.query, ctx.run.base_url, ctx.path)
+    return _list(items, ctx.query, ctx.run.api_url, ctx.path)
 
 
 @repo_route("GET", "/assignees")
 def list_assignable_users(ctx):
     """Users that can be assigned: everyone the world mentions."""
-    return _list(list(known_users(ctx.run).values()), ctx.query, ctx.run.base_url, ctx.path)
+    return _list(list(known_users(ctx.run).values()), ctx.query, ctx.run.api_url, ctx.path)
 
 
 @repo_route("GET", "/topics")
@@ -62,7 +62,7 @@ def list_contributors(ctx):
         user = users.get(email.split("@")[0])
         if user:
             items.append({**user, "contributions": count})
-    return _list(items, ctx.query, ctx.run.base_url, ctx.path)
+    return _list(items, ctx.query, ctx.run.api_url, ctx.path)
 
 
 _REPOSITORY_SETTINGS = (

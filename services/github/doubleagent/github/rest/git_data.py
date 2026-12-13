@@ -88,7 +88,7 @@ def get_ref(ctx, ref, listing):
             raw = ctx.run.git(ctx.full_name, "for-each-ref", "--format=%(refname)\t%(objectname)").decode()
             items = [_ref_object(ctx.run, ctx.full_name, name, found) for name, found in (line.split("\t") for line in raw.splitlines() if line) if name.startswith(full.rstrip("/") + "/")]
             if items:
-                return _list(items, ctx.query, ctx.run.base_url, ctx.path)
+                return _list(items, ctx.query, ctx.run.api_url, ctx.path)
         raise Gap()
     return Reply(200, _ref_object(ctx.run, ctx.full_name, full, sha))
 
@@ -99,7 +99,7 @@ def list_matching_refs(ctx, ref):
     prefix = _full_ref(ref)
     raw = ctx.run.git(ctx.full_name, "for-each-ref", "--format=%(refname)\t%(objectname)").decode()
     items = [_ref_object(ctx.run, ctx.full_name, name, sha) for name, sha in (line.split("\t") for line in raw.splitlines() if line) if name.startswith(prefix)]
-    return _list(items, ctx.query, ctx.run.base_url, ctx.path)
+    return _list(items, ctx.query, ctx.run.api_url, ctx.path)
 
 
 @repo_route("POST", "/git/refs", needs_git=True)

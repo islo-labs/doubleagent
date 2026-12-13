@@ -212,3 +212,15 @@ The container includes Git 2.47 and runs the service as an unprivileged user. Th
 ## Public contracts
 
 `tests/contracts/github-rest.json` stores projected key/type contracts recorded with GET-only requests to the public `cli/cli` repo. Regenerate them with `scripts/record_contract.py` and its required public object identifiers. `tests/test_contract.py` applies those contracts to the fake. GraphQL's key skeleton is grounded read-only against public `octocat/Hello-World` PR 4558. Public recording requires the host's authenticated `gh`; the service never receives that credential. Recordings include shapes, not repository content.
+
+
+## Gateway original-host transport
+
+After SDK run authentication, exact GitHub API/git and raw host surfaces may be
+selected by `X-Original-Host`. Routed URLs retain canonical GitHub origins.
+Raw `GET`/`HEAD /{owner}/{repo}/{ref}/{path}` on `raw.githubusercontent.com`
+reads the same synthetic contents as REST, with no external fetch. Encode a
+slash-containing ref as one segment; missing files/directories and unsupported
+verbs are gaps. Release uploads remain unsupported. Local clients retain
+`--base-url` URLs and both REST prefixes. See the combined dispatcher's HTTP tests
+and deployment guide for the five-host gateway contract.

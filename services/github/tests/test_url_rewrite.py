@@ -26,6 +26,7 @@ def test_external_urls_are_not_rewritten(url):
         ("https://api.github.com/repos/acme/widgets?ref=main#readme", "https://fake.example.test/api/v3/repos/acme/widgets?ref=main#readme"),
         ("https://github.com/acme/widgets?tab=readme#readme", "https://fake.example.test/acme/widgets?tab=readme#readme"),
         ("https://api.github.com", "https://fake.example.test/api/v3"),
+        ("https://uploads.github.com/repos/acme/widgets/releases/1/assets{?name,label}", "https://fake.example.test/api/uploads/repos/acme/widgets/releases/1/assets{?name,label}"),
         ("https://github.com", "https://fake.example.test"),
         ("https://api.github.com?x=1#top", "https://fake.example.test/api/v3?x=1#top"),
     ],

@@ -41,7 +41,7 @@ def get_check_run(ctx, check_run_id):
 def list_check_run_annotations(ctx, check_run_id):
     """Annotations of one check run (seeded in output.annotations, otherwise none)."""
     check = _check_run(ctx.repo, check_run_id)
-    return _list(check.get("output", {}).get("annotations", []), ctx.query, ctx.run.base_url, ctx.path)
+    return _list(check.get("output", {}).get("annotations", []), ctx.query, ctx.run.api_url, ctx.path)
 
 
 @repo_route("GET", "/commits/{ref:path}/check-runs", needs_git=True, kind="check-runs")
@@ -56,7 +56,7 @@ def get_commit_checks(ctx, ref, kind):
         return Reply(200, {"total_count": len(checks), "check_runs": public(checks)})
     statuses = [item for item in repo.get("statuses", []) if item.get("sha") == sha]
     if kind == "statuses":
-        return _list(public(list(reversed(statuses))), ctx.query, run.base_url, ctx.path)
+        return _list(public(list(reversed(statuses))), ctx.query, run.api_url, ctx.path)
     # Check runs do not feed the legacy combined status; it is pending without commit statuses.
     latest = list({item["context"]: item for item in statuses}.values())
     states = {item["state"] for item in latest}

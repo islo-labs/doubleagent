@@ -79,7 +79,7 @@ def _review_comment(run, repo, full_name, number, spec, commit_id, review_id=Non
 def list_pull_review_comments(ctx, number):
     """Review comments on a pull request."""
     _pull(ctx.repo, number)
-    return _list([c for c in ctx.repo.get("review_comments", []) if _belongs(c, "pull_number", number)], ctx.query, ctx.run.base_url, ctx.path)
+    return _list([c for c in ctx.repo.get("review_comments", []) if _belongs(c, "pull_number", number)], ctx.query, ctx.run.api_url, ctx.path)
 
 
 @repo_route("POST", "/pulls/{number:int}/comments")
@@ -121,7 +121,7 @@ def reply_to_review_comment(ctx, number, comment_id):
 def list_pull_reviews(ctx, number):
     """Reviews on a pull request."""
     _pull(ctx.repo, number)
-    return _list([c for c in ctx.repo.get("reviews", []) if _belongs(c, "pull_number", number)], ctx.query, ctx.run.base_url, ctx.path)
+    return _list([c for c in ctx.repo.get("reviews", []) if _belongs(c, "pull_number", number)], ctx.query, ctx.run.api_url, ctx.path)
 
 
 @repo_route("POST", "/pulls/{number:int}/reviews")
@@ -184,7 +184,7 @@ def get_pull_review(ctx, number, review_id):
 def list_review_comments(ctx, number, review_id):
     """Review comments that belong to one review."""
     review = _pull_review(ctx.repo, number, review_id)
-    return _list([c for c in ctx.repo.get("review_comments", []) if c.get("pull_request_review_id") == review["id"]], ctx.query, ctx.run.base_url, ctx.path)
+    return _list([c for c in ctx.repo.get("review_comments", []) if c.get("pull_request_review_id") == review["id"]], ctx.query, ctx.run.api_url, ctx.path)
 
 
 def _review_reply(run, repo, full_name, number, parent, body):

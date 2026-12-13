@@ -60,14 +60,14 @@ def list_commits(ctx):
         options += ["--regexp-ignore-case", "--fixed-strings"]
     path = ["--", str(_one(ctx.query, "path"))] if _one(ctx.query, "path") else []
     shas = run.git(full_name, "rev-list", *options, sha, *path).decode().split()
-    return _list([_git_commit(run, full_name, sha) for sha in shas], ctx.query, run.base_url, ctx.path)
+    return _list([_git_commit(run, full_name, sha) for sha in shas], ctx.query, run.api_url, ctx.path)
 
 
 @repo_route("GET", "/branches", needs_git=True)
 def list_branches(ctx):
     """Branches (refs/heads) with their head commit."""
     items = [{"name": name, "commit": {"sha": sha, "url": _url(ctx.run, ctx.full_name, f"/commits/{sha}")}, "protected": False} for name, sha in _refs(ctx.run, ctx.full_name, "refs/heads")]
-    return _list(items, ctx.query, ctx.run.base_url, ctx.path)
+    return _list(items, ctx.query, ctx.run.api_url, ctx.path)
 
 
 @repo_route("GET", "/branches/{branch:path}", needs_git=True)
@@ -96,7 +96,7 @@ def list_tags(ctx):
                 "commit": {"sha": peeled, "url": _url(ctx.run, ctx.full_name, f"/commits/{peeled}")},
             }
         )
-    return _list(items, ctx.query, ctx.run.base_url, ctx.path)
+    return _list(items, ctx.query, ctx.run.api_url, ctx.path)
 
 
 @repo_route("GET", "/tarball/{ref:path}", needs_git=True, fmt="tar.gz", media="application/x-gzip")

@@ -182,7 +182,7 @@ class Handler(BaseHTTPRequestHandler):
                     self.command,
                     path,
                     parse_qs(parsed.query, keep_blank_values=True),
-                    {k.lower(): v for k, v in self.headers.items()},
+                    {k.lower(): ",".join(self.headers.get_all(k)) for k in self.headers},
                     self._body(),
                 )
                 reply = self.server.store.dispatch(run, request)
@@ -206,6 +206,16 @@ class Handler(BaseHTTPRequestHandler):
         if self.command == "POST" and path == CONTROL + "/seed":
             run = self.server.store.seed(json_body(body))
             return Reply(201, {"run_id": run.run_id, "run_token": run.token})
+        if self.command == "GET" and path == CONTROL + "/events":
+            run_id = parse_qs(urlsplit(self.path).query).get("run_id", [""])[0]
+            with self.server.store.lock:
+                run = self.server.store.runs.get(run_id)
+            if run is None:
+                raise Gap("run not found")
+            with run.lock:
+                if run.closed:
+                    raise Gap("run not found")
+                return Reply(data={"events": self.server.store.service.events(run)})
         if self.command == "POST" and path == CONTROL + "/reset":
             self.server.store.reset(json_body(body).get("run_id"))
             return Reply(data={"status": "ok"})

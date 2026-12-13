@@ -21,7 +21,7 @@ def _search(run, params, path):
                     results.append(item)
                     owners[id(item)] = full_name
     results = [issue_view(run, owners[id(item)], item) for item in search.order(parsed, results)]
-    return Reply(200, {"total_count": len(results), "incomplete_results": False, "items": _list(results, params, run.base_url, path).data})
+    return Reply(200, {"total_count": len(results), "incomplete_results": False, "items": _list(results, params, run.api_url, path).data})
 
 
 @route("GET", "/user")
