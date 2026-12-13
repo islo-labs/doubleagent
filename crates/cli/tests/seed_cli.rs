@@ -72,13 +72,18 @@ fn serve(status: &'static str, body: Value) -> (u16, thread::JoinHandle<String>)
 
 #[test]
 fn fixture_seed_still_posts_fixture() {
-    let (port, request) = serve("200 OK", json!({"seeded":{"users":1}}));
+    let (port, request) = serve(
+        "200 OK",
+        json!({"run_id":"seeded-run-123","seeded":{"users":1}}),
+    );
     let dir = setup(false, port);
     fs::write(dir.path().join("fixture.yaml"), "users:\n  - id: U1\n").unwrap();
     command(dir.path())
         .args(["seed", "slack", "fixture.yaml"])
         .assert()
-        .success();
+        .success()
+        .stdout(predicates::str::contains("Run ID: seeded-run-123"))
+        .stdout(predicates::str::contains("Seeded: {\"users\":1}"));
     let request = request.join().unwrap();
     assert!(request.starts_with("POST /_doubleagent/seed "));
     assert!(request.contains("\"U1\""));

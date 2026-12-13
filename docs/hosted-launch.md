@@ -36,6 +36,27 @@ with an error that includes the log tail.
 With a control token, `reset` and `seed` send `X-Doubleagent-Control-Token`
 automatically.
 
+## Resetting a run
+
+Services with `runs: true` in `service.yaml` (including Linear, Islo and GitHub)
+isolate their state by run. Fixture seeding prints the returned run ID alongside
+any seeded counts:
+
+```bash
+doubleagent seed linear services/linear/fixtures/example.json
+# ✓ Seeded linear
+#   Run ID: <returned-run-id>
+doubleagent reset linear --run-id <returned-run-id>
+```
+
+Reset sends `{"run_id":"<returned-run-id>"}` to `/_doubleagent/reset`, removing
+only that run; other runs remain untouched. Omitting `--run-id` for a service
+that isolates runs exits with `this service isolates runs; pass --run-id`
+before sending a reset request. Empty or whitespace-only IDs are rejected.
+Services without run isolation keep the existing `doubleagent reset <service>`
+behavior. With no service names, reset targets all running services; `--run-id`
+applies to each target, and is required if any target isolates runs.
+
 ## `doubleagent status --json`
 
 ```json

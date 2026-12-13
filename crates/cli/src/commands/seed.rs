@@ -69,6 +69,9 @@ pub async fn run(args: SeedArgs) -> anyhow::Result<()> {
         }
         let result: serde_json::Value = response.json().await.context("invalid seed response")?;
         println!("{} Seeded {}", "✓".green(), args.service);
+        if let Some(run_id) = result.get("run_id").and_then(|value| value.as_str()) {
+            println!("  Run ID: {run_id}");
+        }
         if let Some(seeded) = result.get("seeded") {
             println!("  Seeded: {}", serde_json::to_string(seeded)?);
         }
