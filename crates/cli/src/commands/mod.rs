@@ -126,6 +126,10 @@ pub struct StopArgs {
 pub struct ResetArgs {
     /// Services to reset (empty = all running)
     pub services: Vec<String>,
+
+    /// Run to reset (required for services that isolate runs)
+    #[arg(long)]
+    pub run_id: Option<String>,
 }
 
 #[derive(Parser)]

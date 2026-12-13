@@ -26,6 +26,9 @@ pub struct ServiceDefinition {
     /// which flows should be tested.
     #[serde(default)]
     pub supported_flows: Vec<String>,
+    /// Whether reset must name an isolated run.
+    #[serde(default)]
+    pub runs: bool,
     /// Optional live import capability. Absent metadata means fixture-only.
     #[serde(default)]
     pub import: ImportConfig,

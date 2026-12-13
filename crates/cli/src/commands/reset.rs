@@ -1,8 +1,17 @@
 use super::ResetArgs;
+use anyhow::{bail, Context};
 use colored::Colorize;
-use doubleagent_core::{Config, ProcessManager, CONTROL_HEADER};
+use doubleagent_core::{Config, ProcessManager, ServiceDefinition, CONTROL_HEADER};
+use std::{fs, path::Path};
 
 pub async fn run(args: ResetArgs) -> anyhow::Result<()> {
+    if args
+        .run_id
+        .as_deref()
+        .is_some_and(|id| id.trim().is_empty())
+    {
+        bail!("--run-id must be a nonempty string");
+    }
     let config = Config::load()?;
     let manager = ProcessManager::load(&config.state_file)?;
 
@@ -17,6 +26,22 @@ pub async fn run(args: ResetArgs) -> anyhow::Result<()> {
         return Ok(());
     }
 
+    // Validate every target before resetting any service in a multi-service invocation.
+    if args.run_id.is_none() {
+        for service_name in &services {
+            if let Some(info) = manager.get_info(service_name) {
+                let metadata =
+                    fs::read_to_string(Path::new(&info.service_path).join("service.yaml"))
+                        .context("cannot read running service metadata")?;
+                let service: ServiceDefinition =
+                    serde_yaml::from_str(&metadata).context("invalid running service metadata")?;
+                if service.runs {
+                    bail!("{service_name}: this service isolates runs; pass --run-id");
+                }
+            }
+        }
+    }
+
     for service_name in &services {
         if let Some(info) = manager.get_info(service_name) {
             print!("{} Resetting {}...", "↻".blue(), service_name);
@@ -24,6 +49,9 @@ pub async fn run(args: ResetArgs) -> anyhow::Result<()> {
             let url = format!("{}/_doubleagent/reset", info.url());
             let client = reqwest::Client::new();
             let mut request = client.post(&url);
+            if let Some(run_id) = &args.run_id {
+                request = request.json(&serde_json::json!({ "run_id": run_id }));
+            }
             if let Some(token) = info.control_token()? {
                 request = request.header(CONTROL_HEADER, token);
             }
