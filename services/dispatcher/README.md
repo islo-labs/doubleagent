@@ -116,3 +116,29 @@ exception is allowed. Historical partial/FIXTURE and regression reports remain
 unchanged. Live private-share parity, owner/operator approval and integrated
 review are later stages. No infrastructure repair, merge or deployment is part
 of these implementation checks.
+
+## Serving a baked world
+
+`python -m dispatcher.baked --world /data/world.json --git-root /data/git
+--object-root /data/objects --control-token-file /secure/control-token
+--base-url https://PRIVATE_SHARE --port 8081` validates the already-present
+world and creates one fresh isolated session before handling requests. This is
+an optional eval compatibility entry point; the normal SDK dispatcher contract
+above is unchanged. The token must be a nonempty regular 0600 file owned by the
+serving user; startup consumes it. TLS still belongs to ingress.
+
+Control-authenticated `GET /_doubleagent/session` returns the existing session,
+service world IDs and canonical input SHA-256 hashes, and startup probe IDs.
+Seed returns 409. Reset revokes that session and removes its private files;
+session then returns 404. Every process starts with different tokens and state.
+The compatibility listener accepts the existing eval vendor Bearer/token/Basic
+credentials and Islo access-key/session exchange as well as canonical SDK
+headers. An explicitly supplied invalid SDK header cannot fall back to vendor
+authentication. Original-host validation and routing still apply.
+
+`GET /_doubleagent/calls?run_id=ID` under the control credential returns full
+request/effect records for judging. Bodies and query values can contain private
+fixture data: keep the listener and these artifacts private. Authentication
+headers and access-key exchange bodies are not recorded. The normal events
+endpoint remains metadata-only. Neither world building, sandbox lifecycle,
+snapshot upload, catalog storage nor S3 access belongs to this repository.
