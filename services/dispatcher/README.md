@@ -116,3 +116,34 @@ exception is allowed. Historical partial/FIXTURE and regression reports remain
 unchanged. Live private-share parity, owner/operator approval and integrated
 review are later stages. No infrastructure repair, merge or deployment is part
 of these implementation checks.
+
+## Already-loaded worlds for eval clients
+
+`python -m dispatcher.eval_server --loaded-world WORLD --root RUNTIME \
+--git-root GIT --object-root OBJECTS --control-token-file TOKEN --base-url ORIGIN`
+is an explicit compatibility entry point. It validates and loads an existing
+service envelope before serving, then exposes the already-created session through
+control-authenticated `GET /_doubleagent/session`. Seed/overlay returns 409;
+reset revokes the existing session and never reloads it. The regular dispatcher
+entry point and SDK-header-only authentication remain unchanged.
+
+This mode accepts the legacy eval clients' bearer/token/basic and Linear raw
+run-token aliases, plus the Islo fake key exchange and signed session. A present
+invalid SDK run/control header can never be rescued by an alias. The session
+contains original service world identities/hashes and read-only probe identities.
+`GET /_doubleagent/calls?run_id=ID` returns the complete ordered, control-private
+judge request/effect log, including rejected/unsupported calls. Authentication
+headers and the Islo access key are not recorded. This log is distinct from the
+normal dispatcher's metadata-only diagnostic contract.
+
+The runtime control credential is a fresh fake-server token, not a production
+credential. The server requires a nonempty regular 0600 token file owned by its
+user and consumes/unlinks it before serving. Optional `--cert/--key` support local
+real-client protocol tests; deployed ingress may terminate TLS as usual.
+
+This module owns only fake-server behavior. World construction, credential scrub,
+uploads, sandbox/snapshot creation, durability observations, the private catalog,
+retention, restore orchestration and the eval runner stay in islo-evals #53.
+No tenant world bodies, production credentials or deployment configuration are
+introduced here. That consumer pins this feature's immutable Git commit; no merge
+is required to consume a reviewed feature commit.
