@@ -11,6 +11,3 @@ if ! command -v mise >/dev/null 2>&1; then curl -fsSL https://mise.run | sh; fi
 mise trust "services/dispatcher/.mise.toml"
 (cd services/dispatcher && mise install)
 
-# Register the checked-out service without cloning a different source revision.
-mkdir -p "$HOME/.doubleagent/services"
-if [ ! -e "$HOME/.doubleagent/services/dispatcher" ]; then ln -s "$repo_root/services/dispatcher" "$HOME/.doubleagent/services/dispatcher"; fi

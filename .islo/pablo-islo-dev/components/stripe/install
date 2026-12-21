@@ -10,6 +10,3 @@ mise trust "services/stripe/.mise.toml"
 uv sync --project services/stripe/server --frozen
 uv sync --project services/stripe/contracts --frozen
 
-# Register the checked-out service without cloning a different source revision.
-mkdir -p "$HOME/.doubleagent/services"
-if [ ! -e "$HOME/.doubleagent/services/stripe" ]; then ln -s "$repo_root/services/stripe" "$HOME/.doubleagent/services/stripe"; fi

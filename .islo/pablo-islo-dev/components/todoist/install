@@ -10,6 +10,3 @@ mise trust "services/todoist/.mise.toml"
 uv sync --project services/todoist/server --frozen
 uv sync --project services/todoist/contracts --frozen
 
-# Register the checked-out service without cloning a different source revision.
-mkdir -p "$HOME/.doubleagent/services"
-if [ ! -e "$HOME/.doubleagent/services/todoist" ]; then ln -s "$repo_root/services/todoist" "$HOME/.doubleagent/services/todoist"; fi

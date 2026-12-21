@@ -11,6 +11,3 @@ if ! command -v mise >/dev/null 2>&1; then curl -fsSL https://mise.run | sh; fi
 mise trust "services/github/.mise.toml"
 (cd services/github && mise install)
 
-# Register the checked-out service without cloning a different source revision.
-mkdir -p "$HOME/.doubleagent/services"
-if [ ! -e "$HOME/.doubleagent/services/github" ]; then ln -s "$repo_root/services/github" "$HOME/.doubleagent/services/github"; fi

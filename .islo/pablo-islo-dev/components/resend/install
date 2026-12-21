@@ -10,6 +10,3 @@ mise trust "services/resend/.mise.toml"
 uv sync --project services/resend/server --frozen
 uv sync --project services/resend/contracts --frozen
 
-# Register the checked-out service without cloning a different source revision.
-mkdir -p "$HOME/.doubleagent/services"
-if [ ! -e "$HOME/.doubleagent/services/resend" ]; then ln -s "$repo_root/services/resend" "$HOME/.doubleagent/services/resend"; fi

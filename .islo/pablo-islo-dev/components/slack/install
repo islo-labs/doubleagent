@@ -10,6 +10,3 @@ mise trust "services/slack/.mise.toml"
 uv sync --project services/slack/server --frozen
 uv sync --project services/slack/contracts --frozen
 
-# Register the checked-out service without cloning a different source revision.
-mkdir -p "$HOME/.doubleagent/services"
-if [ ! -e "$HOME/.doubleagent/services/slack" ]; then ln -s "$repo_root/services/slack" "$HOME/.doubleagent/services/slack"; fi

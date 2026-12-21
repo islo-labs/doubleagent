@@ -10,6 +10,3 @@ mise trust "services/auth0/.mise.toml"
 uv sync --project services/auth0/server --frozen
 uv sync --project services/auth0/contracts --frozen
 
-# Register the checked-out service without cloning a different source revision.
-mkdir -p "$HOME/.doubleagent/services"
-if [ ! -e "$HOME/.doubleagent/services/auth0" ]; then ln -s "$repo_root/services/auth0" "$HOME/.doubleagent/services/auth0"; fi

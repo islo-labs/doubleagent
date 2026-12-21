@@ -10,6 +10,3 @@ mise trust "services/posthog/.mise.toml"
 uv sync --project services/posthog/server --frozen
 uv sync --project services/posthog/contracts --frozen
 
-# Register the checked-out service without cloning a different source revision.
-mkdir -p "$HOME/.doubleagent/services"
-if [ ! -e "$HOME/.doubleagent/services/posthog" ]; then ln -s "$repo_root/services/posthog" "$HOME/.doubleagent/services/posthog"; fi

@@ -9,6 +9,3 @@ uv python install 3.12
 cd services/islo
 uv sync --frozen
 
-# Register the checked-out service without cloning a different source revision.
-mkdir -p "$HOME/.doubleagent/services"
-if [ ! -e "$HOME/.doubleagent/services/islo" ]; then ln -s "$repo_root/services/islo" "$HOME/.doubleagent/services/islo"; fi

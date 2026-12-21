@@ -10,6 +10,3 @@ mise trust "services/descope/.mise.toml"
 uv sync --project services/descope/server --frozen
 uv sync --project services/descope/contracts --frozen
 
-# Register the checked-out service without cloning a different source revision.
-mkdir -p "$HOME/.doubleagent/services"
-if [ ! -e "$HOME/.doubleagent/services/descope" ]; then ln -s "$repo_root/services/descope" "$HOME/.doubleagent/services/descope"; fi

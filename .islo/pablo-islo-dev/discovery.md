@@ -173,7 +173,7 @@ There were no pre-existing pablo-islo-dev components; each included module below
 
 Finalize owns the full test entrypoints and repeated Machine lifecycle. No tests have been excluded with runner skip/deselect options. No exit 137 memory kills occurred; current capacity is 8 vCPU / 16384 MB. Public disposable local fixture configuration is distinguished from secrets; only setting names are recorded in component metadata. Environment overrides are preserved. No credential attachments or gateway changes were made.
 
-The dynamic CI matrix expands every `services/*/service.yaml`, including Auth0, Descope, PostHog, Resend, Slack, Stripe and Todoist. Contract commands use locally registered source service paths, preserving sibling SDK references and the exact checked-out code. The optional live grounding modes are not enabled. Resend/Todoist accept `PORT=0`; process-owned listening sockets supply the real verification URL.
+The dynamic CI matrix expands every `services/*/service.yaml`, including Auth0, Descope, PostHog, Resend, Slack, Stripe and Todoist. Contract commands resolve services from the repository working directory, preserving sibling SDK references and the exact checked-out code. The optional live grounding modes are not enabled. Resend/Todoist accept `PORT=0`; process-owned listening sockets supply the real verification URL.
 
 ## Changed Machine files
 
