@@ -297,3 +297,9 @@ The dynamic CI matrix expands every `services/*/service.yaml`, including Auth0, 
 - `.islo/pablo-islo-dev/discovery.md`
 - `.islo/pablo-islo-dev/manifest.toml`
 - `.islo/pablo-islo-dev/runtime.py`
+
+## Finalize install repair
+
+Finalize stopped during `python-sdk` installation because `uv venv --python 3.12 /tmp/islo-pablo-build/python-sdk/venv` rejected the existing virtual environment (exit 2). The install entrypoint now uses `--allow-existing`, preserving the environment while repeating the recorded Python setup and repository package install. Targeted validation repeats this component install twice against the existing environment and checks that the installed SDK imports. Full suites remain with Finalize. No selected modules, lifecycle goals, required settings, or test exclusions changed.
+
+Changed files for this repair: `components/python-sdk/install` and `discovery.md`. All previously reported included and left-out modules, missing setting names, surfaces and build results are preserved. No new missing settings or exit 137 memory kills occurred.
