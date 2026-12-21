@@ -1,0 +1,27 @@
+schema = 1
+mode = "driver"
+goal = "The Todoist fake is up, and the agent can create a synthetic task and observe it in the task list."
+
+[requirements]
+vcpus = 1
+memory_mb = 256
+disk_gb = 1
+capabilities = []
+
+[environment]
+required = []
+optional = ["PORT"]
+
+[timeouts]
+install_seconds = 1800
+build_seconds = 1800
+test_seconds = 3600
+start_seconds = 180
+start_verification_seconds = 180
+health_seconds = 90
+stop_seconds = 60
+status_seconds = 30
+
+[[depends_on]]
+repo = "islo-labs/doubleagent"
+name = "cli"

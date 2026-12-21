@@ -1,0 +1,5 @@
+schema = 1
+revision = 1
+based_on = "347cb3be1c3111b61c5564e5155ba7e061260db2"
+active_components = ["github", "dispatcher", "linear", "islo", "auth0", "descope", "posthog", "resend", "slack", "stripe", "todoist"]
+verification_targets = ["github", "dispatcher", "linear", "islo", "auth0", "descope", "posthog", "resend", "slack", "stripe", "todoist"]

@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+[ -n "${BASH_VERSION:-}" ] || exec bash "$0" "$@"
+set -eo pipefail
+repo_root="$(cd "$(dirname "$0")/../../../.." && pwd)"
+cd "$repo_root"
+sudo apt-get update
+sudo apt-get install -y --no-install-recommends build-essential binutils ca-certificates cmake curl git pkg-config unzip xz-utils zstd
+if [ ! -s "$HOME/.cargo/env" ]; then curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal; fi
+. "$HOME/.cargo/env"
+rustup toolchain install stable --profile minimal --component rustfmt --component clippy
+

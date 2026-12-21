@@ -1,0 +1,27 @@
+schema = 1
+mode = "driver"
+goal = "The linear fake is up, and the agent can seed a synthetic world and observe isolated API responses."
+
+[requirements]
+vcpus = 1
+memory_mb = 1024
+disk_gb = 2
+capabilities = []
+
+[environment]
+required = []
+optional = []
+
+[timeouts]
+install_seconds = 3600
+build_seconds = 7200
+test_seconds = 7200
+start_seconds = 300
+start_verification_seconds = 300
+health_seconds = 90
+stop_seconds = 90
+status_seconds = 30
+
+[[depends_on]]
+repo = "islo-labs/doubleagent"
+name = "cli"

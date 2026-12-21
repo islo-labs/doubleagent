@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+[ -n "${BASH_VERSION:-}" ] || exec bash "$0" "$@"
+set -eo pipefail
+repo_root="$(cd "$(dirname "$0")/../../../.." && pwd)"
+cd "$repo_root"
+export PATH="$HOME/.local/bin:$PATH"
+if ! command -v mise >/dev/null 2>&1; then curl -fsSL https://mise.run | sh; fi
+mise trust "services/slack/.mise.toml"
+(cd services/slack && mise install)
+uv sync --project services/slack/server --frozen
+uv sync --project services/slack/contracts --frozen
+
+# Register the checked-out service without cloning a different source revision.
+mkdir -p "$HOME/.doubleagent/services"
+if [ ! -e "$HOME/.doubleagent/services/slack" ]; then ln -s "$repo_root/services/slack" "$HOME/.doubleagent/services/slack"; fi

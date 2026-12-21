@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+[ -n "${BASH_VERSION:-}" ] || exec bash "$0" "$@"
+set -eo pipefail
+repo_root="$(cd "$(dirname "$0")/../../../.." && pwd)"
+cd "$repo_root"
+export PATH="$HOME/.local/bin:$PATH"
+if ! command -v mise >/dev/null 2>&1; then curl -fsSL https://mise.run | sh; fi
+mise trust "services/descope/.mise.toml"
+(cd services/descope && mise install)
+uv sync --project services/descope/server --frozen
+uv sync --project services/descope/contracts --frozen
+
+# Register the checked-out service without cloning a different source revision.
+mkdir -p "$HOME/.doubleagent/services"
+if [ ! -e "$HOME/.doubleagent/services/descope" ]; then ln -s "$repo_root/services/descope" "$HOME/.doubleagent/services/descope"; fi

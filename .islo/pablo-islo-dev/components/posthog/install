@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+[ -n "${BASH_VERSION:-}" ] || exec bash "$0" "$@"
+set -eo pipefail
+repo_root="$(cd "$(dirname "$0")/../../../.." && pwd)"
+cd "$repo_root"
+export PATH="$HOME/.local/bin:$PATH"
+if ! command -v mise >/dev/null 2>&1; then curl -fsSL https://mise.run | sh; fi
+mise trust "services/posthog/.mise.toml"
+(cd services/posthog && mise install)
+uv sync --project services/posthog/server --frozen
+uv sync --project services/posthog/contracts --frozen
+
+# Register the checked-out service without cloning a different source revision.
+mkdir -p "$HOME/.doubleagent/services"
+if [ ! -e "$HOME/.doubleagent/services/posthog" ]; then ln -s "$repo_root/services/posthog" "$HOME/.doubleagent/services/posthog"; fi

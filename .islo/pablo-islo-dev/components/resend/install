@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+[ -n "${BASH_VERSION:-}" ] || exec bash "$0" "$@"
+set -eo pipefail
+repo_root="$(cd "$(dirname "$0")/../../../.." && pwd)"
+cd "$repo_root"
+export PATH="$HOME/.local/bin:$PATH"
+if ! command -v mise >/dev/null 2>&1; then curl -fsSL https://mise.run | sh; fi
+mise trust "services/resend/.mise.toml"
+(cd services/resend && mise install)
+uv sync --project services/resend/server --frozen
+uv sync --project services/resend/contracts --frozen
+
+# Register the checked-out service without cloning a different source revision.
+mkdir -p "$HOME/.doubleagent/services"
+if [ ! -e "$HOME/.doubleagent/services/resend" ]; then ln -s "$repo_root/services/resend" "$HOME/.doubleagent/services/resend"; fi

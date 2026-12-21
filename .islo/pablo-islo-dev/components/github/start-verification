@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+[ -n "${BASH_VERSION:-}" ] || exec bash "$0" "$@"
+set -eo pipefail
+repo_root="$(cd "$(dirname "$0")/../../../.." && pwd)"
+cd "$repo_root"
+exec python3 "$(dirname "$0")/../../runtime.py" verify github "http://127.0.0.1:18641/_doubleagent/health" yes -- docker run --rm --name pablo-doubleagent-github -p 18641:8080 --entrypoint python pablo-doubleagent-github-tests server/main.py --host 0.0.0.0 --port 8080 --git-root /opt/fixture/git --object-root /opt/fixture/objects

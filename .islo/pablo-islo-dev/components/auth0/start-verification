@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+[ -n "${BASH_VERSION:-}" ] || exec bash "$0" "$@"
+set -eo pipefail
+repo_root="$(cd "$(dirname "$0")/../../../.." && pwd)"
+cd "$repo_root"
+export PATH="$HOME/.local/bin:$PATH"
+export PORT="${PORT:-8085}"
+exec python3 "$(dirname "$0")/../../runtime.py" verify auth0 "http://127.0.0.1:${PORT}/_doubleagent/health" yes -- uv run --project services/auth0/server --frozen python services/auth0/server/main.py
